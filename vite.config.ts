@@ -9,4 +9,5 @@ export default defineConfig({
     // "@/..." maps to "src/..." so imports stay short and location-independent.
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
+  base: '/zadu-darain/'
 });
