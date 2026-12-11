@@ -1,0 +1,293 @@
+import { useEffect, useId, type ReactNode } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { useMutation } from '@tanstack/react-query';
+import { useForm, type FieldError, type UseFormRegisterReturn } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { CheckCircle2, MessageCircle } from 'lucide-react';
+import { Button, ButtonAnchor } from '@/components/ui/Button';
+import { useCourses } from '@/features/courses/hooks/useCourses';
+import { useLocalized } from '@/hooks/useLocalized';
+import { cn } from '@/lib/cn';
+import { languageMeta, supportedLanguages } from '@/lib/i18n';
+import { buildWhatsAppUrl } from '@/lib/whatsapp';
+import { brand } from '@/services/config/brand';
+import { env } from '@/services/config/env';
+import type { InquiryInput } from '@/types';
+import { inquirySchema, type InquiryFormValues } from '../schema';
+import { inquiryService } from '../services/inquiryService';
+
+const ageGroups = ['children', 'teens', 'adults'] as const;
+const schedules = ['morning', 'afternoon', 'evening', 'weekend', 'flexible'] as const;
+
+const inputClass =
+  'w-full rounded-xl border border-brand-900/20 bg-white px-4 py-3 text-base text-ink placeholder:text-ink-soft/60 ' +
+  'focus:border-brand-900 aria-[invalid=true]:border-red-700';
+
+/** Label + control + error message, wired together for screen readers. */
+function Field({ label, error, children, htmlFor, errorId }: { label: string; error?: FieldError; children: ReactNode; htmlFor: string; errorId: string }) {
+  const { t } = useTranslation();
+  return (
+    <div>
+      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-semibold text-brand-900">
+        {label}
+      </label>
+      {children}
+      {error?.message && (
+        <p id={errorId} role="alert" className="mt-1.5 text-sm text-red-700">
+          {t(error.message)}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** Builds the WhatsApp message. Field labels stay in English so staff can read any request. */
+function buildInquiryMessage(greeting: string, values: InquiryFormValues): string {
+  return [
+    greeting,
+    `Name: ${values.contactName}`,
+    `Phone: ${values.phone}`,
+    `Country: ${values.country}`,
+    `Preferred language: ${values.preferredLanguage}`,
+    `Age group: ${values.ageGroup}`,
+    `Course: ${values.courseSlug || 'not sure yet'}`,
+    `Schedule: ${values.preferredSchedule}`,
+    values.message ? `Message: ${values.message}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
+export function InquiryForm() {
+  const { t } = useTranslation();
+  const { text, language } = useLocalized();
+  const baseId = useId();
+  const [searchParams] = useSearchParams();
+  const { data: courses } = useCourses();
+
+  // Allow links such as /contact?course=tajweed to preselect a course.
+  const presetCourse = searchParams.get('course') ?? '';
+
+  const {
+    register,
+    handleSubmit,
+    trigger,
+    getValues,
+    setValue,
+    reset,
+    formState: { errors },
+  } = useForm<InquiryFormValues>({
+    resolver: zodResolver(inquirySchema),
+    defaultValues: {
+      contactName: '',
+      phone: '',
+      country: '',
+      preferredLanguage: language,
+      courseSlug: presetCourse,
+      message: '',
+      consent: false,
+    },
+  });
+
+  // The course <select> has no matching <option> until courses load, so the preset
+  // from the URL is applied again once the options exist.
+  const coursesLoaded = Boolean(courses?.length);
+  useEffect(() => {
+    if (coursesLoaded && presetCourse) setValue('courseSlug', presetCourse);
+  }, [coursesLoaded, presetCourse, setValue]);
+
+  const mutation = useMutation({
+    mutationFn: (values: InquiryFormValues) => {
+      const payload: InquiryInput = { ...values };
+      return inquiryService.create(payload);
+    },
+  });
+
+  const greeting = t('inquiry.whatsappGreeting');
+
+  /** Validates first, then opens WhatsApp with the entered details. */
+  const sendViaWhatsApp = async () => {
+    if (!(await trigger())) return;
+    window.open(buildWhatsAppUrl(buildInquiryMessage(greeting, getValues())), '_blank', 'noopener,noreferrer');
+  };
+
+  if (mutation.isSuccess) {
+    return (
+      <div role="status" className="rounded-3xl border border-brand-900/10 bg-white p-8 text-center shadow-card">
+        <CheckCircle2 aria-hidden="true" className="mx-auto size-14 text-brand-500" />
+        <h2 className="mt-4 text-3xl">{t('inquiry.successTitle')}</h2>
+        <p className="mt-2 text-ink-soft">{t('inquiry.successText')}</p>
+        {env.apiMode === 'mock' && (
+          <p className="mx-auto mt-4 max-w-md rounded-xl bg-gold-500/15 px-4 py-3 text-sm text-gold-700">{t('inquiry.demoNotice')}</p>
+        )}
+        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+          <ButtonAnchor href={buildWhatsAppUrl(buildInquiryMessage(greeting, getValues()))} target="_blank" rel="noopener noreferrer">
+            <MessageCircle aria-hidden="true" className="size-4" />
+            {t('inquiry.whatsappContinue')}
+          </ButtonAnchor>
+          <Button
+            variant="outline"
+            onClick={() => {
+              mutation.reset();
+              reset();
+            }}
+          >
+            {t('inquiry.newRequest')}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  const id = (name: string) => `${baseId}-${name}`;
+  const describedBy = (name: keyof InquiryFormValues) => (errors[name] ? `${id(name)}-error` : undefined);
+
+  /** Shared attributes for each input so labels and errors are connected. */
+  const bind = (name: keyof InquiryFormValues, registration: UseFormRegisterReturn) => ({
+    id: id(name),
+    'aria-invalid': errors[name] ? true : undefined,
+    'aria-describedby': describedBy(name),
+    ...registration,
+  });
+
+  const fieldProps = (name: keyof InquiryFormValues) => ({
+    htmlFor: id(name),
+    errorId: `${id(name)}-error`,
+    error: errors[name] as FieldError | undefined,
+  });
+
+  return (
+    <form
+      noValidate
+      onSubmit={handleSubmit((values) => mutation.mutate(values))}
+      className="space-y-5 rounded-3xl border border-brand-900/10 bg-white p-6 shadow-card sm:p-8"
+    >
+      <div>
+        <h2 className="text-2xl sm:text-3xl">{t('inquiry.title')}</h2>
+        <p className="mt-1 text-ink-soft">{t('inquiry.subtitle')}</p>
+        <p className="mt-3 rounded-xl bg-sage/60 px-4 py-3 text-sm text-brand-900">{t('inquiry.guardianNote')}</p>
+      </div>
+
+      <Field label={t('inquiry.fields.contactName')} {...fieldProps('contactName')}>
+        <input
+          type="text"
+          autoComplete="name"
+          placeholder={t('inquiry.placeholders.contactName')}
+          className={inputClass}
+          {...bind('contactName', register('contactName'))}
+        />
+      </Field>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field label={t('inquiry.fields.phone')} {...fieldProps('phone')}>
+          <input
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            dir="ltr"
+            placeholder={t('inquiry.placeholders.phone')}
+            className={cn(inputClass, 'text-start')}
+            {...bind('phone', register('phone'))}
+          />
+        </Field>
+        <Field label={t('inquiry.fields.country')} {...fieldProps('country')}>
+          <input
+            type="text"
+            autoComplete="country-name"
+            placeholder={t('inquiry.placeholders.country')}
+            className={inputClass}
+            {...bind('country', register('country'))}
+          />
+        </Field>
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field label={t('inquiry.fields.preferredLanguage')} {...fieldProps('preferredLanguage')}>
+          <select className={inputClass} {...bind('preferredLanguage', register('preferredLanguage'))}>
+            {supportedLanguages.map((code) => (
+              <option key={code} value={code}>
+                {languageMeta[code].label}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label={t('inquiry.fields.ageGroup')} {...fieldProps('ageGroup')}>
+          <select defaultValue="" className={inputClass} {...bind('ageGroup', register('ageGroup'))}>
+            <option value="" disabled>
+              {t('inquiry.choose')}
+            </option>
+            {ageGroups.map((group) => (
+              <option key={group} value={group}>
+                {t(`inquiry.ageGroups.${group}`)}
+              </option>
+            ))}
+          </select>
+        </Field>
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field label={t('inquiry.fields.course')} {...fieldProps('courseSlug')}>
+          <select className={inputClass} {...bind('courseSlug', register('courseSlug'))}>
+            <option value="">{t('inquiry.undecidedCourse')}</option>
+            {(courses ?? []).map((course) => (
+              <option key={course.id} value={course.slug}>
+                {text(course.title)}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label={t('inquiry.fields.schedule')} {...fieldProps('preferredSchedule')}>
+          <select defaultValue="" className={inputClass} {...bind('preferredSchedule', register('preferredSchedule'))}>
+            <option value="" disabled>
+              {t('inquiry.choose')}
+            </option>
+            {schedules.map((slot) => (
+              <option key={slot} value={slot}>
+                {t(`inquiry.schedules.${slot}`)}
+              </option>
+            ))}
+          </select>
+        </Field>
+      </div>
+
+      <Field label={t('inquiry.fields.message')} {...fieldProps('message')}>
+        <textarea rows={4} placeholder={t('inquiry.placeholders.message')} className={inputClass} {...bind('message', register('message'))} />
+      </Field>
+
+      <div>
+        <label className="flex items-start gap-3 text-sm">
+          <input
+            type="checkbox"
+            className="mt-1 size-5 shrink-0 accent-brand-900"
+            aria-invalid={errors.consent ? true : undefined}
+            aria-describedby={describedBy('consent')}
+            {...register('consent')}
+          />
+          <span>{t('inquiry.consent', { brand: brand.name })}</span>
+        </label>
+        {errors.consent?.message && (
+          <p id={`${id('consent')}-error`} role="alert" className="mt-1.5 text-sm text-red-700">
+            {t(errors.consent.message)}
+          </p>
+        )}
+      </div>
+
+      {mutation.isError && (
+        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">
+          {t('inquiry.errors.submitFailed')}
+        </p>
+      )}
+
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <Button type="submit" size="lg" disabled={mutation.isPending} className="sm:flex-1">
+          {mutation.isPending ? t('inquiry.submitting') : t('inquiry.submit')}
+        </Button>
+        <Button variant="outline" size="lg" onClick={() => void sendViaWhatsApp()} className="sm:flex-1">
+          <MessageCircle aria-hidden="true" className="size-5" />
+          {t('inquiry.whatsappInstead')}
+        </Button>
+      </div>
+    </form>
+  );
+}

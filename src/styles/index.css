@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Tailwind v4 turns every --color-* / --shadow-* variable here
+ * into utilities (bg-brand-900, text-gold-700, shadow-card, ...).
+ * Changing the palette means editing this block only.
+ */
+@theme {
+  --color-brand-900: #234c3a; /* Deep Emerald: primary actions, dark sections */
+  --color-brand-700: #315b48; /* Forest Green: hover, secondary dark */
+  --color-brand-500: #547b60; /* Olive Green: icons, accents */
+
+  --color-ivory: #faf8f1; /* page background */
+  --color-cream: #f5f0e4; /* alternate section background */
+  --color-sage: #dce8db; /* secondary surfaces */
+  --color-sand: #d8b9a3; /* warm accent */
+
+  --color-gold-500: #c69a53; /* decorative highlights, text on dark */
+  --color-gold-700: #86602a; /* gold for text on light (passes contrast) */
+
+  --color-ink: #1f2a24; /* body text */
+  --color-ink-soft: #4a5a50; /* secondary text */
+
+  --shadow-card: 0 1px 2px rgb(35 76 58 / 0.06), 0 10px 28px -14px rgb(35 76 58 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(35 76 58 / 0.08), 0 18px 36px -16px rgb(35 76 58 / 0.3);
+}
+
+/*
+ * Per-language font stacks. The <html lang> attribute is set by the i18n
+ * layer, so fonts switch automatically with the language.
+ */
+:root {
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-heading: 'Playfair Display Variable', Georgia, serif;
+}
+html[lang='ar'] {
+  --font-body: 'Noto Naskh Arabic Variable', 'Noto Sans Arabic Variable', system-ui, sans-serif;
+  --font-heading: 'Noto Naskh Arabic Variable', serif;
+}
+html[lang='ps'],
+html[lang='fa'] {
+  --font-body: 'Noto Sans Arabic Variable', system-ui, sans-serif;
+  --font-heading: 'Noto Sans Arabic Variable', sans-serif;
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-brand-900);
+  }
+  /* Arabic script needs more line height and slightly larger text. */
+  html[dir='rtl'] body {
+    font-size: 1.0625rem;
+    line-height: 1.9;
+  }
+  html[dir='rtl'] h1,
+  html[dir='rtl'] h2,
+  html[dir='rtl'] h3,
+  html[dir='rtl'] h4 {
+    line-height: 1.5;
+  }
+  /* Letter-spacing breaks Arabic letter joining, so it is disabled in RTL. */
+  html[dir='rtl'] * {
+    letter-spacing: 0 !important;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold-700);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-sage);
+  }
+}
+
+/* Subtle eight-point-star lattice used as a decorative overlay. */
+.pattern-star {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C69A53' stroke-opacity='.32' stroke-width='1'%3E%3Crect x='14' y='14' width='36' height='36'/%3E%3Crect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+.pattern-star-soft {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23547B60' stroke-opacity='.14' stroke-width='1'%3E%3Crect x='14' y='14' width='36' height='36'/%3E%3Crect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
