@@ -73,9 +73,11 @@ export interface Testimonial {
   quote: LocalizedString;
   authorName: LocalizedString;
   authorRole: LocalizedString;
+  authorPhoto?: string;
   videoUrl: string | null;
   isPlaceholder: boolean;
 }
+
 
 export type PricingPlanKind = 'individual' | 'family' | 'custom';
 
@@ -94,6 +96,33 @@ export interface FamilyPlan extends PricingPlan {
   kind: 'family';
   maxStudents: number | null;
 }
+
+
+
+export interface PricingCurrency {
+  code: string;
+  name: string;
+  symbol: string;
+}
+
+export interface SiblingDiscountTier {
+  children: number;
+  percentage: number;
+}
+
+export interface PricingConfiguration {
+  weeklyFrequencies: number[];
+  classDurations: number[];
+  billingPeriod: 'monthly';
+  trialAvailable: boolean;
+  features: LocalizedList;
+
+  currencies: PricingCurrency[];
+  defaultCurrency: string;
+  siblingDiscounts: SiblingDiscountTier[];
+}
+
+
 
 export type ProgramKind = 'weekly' | 'family' | 'revision' | 'special' | 'seasonal';
 

@@ -7,7 +7,7 @@ import { env } from './env';
  * because translated text uses the {{brand}} placeholder instead of the name.
  */
 export const brand = {
-  name: 'Noor Academy',
+  name: 'Zadud Darain Academy',
   email: env.contactEmail,
   whatsappNumber: env.whatsappNumber,
   siteUrl: env.siteUrl,

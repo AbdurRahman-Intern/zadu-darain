@@ -37,16 +37,46 @@
     "teachingMethod": "Teaching Method"
   },
   "seo": {
-    "home": { "title": "Online Quran and Islamic Classes for Children and Adults", "description": "Qualified teachers, flexible schedules and a safe online learning environment for Quran, Tajweed, Hifz, Arabic and Islamic studies. Book a free trial." },
-    "courses": { "title": "Islamic Courses", "description": "Quran Reading, Noorani Qaida, Tajweed, Hifz, Aqeedah, Islamic Studies, Akhlaq, Arabic and Tafseer for every age and level." },
-    "about": { "title": "About Us", "description": "Our mission, vision, values and commitment to families." },
-    "method": { "title": "Our Teaching Method", "description": "A simple learning journey: assessment, teacher matching, regular lessons, progress monitoring and feedback." },
-    "teachers": { "title": "Our Teachers", "description": "Meet the dedicated teachers who guide our students." },
-    "pricing": { "title": "Pricing and Plans", "description": "Individual, family and custom plans for online Islamic education." },
-    "programs": { "title": "Extra Programs", "description": "Weekly circles, family sessions, Quran revision and seasonal programs." },
-    "faq": { "title": "Frequently Asked Questions", "description": "Answers about classes, teachers, pricing and joining online." },
-    "contact": { "title": "Contact and Free Trial", "description": "Book a free trial or ask us a question by form or WhatsApp." },
-    "notFound": { "title": "Page not found", "description": "This page could not be found." }
+    "home": {
+      "title": "Online Quran and Islamic Classes for Children and Adults",
+      "description": "Qualified teachers, flexible schedules and a safe online learning environment for Quran, Tajweed, Hifz, Arabic and Islamic studies. Book a free trial."
+    },
+    "courses": {
+      "title": "Islamic Courses",
+      "description": "Quran Reading, Noorani Qaida, Tajweed, Hifz, Aqeedah, Islamic Studies, Akhlaq, Arabic and Tafseer for every age and level."
+    },
+    "about": {
+      "title": "About Us",
+      "description": "Our mission, vision, values and commitment to families."
+    },
+    "method": {
+      "title": "Our Teaching Method",
+      "description": "A simple learning journey: assessment, teacher matching, regular lessons, progress monitoring and feedback."
+    },
+    "teachers": {
+      "title": "Our Teachers",
+      "description": "Meet the dedicated teachers who guide our students."
+    },
+    "pricing": {
+      "title": "Pricing and Plans",
+      "description": "Individual, family and custom plans for online Islamic education."
+    },
+    "programs": {
+      "title": "Extra Programs",
+      "description": "Weekly circles, family sessions, Quran revision and seasonal programs."
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "description": "Answers about classes, teachers, pricing and joining online."
+    },
+    "contact": {
+      "title": "Contact and Free Trial",
+      "description": "Book a free trial or ask us a question by form or WhatsApp."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "This page could not be found."
+    }
   },
   "hero": {
     "eyebrow": "Learn · Grow · Practice",
@@ -58,10 +88,22 @@
     "imageAlt": "A father reading the Quran with his son and daughter, with a mosque behind them"
   },
   "trust": {
-    "qualified": { "title": "Qualified Teachers", "text": "Caring, trained educators" },
-    "safe": { "title": "Safe Learning Environment", "text": "A respectful space for families" },
-    "personalized": { "title": "Personalized Learning", "text": "Lessons fit each learner" },
-    "flexible": { "title": "Flexible Schedules", "text": "Classes that fit your day" }
+    "qualified": {
+      "title": "Qualified Teachers",
+      "text": "Caring, trained educators"
+    },
+    "safe": {
+      "title": "Safe Learning Environment",
+      "text": "A respectful space for families"
+    },
+    "personalized": {
+      "title": "Personalized Learning",
+      "text": "Lessons fit each learner"
+    },
+    "flexible": {
+      "title": "Flexible Schedules",
+      "text": "Classes that fit your day"
+    }
   },
   "homeCourses": {
     "eyebrow": "Our courses",
@@ -75,7 +117,13 @@
     "searchPlaceholder": "Search by course name",
     "filterLabel": "Course category",
     "noResults": "No courses match your search.",
-    "categories": { "all": "All", "quran": "Quran", "arabic": "Arabic", "islamic-studies": "Islamic Studies", "character": "Character" }
+    "categories": {
+      "all": "All",
+      "quran": "Quran",
+      "arabic": "Arabic",
+      "islamic-studies": "Islamic Studies",
+      "character": "Character"
+    }
   },
   "courseDetail": {
     "overview": "Course overview",
@@ -88,8 +136,18 @@
     "info": "Course information",
     "ageGroup": "Age group",
     "level": "Level",
-    "ageGroups": { "children": "Children", "teens": "Teens", "adults": "Adults", "all": "All ages" },
-    "levels": { "beginner": "Beginner", "intermediate": "Intermediate", "advanced": "Advanced", "all": "All levels" },
+    "ageGroups": {
+      "children": "Children",
+      "teens": "Teens",
+      "adults": "Adults",
+      "all": "All ages"
+    },
+    "levels": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced",
+      "all": "All levels"
+    },
     "enquireTitle": "Ready to start?",
     "enquireText": "Book a free trial or ask us about this course on WhatsApp.",
     "notFoundTitle": "Course not found",
@@ -100,21 +158,48 @@
     "eyebrow": "Why choose us",
     "title": "A Trusted Academy for Your Family",
     "text": "We are committed to providing quality Islamic education in a supportive and engaging environment.",
-    "personalized": { "title": "Personalized Learning", "text": "Every student begins at their own level and pace." },
-    "dedicated": { "title": "Dedicated Teachers", "text": "Patient teachers who care about each learner." },
-    "structured": { "title": "Structured Curriculum", "text": "Clear steps from the first letters to deeper study." },
-    "multilingual": { "title": "Multilingual Support", "text": "Support in English, Arabic, Pashto and Dari." }
+    "personalized": {
+      "title": "Personalized Learning",
+      "text": "Every student begins at their own level and pace."
+    },
+    "dedicated": {
+      "title": "Dedicated Teachers",
+      "text": "Patient teachers who care about each learner."
+    },
+    "structured": {
+      "title": "Structured Curriculum",
+      "text": "Clear steps from the first letters to deeper study."
+    },
+    "multilingual": {
+      "title": "Multilingual Support",
+      "text": "Support in English, Arabic, Pashto and Dari."
+    }
   },
   "method": {
     "eyebrow": "How it works",
     "title": "Our Teaching Method",
     "subtitle": "A simple and effective learning journey.",
     "steps": {
-      "assess": { "title": "Initial assessment", "text": "We meet the student and understand their level and goals." },
-      "select": { "title": "Course and teacher selection", "text": "We recommend the right course and match a suitable teacher." },
-      "lessons": { "title": "Regular online lessons", "text": "Live lessons at a time that suits the family." },
-      "monitor": { "title": "Progress monitoring", "text": "Teachers track progress lesson by lesson." },
-      "feedback": { "title": "Feedback and improvement", "text": "Clear feedback helps students keep improving." }
+      "assess": {
+        "title": "Initial assessment",
+        "text": "We meet the student and understand their level and goals."
+      },
+      "select": {
+        "title": "Course and teacher selection",
+        "text": "We recommend the right course and match a suitable teacher."
+      },
+      "lessons": {
+        "title": "Regular online lessons",
+        "text": "Live lessons at a time that suits the family."
+      },
+      "monitor": {
+        "title": "Progress monitoring",
+        "text": "Teachers track progress lesson by lesson."
+      },
+      "feedback": {
+        "title": "Feedback and improvement",
+        "text": "Clear feedback helps students keep improving."
+      }
     },
     "videoTitle": "Watch how a lesson works",
     "videoSoon": "Video coming soon",
@@ -146,21 +231,13 @@
     "next": "Next testimonial",
     "goTo": "Show testimonial {{number}}",
     "videoSoon": "Video testimonial coming soon",
-    "types": { "written": "Written feedback", "parent": "Parent feedback", "video": "Video feedback" }
+    "types": {
+      "written": "Written feedback",
+      "parent": "Parent feedback",
+      "video": "Video feedback"
+    }
   },
-  "pricing": {
-    "eyebrow": "Pricing plans",
-    "title": "Flexible Plans for Every Family",
-    "subtitle": "Choose the plan that fits your needs.",
-    "mostPopular": "Most popular",
-    "contactForPricing": "Contact us for pricing",
-    "perMonth": "{{amount}} {{currency}} / month",
-    "perClass": "{{amount}} {{currency}} / class",
-    "getStarted": "Get Started",
-    "choosePlan": "Choose Plan",
-    "contactUs": "Contact Us",
-    "note": "Pricing is confirmed with you after your free trial."
-  },
+
   "programs": {
     "eyebrow": "Extra programs",
     "title": "Weekly and Extra Programs",
@@ -173,7 +250,14 @@
     "title": "Frequently Asked Questions",
     "subtitle": "Find answers to common questions.",
     "categoryLabel": "Question category",
-    "categories": { "all": "All", "general": "General", "classes": "Classes", "teachers": "Teachers", "pricing": "Pricing", "technical": "Technical" },
+    "categories": {
+      "all": "All",
+      "general": "General",
+      "classes": "Classes",
+      "teachers": "Teachers",
+      "pricing": "Pricing",
+      "technical": "Technical"
+    },
     "stillTitle": "Still have questions?",
     "stillText": "We are happy to help you choose the right course."
   },
@@ -196,16 +280,34 @@
     "subtitle": "Our mission, vision and values.",
     "introTitle": "Who we are",
     "introText": "{{brand}} offers online Islamic education for children and adults. We teach the Quran, Arabic and Islamic studies with care, patience and respect for every family.",
-    "mission": { "title": "Our Mission", "text": "To provide accessible, high-quality Islamic education that helps learners grow in faith, knowledge and good character." },
-    "vision": { "title": "Our Vision", "text": "A community of confident Muslims who learn, understand and live by the teachings of Islam." },
+    "mission": {
+      "title": "Our Mission",
+      "text": "To provide accessible, high-quality Islamic education that helps learners grow in faith, knowledge and good character."
+    },
+    "vision": {
+      "title": "Our Vision",
+      "text": "A community of confident Muslims who learn, understand and live by the teachings of Islam."
+    },
     "philosophyTitle": "Educational philosophy",
     "philosophyText": "We believe learning works best when it is gentle, consistent and personal. Students progress step by step, with regular feedback and encouragement, and parents are kept involved.",
     "valuesTitle": "Our core values",
     "values": {
-      "faith": { "title": "Faith first", "text": "Learning rooted in sincerity and love for the Quran." },
-      "knowledge": { "title": "Knowledge for life", "text": "Understanding that students can apply every day." },
-      "character": { "title": "Good character", "text": "Manners and kindness are taught alongside knowledge." },
-      "service": { "title": "Service to community", "text": "Education that serves families and their communities." }
+      "faith": {
+        "title": "Faith first",
+        "text": "Learning rooted in sincerity and love for the Quran."
+      },
+      "knowledge": {
+        "title": "Knowledge for life",
+        "text": "Understanding that students can apply every day."
+      },
+      "character": {
+        "title": "Good character",
+        "text": "Manners and kindness are taught alongside knowledge."
+      },
+      "service": {
+        "title": "Service to community",
+        "text": "Education that serves families and their communities."
+      }
     },
     "commitmentTitle": "Our commitment to families",
     "commitmentText": "Parents are our partners. We communicate clearly, respect your family's values, protect children's privacy and ask only for the information we need.",
@@ -238,9 +340,19 @@
       "country": "Where you live",
       "message": "Anything we should know?"
     },
-    "ageGroups": { "children": "Child (up to 12)", "teens": "Teen (13 to 17)", "adults": "Adult (18+)" },
+    "ageGroups": {
+      "children": "Child (up to 12)",
+      "teens": "Teen (13 to 17)",
+      "adults": "Adult (18+)"
+    },
     "undecidedCourse": "I'm not sure yet",
-    "schedules": { "morning": "Morning", "afternoon": "Afternoon", "evening": "Evening", "weekend": "Weekend", "flexible": "Flexible" },
+    "schedules": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening",
+      "weekend": "Weekend",
+      "flexible": "Flexible"
+    },
     "consent": "I agree that {{brand}} may contact me about this request.",
     "choose": "Select an option",
     "submit": "Send Request",
@@ -270,5 +382,34 @@
     "emailTitle": "Email",
     "locationTitle": "Location",
     "locationText": "Online, worldwide"
+  },
+
+  "pricing": {
+    "eyebrow": "SIMPLE & FLEXIBLE PRICING",
+    "title": "Learning that fits your schedule",
+    "subtitle": "Choose a schedule that works for you and your family. Contact us for a personalised tuition quote.",
+    "flexibleLearning": "Flexible learning",
+    "builderTitle": "Build your learning schedule",
+    "builderDescription": "Choose how often you would like to learn and how long each lesson should be.",
+    "weeklyFrequency": "How many classes each week?",
+    "classesPerWeek": "Classes per week",
+    "weeklySchedule": "Every week",
+    "classDuration": "Duration of each class",
+    "minutes": "minutes",
+    "perClass": "Per class",
+    "included": "Your learning experience includes",
+    "yourLearningPlan": "YOUR LEARNING PLAN",
+    "personalisedPlan": "A plan made for you",
+    "summaryDescription": "Here is a summary of the schedule you selected.",
+    "estimatedMonthlyClasses": "Estimated classes per month",
+    "monthlyEstimateNote": "This estimate uses a four-week month. Your actual monthly schedule may vary.",
+    "tuition": "Your tuition",
+    "contactForPricing": "Contact us for pricing",
+    "quoteDescription": "We'll discuss your schedule and provide the appropriate tuition details.",
+    "requestQuote": "Request a tuition quote",
+    "freeTrialTitle": "Try a free class first",
+    "freeTrialDescription": "Meet your teacher and experience a lesson before deciding to enrol.",
+    "bookFreeTrial": "Book your free trial",
+    "note": "Have questions? Our team can help you choose a suitable learning schedule."
   }
 }
