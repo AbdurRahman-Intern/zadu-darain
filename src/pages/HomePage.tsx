@@ -8,7 +8,6 @@ import { CourseGrid } from "@/features/courses/components/CourseGrid";
 import { FaqList } from "@/features/faq/components/FaqList";
 import { CtaBand } from "@/features/home/components/CtaBand";
 import { HeroSection } from "@/features/home/components/HeroSection";
-import { WhyChooseUs } from "@/features/home/components/WhyChooseUs";
 import { PricingGrid } from "@/features/pricing/components/PricingGrid";
 import { ProgramGrid } from "@/features/programs/components/ProgramGrid";
 import { MethodSteps } from "@/features/teaching-method/components/MethodSteps";
