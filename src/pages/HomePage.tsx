@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
 import { Seo } from "@/components/shared/Seo";
-import { ChildReading } from "@/components/illustrations/ChildReading";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Section";
@@ -9,11 +8,10 @@ import { FaqList } from "@/features/faq/components/FaqList";
 import { CtaBand } from "@/features/home/components/CtaBand";
 import { HeroSection } from "@/features/home/components/HeroSection";
 import { PricingGrid } from "@/features/pricing/components/PricingGrid";
-import { ProgramGrid } from "@/features/programs/components/ProgramGrid";
 import { MethodSteps } from "@/features/teaching-method/components/MethodSteps";
 import { VideoPanel } from "@/features/teaching-method/components/VideoPanel";
 import { TeacherGrid } from "@/features/teachers/components/TeacherGrid";
-import { TestimonialCarousel } from "@/features/testimonials/components/TestimonialCarousel";
+import HomeTestimonialsSection from "@/features/home/components/HomeTestimonialsSection";
 
 /*
  * Homepage story: promise (hero) -> trust -> what we teach -> why us ->
@@ -105,55 +103,58 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section tone="cream" labelledBy="testimonials-title">
-        <SectionHeading
-          id="testimonials-title"
-          eyebrow={t("testimonials.eyebrow")}
-          title={t("testimonials.title")}
-          subtitle={t("testimonials.subtitle")}
-        />
-        <TestimonialCarousel />
-      </Section>
+      <HomeTestimonialsSection />
 
       <Section tone="ivory" labelledBy="pricing-title">
-        {/* <SectionHeading
-          id="pricing-title"
-          eyebrow={t("pricing.eyebrow")}
-          title={t("pricing.title")}
-          subtitle={t("pricing.subtitle")}
-        /> */}
         <PricingGrid />
       </Section>
 
-      <Section tone="white" labelledBy="programs-title">
-        <SectionHeading
-          id="programs-title"
-          eyebrow={t("programs.eyebrow")}
-          title={t("programs.title")}
-          subtitle={t("programs.subtitle")}
-        />
-        <ProgramGrid />
-      </Section>
-
+      {/* Replace your existing FAQ <Section> with this block */}
       <Section tone="cream" labelledBy="faq-title">
-        <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.5fr]">
-          <div className="text-center lg:sticky lg:top-28">
-            <SectionHeading
-              id="faq-title"
-              align="start"
-              eyebrow={t("faq.eyebrow")}
-              title={t("faq.title")}
-              subtitle={t("faq.subtitle")}
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.6fr]">
+          {/* Illustration */}
+          <div aria-hidden="true" className="relative hidden self-end lg:block">
+            {/* soft arch behind the child */}
+            <div className="absolute inset-x-4 bottom-0 top-8 rounded-t-full border border-amber-200/60 bg-amber-100/50" />
+
+            {/* question marks */}
+            <span className="absolute left-6 top-24 -rotate-12 font-serif text-4xl font-bold text-brand-900">
+              ?
+            </span>
+            <span className="absolute left-16 top-12 -rotate-6 font-serif text-5xl font-bold text-brand-900">
+              ?
+            </span>
+            <span className="absolute left-32 top-6 rotate-12 font-serif text-6xl font-bold text-brand-900">
+              ?
+            </span>
+
+            <img
+              src="/images/faq-child.png"
+              alt=""
+              className="relative mx-auto w-full max-w-sm object-contain pt-32"
             />
-            <ChildReading className="mx-auto hidden h-64 lg:block" />
           </div>
+
+          {/* Heading + questions */}
           <div>
-            <FaqList limit={5} />
-            <div className="mt-6 text-center">
-              <ButtonLink to="/faq" variant="outline">
-                {t("common.viewAll")}
-                <ArrowIcon />
-              </ButtonLink>
+            <h2
+              id="faq-title"
+              className="text-center font-serif text-3xl font-bold text-slate-900 sm:text-4xl lg:text-start lg:text-5xl"
+            >
+              {t("faq.title")}
+            </h2>
+            <p className="mt-3 text-center text-lg text-slate-600 lg:text-start">
+              {t("faq.subtitle")}
+            </p>
+
+            <div className="mt-8 lg:ms-8">
+              <FaqList limit={5} />
+              <div className="mt-6 text-center">
+                <ButtonLink to="/faq" variant="outline">
+                  {t("common.viewAll")}
+                  <ArrowIcon />
+                </ButtonLink>
+              </div>
             </div>
           </div>
         </div>

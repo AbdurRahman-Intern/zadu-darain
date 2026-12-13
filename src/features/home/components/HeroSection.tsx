@@ -3,6 +3,7 @@ import { ArrowRight, MessageCircle, Sparkles, Video, Gift } from "lucide-react";
 import TrustStrip from "./TrustStrip";
 import TrustCard from "./TrustCard";
 
+
 /** Image behind the title on phones and tablets. Swap in /images/quran-family.png if you prefer. */
 const MOBILE_BANNER_IMAGE = "/images/masque-imagery-bg.png";
 
