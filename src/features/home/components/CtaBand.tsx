@@ -11,7 +11,7 @@ export function CtaBand() {
   return (
     <section
       aria-labelledby="cta-title"
-      className="relative overflow-hidden bg-gradient-to-b from-brand-900 via-[#132E22] to-[#0B1C14] pb-36 pt-20 text-center text-ivory sm:pb-44 sm:pt-24"
+      className="relative overflow-hidden bg-gradient-to-b from-brand-900 via-[#3D1325] to-[#2A0C19] pb-36 pt-20 text-center text-ivory sm:pb-44 sm:pt-24"
     >
       {/* Subtle gold top hairline */}
       <div
@@ -27,12 +27,12 @@ export function CtaBand() {
 
       {/* Mosque skyline silhouette */}
       <MosqueSkyline
-        fill="#315B48"
+        fill="#662742"
         className="pointer-events-none absolute inset-x-0 bottom-0 w-full opacity-55"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0B1C14] via-[#0B1C14]/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#2A0C19] via-[#2A0C19]/40 to-transparent"
       />
 
       <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
@@ -84,7 +84,7 @@ export function CtaBand() {
             rel="noopener noreferrer"
             variant="light"
             size="lg"
-            className="w-full justify-center border border-white/15 bg-white/10 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:bg-white/15 sm:w-auto"
+            className="w-full justify-center border border-white/15 bg-white/10 !text-ivory backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:bg-white/15 sm:w-auto"
           >
             <MessageCircle
               aria-hidden="true"

@@ -1,3 +1,4 @@
+import { asset } from '@/lib/asset';
 import { ll, ls } from '@/lib/localized';
 import type { Teacher } from '@/types';
 
@@ -33,7 +34,7 @@ export const teachersMock: Teacher[] = [
     experienceYears: null,
     bio: bioTbd,
     courseSlugs: ['quran-reading', 'tajweed'],
-    photoUrl: null,
+    photoUrl: asset('images/teachers/sample-1.jpg'),
     isPlaceholder: true,
   },
   {
@@ -47,7 +48,7 @@ export const teachersMock: Teacher[] = [
     experienceYears: null,
     bio: bioTbd,
     courseSlugs: ['noorani-qaida', 'akhlaq'],
-    photoUrl: null,
+    photoUrl: asset('images/teachers/sample-2.jpg'),
     isPlaceholder: true,
   },
   {
@@ -61,7 +62,7 @@ export const teachersMock: Teacher[] = [
     experienceYears: null,
     bio: bioTbd,
     courseSlugs: ['arabic-sarf', 'tafseer'],
-    photoUrl: null,
+    photoUrl: asset('images/teachers/sample-3.jpg'),
     isPlaceholder: true,
   },
   {
@@ -75,7 +76,7 @@ export const teachersMock: Teacher[] = [
     experienceYears: null,
     bio: bioTbd,
     courseSlugs: ['hifz-ul-quran', 'islamic-studies', 'aqeedah'],
-    photoUrl: null,
+    photoUrl: asset('images/teachers/sample-4.jpg'),
     isPlaceholder: true,
   },
 ];

@@ -53,7 +53,7 @@ export default function AboutPage() {
       </Section>
 
       <Section tone="dark" labelledBy="values">
-        <MosqueSkyline fill="#315B48" className="pointer-events-none absolute inset-x-0 bottom-0 w-full opacity-60" />
+        <MosqueSkyline fill="#662742" className="pointer-events-none absolute inset-x-0 bottom-0 w-full opacity-60" />
         <div className="relative">
           <SectionHeading id="values" tone="dark" title={t('about.valuesTitle')} />
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

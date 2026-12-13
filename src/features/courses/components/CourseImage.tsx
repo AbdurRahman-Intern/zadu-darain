@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import { useEffect, useRef, useState } from "react";
 import { CourseIllustration } from "@/components/illustrations/CourseIllustration";
 import { cn } from "@/lib/cn";
@@ -9,17 +10,16 @@ import type { CourseIconKey } from "@/types";
  * Change the extensions here if you use .webp or .png.
  */
 export const COURSE_IMAGES: Record<CourseIconKey, string> = {
-  "quran-reading": "/images/courses/quran-reading.jpg",
-  "noorani-qaida": "/images/courses/noorani-qaida.jpg",
-  // tajweed: '/images/courses/tajweed.jpg',
-  tajweed: "/images/quran-family.png", // temporary placeholder until we have a real tajweed photo
+  "quran-reading": asset("images/courses/quran-reading.jpg"),
+  "noorani-qaida": asset("images/courses/noorani-qaida.jpg"),
+  tajweed: asset("images/courses/tajweed.jpg"),
 
-  hifz: "/images/courses/hifz.jpg",
-  aqeedah: "/images/courses/aqeedah.jpg",
-  "islamic-studies": "/images/courses/islamic-studies.jpg",
-  akhlaq: "/images/courses/akhlaq.jpg",
-  "arabic-sarf": "/images/courses/arabic-sarf.jpg",
-  tafseer: "/images/courses/tafseer.jpg",
+  hifz: asset("images/courses/hifz.jpg"),
+  aqeedah: asset("images/courses/aqeedah.jpg"),
+  "islamic-studies": asset("images/courses/islamic-studies.jpg"),
+  akhlaq: asset("images/courses/akhlaq.jpg"),
+  "arabic-sarf": asset("images/courses/arabic-sarf.jpg"),
+  tafseer: asset("images/courses/tafseer.jpg"),
 };
 
 interface CourseImageProps {
@@ -61,7 +61,7 @@ export function CourseImage({ iconKey, src, className }: CourseImageProps) {
       {status === "loading" && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#FFFBEF] to-[#F1E8C9]"
+          className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#FFECF1] to-[#F3C7D2]"
         />
       )}
       <img

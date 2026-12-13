@@ -4,12 +4,12 @@ import type { SVGProps } from 'react';
 export function LeafSprig(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 120 160" fill="none" aria-hidden="true" {...props}>
-      <path d="M60 158C58 110 62 60 78 6" stroke="#547B60" strokeWidth="2.5" strokeLinecap="round" />
-      <g fill="#547B60" fillOpacity=".55">
+      <path d="M60 158C58 110 62 60 78 6" stroke="#963961" strokeWidth="2.5" strokeLinecap="round" />
+      <g fill="#963961" fillOpacity=".55">
         <path d="M60 130C36 126 22 108 20 90c24 2 40 18 40 40z" />
-        <path d="M62 100c24-4 38-22 40-40-24 2-40 18-40 40z" fill="#315B48" fillOpacity=".5" />
+        <path d="M62 100c24-4 38-22 40-40-24 2-40 18-40 40z" fill="#662742" fillOpacity=".5" />
         <path d="M66 74C44 70 32 54 30 38c22 2 36 16 36 36z" />
-        <path d="M72 46c18-4 28-18 30-32-18 2-30 14-30 32z" fill="#315B48" fillOpacity=".5" />
+        <path d="M72 46c18-4 28-18 30-32-18 2-30 14-30 32z" fill="#662742" fillOpacity=".5" />
       </g>
     </svg>
   );
@@ -19,7 +19,7 @@ export function LeafSprig(props: SVGProps<SVGSVGElement>) {
  * Wide mosque skyline silhouette. `fill` takes any CSS colour so it works on any background.
  * Its height follows the viewport width (clamp) so the domes are never cropped.
  */
-export function MosqueSkyline({ fill = '#DCE8DB', style, ...props }: SVGProps<SVGSVGElement> & { fill?: string }) {
+export function MosqueSkyline({ fill = '#F1C8DA', style, ...props }: SVGProps<SVGSVGElement> & { fill?: string }) {
   return (
     <svg
       viewBox="0 0 1600 160"

@@ -21,7 +21,7 @@ const makePattern = (stroke: string, opacity: number) =>
       </g>
     </svg>`,
   );
-const PATTERN_LIGHT = makePattern("#1B4332", 0.06);
+const PATTERN_LIGHT = makePattern("#541A33", 0.06);
 const PATTERN_DARK = makePattern("#E8C766", 0.1);
 
 interface SectionProps {
@@ -73,7 +73,7 @@ export function Section({
         <div
           className={cn(
             "absolute -bottom-24 -end-24 h-72 w-72 rounded-full blur-3xl",
-            dark ? "bg-[#2D6A4F]/40" : "bg-[#2D6A4F]/10",
+            dark ? "bg-[#722546]/40" : "bg-[#722546]/10",
           )}
         />
       </div>
@@ -132,7 +132,7 @@ export function SectionHeading({
         id={id}
         className={cn(
           "text-balance text-3xl font-bold leading-[1.15] sm:text-4xl lg:text-[44px]",
-          dark ? "text-ivory" : "text-[#1A2E22]",
+          dark ? "text-ivory" : "text-[#3F1829]",
         )}
       >
         {title}

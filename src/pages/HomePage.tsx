@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import { useTranslation } from "react-i18next";
 import { Seo } from "@/components/shared/Seo";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
@@ -95,7 +96,7 @@ export default function HomePage() {
           </div>
           <ButtonLink
             to="/teachers"
-            className="group inline-flex items-center gap-2.5 rounded-full border border-[#C59B38]/40 bg-[#FBF6E6] px-7 py-3.5 text-sm font-semibold text-[#1B4332] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#1B4332] hover:bg-[#1B4332] hover:text-white hover:shadow-lg hover:shadow-[#1B4332]/25"
+            className="group inline-flex items-center gap-2.5 rounded-full border border-[#C59B38]/40 bg-[#FBE6EB] px-7 py-3.5 text-sm font-semibold text-[#541A33] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#541A33] hover:bg-[#541A33] hover:text-white hover:shadow-lg hover:shadow-[#541A33]/25"
           >
             {t("common.viewAll")}
             <ArrowIcon className="size-4 text-[#C59B38] transition duration-300 group-hover:translate-x-1 group-hover:text-[#E8C766] rtl:group-hover:-translate-x-1" />
@@ -115,7 +116,7 @@ export default function HomePage() {
           {/* Illustration */}
           <div aria-hidden="true" className="relative hidden self-end lg:block">
             {/* soft arch behind the child */}
-            <div className="absolute inset-x-4 bottom-0 top-8 rounded-t-full border border-amber-200/60 bg-amber-100/50" />
+            <div className="absolute inset-x-4 bottom-0 top-8 rounded-t-full border border-rose-200/60 bg-rose-100/50" />
 
             {/* question marks */}
             <span className="absolute left-6 top-24 -rotate-12 font-serif text-4xl font-bold text-brand-900">
@@ -129,7 +130,7 @@ export default function HomePage() {
             </span>
 
             <img
-              src="/images/faq-child.png"
+              src={asset("images/faq-child.png")}
               alt=""
               className="relative mx-auto w-full max-w-sm object-contain pt-32"
             />

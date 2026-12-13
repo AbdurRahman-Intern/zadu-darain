@@ -61,10 +61,10 @@ export const TrustStrip: React.FC = () => {
       `}</style>
 
       <div className="mx-auto max-w-6xl">
-        <div className="relative overflow-hidden rounded-t-[28px] border border-b-0 border-[#C59B38]/30 bg-gradient-to-b from-[#FFFBEF] via-[#FBF6E6] to-[#F5EDD3] px-4 pb-6 pt-6 shadow-[0_-16px_50px_rgba(27,67,50,0.12)] sm:rounded-t-[40px] sm:px-8 sm:pt-8 lg:px-10">
+        <div className="relative overflow-hidden rounded-t-[28px] border border-b-0 border-[#C59B38]/30 bg-gradient-to-b from-[#FFECF1] via-[#FBE6EB] to-[#F6D2DB] px-4 pb-6 pt-6 shadow-[0_-16px_50px_rgba(84,26,51,0.12)] sm:rounded-t-[40px] sm:px-8 sm:pt-8 lg:px-10">
           {/* decorative glows */}
           <div className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-[#E8C766]/30 blur-3xl" />
-          <div className="pointer-events-none absolute -right-16 -top-10 h-48 w-48 rounded-full bg-[#2D6A4F]/10 blur-3xl" />
+          <div className="pointer-events-none absolute -right-16 -top-10 h-48 w-48 rounded-full bg-[#722546]/10 blur-3xl" />
           <span className="pointer-events-none absolute inset-x-10 top-0 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#C59B38] to-transparent" />
 
           {/* Heading */}
@@ -74,7 +74,7 @@ export const TrustStrip: React.FC = () => {
               Why families trust us
               <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#C59B38]" />
             </p>
-            <h2 className="mt-2 font-serif text-xl font-bold text-[#1A2E22] sm:text-2xl lg:text-[28px]">
+            <h2 className="mt-2 font-serif text-xl font-bold text-[#3F1829] sm:text-2xl lg:text-[28px]">
               Learning the Quran, the way it should feel
             </h2>
           </div>
@@ -84,24 +84,24 @@ export const TrustStrip: React.FC = () => {
             {FEATURES.map(({ icon: Icon, title, desc }, i) => (
               <div
                 key={title}
-                className="zd-fs-up group relative overflow-hidden rounded-2xl border border-[#C59B38]/20 bg-white/80 p-3.5 shadow-sm backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:border-[#C59B38]/50 hover:shadow-[0_18px_40px_rgba(27,67,50,0.15)] sm:p-5"
+                className="zd-fs-up group relative overflow-hidden rounded-2xl border border-[#C59B38]/20 bg-white/80 p-3.5 shadow-sm backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:border-[#C59B38]/50 hover:shadow-[0_18px_40px_rgba(84,26,51,0.15)] sm:p-5"
                 style={{ animationDelay: `${0.1 + i * 0.1}s` }}
               >
                 {/* hover wash */}
-                <span className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#1B4332] to-[#2D6A4F] opacity-0 transition duration-300 group-hover:opacity-100" />
+                <span className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#541A33] to-[#722546] opacity-0 transition duration-300 group-hover:opacity-100" />
                 {/* corner number */}
                 <span className="absolute right-3 top-2 font-serif text-3xl font-bold text-[#C59B38]/15 transition group-hover:text-white/15 sm:text-4xl">
                   0{i + 1}
                 </span>
 
                 <div className="relative">
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-[#1B4332] to-[#2D6A4F] text-[#E8C766] shadow-md shadow-[#1B4332]/20 ring-1 ring-[#E8C766]/40 transition duration-300 group-hover:scale-110 group-hover:bg-none group-hover:bg-white group-hover:text-[#1B4332] sm:h-12 sm:w-12">
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-[#541A33] to-[#722546] text-[#E8C766] shadow-md shadow-[#541A33]/20 ring-1 ring-[#E8C766]/40 transition duration-300 group-hover:scale-110 group-hover:bg-none group-hover:bg-white group-hover:text-[#541A33] sm:h-12 sm:w-12">
                     <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                   </span>
-                  <h3 className="mt-3 text-[13px] font-bold leading-snug text-[#1A2E22] transition group-hover:text-white sm:text-[15px]">
+                  <h3 className="mt-3 text-[13px] font-bold leading-snug text-[#3F1829] transition group-hover:text-white sm:text-[15px]">
                     {title}
                   </h3>
-                  <p className="mt-1 text-[11.5px] leading-relaxed text-[#5B6A61] transition group-hover:text-white/85 sm:text-[13px]">
+                  <p className="mt-1 text-[11.5px] leading-relaxed text-[#8F365D] transition group-hover:text-white/85 sm:text-[13px]">
                     {desc}
                   </p>
                 </div>
@@ -115,10 +115,10 @@ export const TrustStrip: React.FC = () => {
               <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#C59B38]/50" />
               <a
                 href="#courses"
-                className="group inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.3em] text-[#8A6A1E] transition hover:text-[#1B4332]"
+                className="group inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.3em] text-[#8A6A1E] transition hover:text-[#541A33]"
               >
                 Our Courses
-                <span className="grid h-6 w-6 place-items-center rounded-full bg-[#1B4332] text-[#E8C766] shadow-md transition group-hover:scale-110">
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-[#541A33] text-[#E8C766] shadow-md transition group-hover:scale-110">
                   <ChevronDown className="zd-bob h-3.5 w-3.5" />
                 </span>
               </a>
@@ -141,7 +141,7 @@ export const TrustStrip: React.FC = () => {
                     <a
                       key={`${label}-${i}`}
                       href="#courses"
-                      className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#C59B38]/30 bg-white/90 px-4 py-2 text-[13px] font-semibold text-[#1A2E22] shadow-sm transition hover:-translate-y-0.5 hover:border-[#1B4332] hover:bg-[#1B4332] hover:text-white"
+                      className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#C59B38]/30 bg-white/90 px-4 py-2 text-[13px] font-semibold text-[#3F1829] shadow-sm transition hover:-translate-y-0.5 hover:border-[#541A33] hover:bg-[#541A33] hover:text-white"
                     >
                       <Icon className="h-4 w-4 text-[#C59B38]" />
                       {label}

@@ -159,9 +159,9 @@ export function TeacherCard({
       {/* Gold gradient border shell */}
       <div
         onMouseMove={onMove}
-        className="group relative h-full rounded-[28px] bg-gradient-to-br from-[#E8C766]/70 via-[#C59B38]/15 to-[#E8C766]/55 p-px shadow-[0_12px_30px_-14px_rgba(27,67,50,0.3)] transition duration-500 hover:-translate-y-2 hover:from-[#F6DD8E] hover:via-[#C59B38]/55 hover:to-[#F6DD8E] hover:shadow-[0_32px_60px_-18px_rgba(27,67,50,0.4)] motion-reduce:hover:translate-y-0"
+        className="group relative h-full rounded-[28px] bg-gradient-to-br from-[#E8C766]/70 via-[#C59B38]/15 to-[#E8C766]/55 p-px shadow-[0_12px_30px_-14px_rgba(84,26,51,0.3)] transition duration-500 hover:-translate-y-2 hover:from-[#F6DD8E] hover:via-[#C59B38]/55 hover:to-[#F6DD8E] hover:shadow-[0_32px_60px_-18px_rgba(84,26,51,0.4)] motion-reduce:hover:translate-y-0"
       >
-        <article className="relative flex h-full flex-col overflow-hidden rounded-[27px] bg-gradient-to-b from-white to-[#FEFCF5] p-2.5 text-center sm:p-3">
+        <article className="relative flex h-full flex-col overflow-hidden rounded-[27px] bg-gradient-to-b from-white to-[#FEF3F5] p-2.5 text-center sm:p-3">
           {/* Spotlight */}
           <span
             aria-hidden="true"
@@ -173,7 +173,7 @@ export function TeacherCard({
           />
 
           {/* Portrait stage: cream and light green, with the teacher inside a mosque arch */}
-          <div className="relative overflow-hidden rounded-[22px] bg-gradient-to-b from-[#EEF6EA] via-[#FBF6E6] to-[#F5EDD3] px-5 pt-6 sm:px-7 sm:pt-7">
+          <div className="relative overflow-hidden rounded-[22px] bg-gradient-to-b from-[#F9E7EF] via-[#FBE6EB] to-[#F6D2DB] px-5 pt-6 sm:px-7 sm:pt-7">
             <span
               aria-hidden="true"
               className="absolute inset-0"
@@ -192,7 +192,7 @@ export function TeacherCard({
                 className="absolute -inset-1.5 rounded-t-[999px] border border-dashed border-[#C59B38]/55 transition-colors duration-500 group-hover:border-[#C59B38]"
               />
               {/* the arch itself */}
-              <div className="absolute inset-0 overflow-hidden rounded-t-[999px] bg-gradient-to-b from-white to-[#DDEEDA] shadow-[inset_0_0_0_2px_rgba(255,255,255,0.8),0_12px_24px_-12px_rgba(27,67,50,0.4)] ring-1 ring-[#C59B38]/40">
+              <div className="absolute inset-0 overflow-hidden rounded-t-[999px] bg-gradient-to-b from-white to-[#F2CCDC] shadow-[inset_0_0_0_2px_rgba(255,255,255,0.8),0_12px_24px_-12px_rgba(84,26,51,0.4)] ring-1 ring-[#C59B38]/40">
                 <TeacherPhoto
                   teacher={teacher}
                   index={index}
@@ -209,14 +209,14 @@ export function TeacherCard({
 
           {/* Verified seal overlapping the stage edge */}
           <div className="relative z-10 -mt-5 flex justify-center">
-            <span className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-[#F6DD8E] to-[#C59B38] text-[#1B4332] shadow-[0_8px_18px_-6px_rgba(197,155,56,0.8)] ring-4 ring-white transition duration-500 group-hover:scale-110 group-hover:rotate-[-8deg] motion-reduce:group-hover:rotate-0">
+            <span className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-[#F6DD8E] to-[#C59B38] text-[#541A33] shadow-[0_8px_18px_-6px_rgba(197,155,56,0.8)] ring-4 ring-white transition duration-500 group-hover:scale-110 group-hover:rotate-[-8deg] motion-reduce:group-hover:rotate-0">
               <BadgeCheck aria-hidden="true" className="size-5" />
             </span>
           </div>
 
           {/* Text */}
           <div className="flex flex-1 flex-col items-center px-2 pt-2 sm:px-3">
-            <h3 className="font-display text-lg font-bold leading-snug text-[#1A2E22] sm:text-xl">
+            <h3 className="font-display text-lg font-bold leading-snug text-[#3F1829] sm:text-xl">
               {/* The stretched link makes the whole card clickable while keeping one real link for screen readers. */}
               <Link
                 to={`/teachers/${teacher.slug}`}
@@ -237,7 +237,7 @@ export function TeacherCard({
             </p>
 
             {teacher.experienceYears !== null && (
-              <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#C59B38]/25 bg-[#FBF6E6] px-3 py-1 text-xs text-[#4A5850]">
+              <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#C59B38]/25 bg-[#FBE6EB] px-3 py-1 text-xs text-[#752D4C]">
                 <Award aria-hidden="true" className="size-3.5 text-[#C59B38]" />
                 {t("common.yearsExperience", {
                   years: teacher.experienceYears,
@@ -253,7 +253,7 @@ export function TeacherCard({
 
             {/* Action pill: soft cream at rest, deep green on hover */}
             <div className="mt-auto w-full pt-4">
-              <div className="flex w-full items-center justify-center gap-2 rounded-full border border-[#C59B38]/30 bg-[#FBF6E6] px-4 py-2.5 text-xs font-semibold text-[#1B4332] transition duration-300 group-hover:border-[#1B4332] group-hover:bg-[#1B4332] group-hover:text-white group-hover:shadow-lg group-hover:shadow-[#1B4332]/25 sm:text-sm">
+              <div className="flex w-full items-center justify-center gap-2 rounded-full border border-[#C59B38]/30 bg-[#FBE6EB] px-4 py-2.5 text-xs font-semibold text-[#541A33] transition duration-300 group-hover:border-[#541A33] group-hover:bg-[#541A33] group-hover:text-white group-hover:shadow-lg group-hover:shadow-[#541A33]/25 sm:text-sm">
                 {t("common.viewProfile")}
                 <ArrowIcon className="size-3.5 text-[#C59B38] transition duration-300 group-hover:translate-x-1 group-hover:text-[#E8C766] rtl:group-hover:-translate-x-1" />
               </div>

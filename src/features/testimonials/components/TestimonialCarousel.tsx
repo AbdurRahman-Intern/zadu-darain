@@ -95,9 +95,9 @@
 //             className="
 //               group grid overflow-hidden
 //               rounded-[2rem]
-//               border border-[#E9E2D5]
-//               bg-[#FFFEFA]
-//               shadow-[0_25px_70px_rgba(35,76,58,0.10)]
+//               border border-[#F4CAD5]
+//               bg-[#FFF7F9]
+//               shadow-[0_25px_70px_rgba(81,30,52,0.10)]
 //               lg:grid-cols-[0.95fr_1.05fr]
 //               animate-[testimonialFade_0.65s_ease]
 //             "
@@ -106,7 +106,7 @@
 //             <div
 //               className="
 //               relative isolate min-h-[360px]
-//               overflow-hidden bg-[#234C3A]
+//               overflow-hidden bg-[#511E34]
 //               sm:min-h-[470px] lg:min-h-[570px]
 //             "
 //             >
@@ -130,7 +130,7 @@
 //                   flex-col items-center
 //                   justify-center gap-4
 //                   bg-gradient-to-br
-//                   from-[#315B48] to-[#173D2E]
+//                   from-[#662742] to-[#4E162E]
 //                 "
 //                 >
 //                   <div
@@ -162,7 +162,7 @@
 //                 className="
 //                 pointer-events-none absolute inset-0
 //                 bg-gradient-to-t
-//                 from-[#142F24]/80
+//                 from-[#3E1426]/80
 //                 via-transparent to-black/5
 //               "
 //               />
@@ -285,7 +285,7 @@
 //                   className="
 //                   mt-8 flex size-14 items-center
 //                   justify-center rounded-2xl
-//                   bg-[#EEF2EA] text-[#315B48]
+//                   bg-[#F8E4ED] text-[#662742]
 //                 "
 //                 >
 //                   <Quote size={27} fill="currentColor" strokeWidth={1.2} />
@@ -297,7 +297,7 @@
 //                   mt-7 font-serif
 //                   text-2xl font-medium
 //                   leading-[1.65]
-//                   text-[#234C3A]
+//                   text-[#511E34]
 //                   sm:text-3xl
 //                   lg:text-[2rem]
 //                 "
@@ -310,7 +310,7 @@
 //                   <div
 //                     className="
 //                     mt-7 overflow-hidden
-//                     rounded-2xl bg-[#173D2E]
+//                     rounded-2xl bg-[#4E162E]
 //                   "
 //                   >
 //                     {current.videoUrl ? (
@@ -352,13 +352,13 @@
 //                   mt-9 flex flex-wrap
 //                   items-center justify-between
 //                   gap-4 border-t
-//                   border-[#EAE4D8] pt-6
+//                   border-[#F4CED7] pt-6
 //                 "
 //                 >
 //                   <div>
 //                     <p
 //                       className="
-//                       font-semibold text-[#234C3A]
+//                       font-semibold text-[#511E34]
 //                     "
 //                     >
 //                       {text(current.authorName)}
@@ -366,7 +366,7 @@
 
 //                     <p
 //                       className="
-//                       mt-1 text-xs text-[#81897E]
+//                       mt-1 text-xs text-[#C1467B]
 //                     "
 //                     >
 //                       {t("testimonials.communityMember", {
@@ -392,7 +392,7 @@
 //                   <p
 //                     className="
 //                     mt-4 text-xs leading-5
-//                     text-[#8A8F85]
+//                     text-[#C45082]
 //                   "
 //                   >
 //                     {t("testimonials.sampleNotice")}
@@ -414,7 +414,7 @@
 //               <div
 //                 className="
 //                 flex items-center gap-3
-//                 text-sm font-medium text-[#234C3A]
+//                 text-sm font-medium text-[#511E34]
 //               "
 //               >
 //                 <span className="font-serif text-xl">
@@ -427,7 +427,7 @@
 //                 "
 //                 />
 
-//                 <span className="text-[#92998F]">
+//                 <span className="text-[#CA5E8D]">
 //                   {String(items.length).padStart(2, "0")}
 //                 </span>
 //               </div>
@@ -452,8 +452,8 @@
 //                       "focus-visible:outline-none focus-visible:ring-2",
 //                       "focus-visible:ring-[#C69A53]",
 //                       dotIndex === activeIndex
-//                         ? "w-10 bg-[#315B48]"
-//                         : "w-3 bg-[#315B48]/20 hover:bg-[#C69A53]",
+//                         ? "w-10 bg-[#662742]"
+//                         : "w-3 bg-[#662742]/20 hover:bg-[#C69A53]",
 //                     )}
 //                   />
 //                 ))}
@@ -480,8 +480,8 @@
 //                   className="
 //                     mr-2 flex size-10 items-center
 //                     justify-center rounded-full
-//                     text-[#315B48] transition-colors
-//                     hover:bg-[#EAF0E8]
+//                     text-[#662742] transition-colors
+//                     hover:bg-[#F5D8E5]
 //                   "
 //                 >
 //                   {isPaused ? <Play size={17} /> : <Pause size={17} />}
@@ -494,11 +494,11 @@
 //                   className="
 //                     flex size-11 items-center
 //                     justify-center rounded-full
-//                     border border-[#E5DCCB]
-//                     bg-white text-[#315B48]
+//                     border border-[#F1BFCB]
+//                     bg-white text-[#662742]
 //                     transition-all duration-300
-//                     hover:border-[#315B48]
-//                     hover:bg-[#315B48]
+//                     hover:border-[#662742]
+//                     hover:bg-[#662742]
 //                     hover:text-white
 //                   "
 //                 >
@@ -515,11 +515,11 @@
 //                   className="
 //                     flex size-11 items-center
 //                     justify-center rounded-full
-//                     border border-[#E5DCCB]
-//                     bg-white text-[#315B48]
+//                     border border-[#F1BFCB]
+//                     bg-white text-[#662742]
 //                     transition-all duration-300
-//                     hover:border-[#315B48]
-//                     hover:bg-[#315B48]
+//                     hover:border-[#662742]
+//                     hover:bg-[#662742]
 //                     hover:text-white
 //                   "
 //                 >
@@ -574,17 +574,17 @@ function PhotoPlaceholder() {
     <svg aria-hidden="true" viewBox="0 0 200 250" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMax slice">
       <defs>
         <linearGradient id="zdTpSky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#F5EDD3" />
-          <stop offset="1" stopColor="#DDEEDA" />
+          <stop offset="0" stopColor="#F6D2DB" />
+          <stop offset="1" stopColor="#F2CCDC" />
         </linearGradient>
       </defs>
       <rect width="200" height="250" fill="url(#zdTpSky)" />
       <path d="M30 250V120a70 70 0 0 1 140 0v130z" fill="#FFFFFF" fillOpacity=".55" stroke="#C59B38" strokeOpacity=".45" strokeDasharray="3 4" />
       {/* silhouette: head + shoulders */}
-      <circle cx="100" cy="112" r="30" fill="#2F6B50" />
-      <path d="M44 250c3-46 26-72 56-72s53 26 56 72z" fill="#2F6B50" />
-      <path d="M100 76c-22 0-36 16-36 38 0 10 3 18 8 24 4-14 14-22 28-22s24 8 28 22c5-6 8-14 8-24 0-22-14-38-36-38z" fill="#1B4332" fillOpacity=".55" />
-      <circle cx="100" cy="116" r="19" fill="#F3D9BF" />
+      <circle cx="100" cy="112" r="30" fill="#722848" />
+      <path d="M44 250c3-46 26-72 56-72s53 26 56 72z" fill="#722848" />
+      <path d="M100 76c-22 0-36 16-36 38 0 10 3 18 8 24 4-14 14-22 28-22s24 8 28 22c5-6 8-14 8-24 0-22-14-38-36-38z" fill="#541A33" fillOpacity=".55" />
+      <circle cx="100" cy="116" r="19" fill="#F3BFCC" />
     </svg>
   );
 }
@@ -641,7 +641,7 @@ export function TestimonialCarousel() {
     : undefined;
 
   const arrowClass =
-    "absolute top-1/2 z-20 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-gradient-to-b from-[#2A6148] to-[#1B4332] text-white shadow-lg shadow-[#1B4332]/30 ring-1 ring-[#E8C766]/60 transition duration-300 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B38] sm:size-11";
+    "absolute top-1/2 z-20 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-gradient-to-b from-[#682341] to-[#541A33] text-white shadow-lg shadow-[#541A33]/30 ring-1 ring-[#E8C766]/60 transition duration-300 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B38] sm:size-11";
 
   return (
     <QueryState
@@ -687,7 +687,7 @@ export function TestimonialCarousel() {
           )}
 
           {/* The card */}
-          <div className="relative overflow-hidden rounded-[28px] border border-[#E9E2D5] bg-[#FFFDF7] shadow-[0_24px_60px_-24px_rgba(35,76,58,0.28)]">
+          <div className="relative overflow-hidden rounded-[28px] border border-[#F4CAD5] bg-[#FFF4F7] shadow-[0_24px_60px_-24px_rgba(81,30,52,0.28)]">
             {/* gold hairline */}
             <span aria-hidden="true" className="absolute inset-x-10 top-0 z-10 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#C59B38] to-transparent" />
 
@@ -698,7 +698,7 @@ export function TestimonialCarousel() {
               className="zd-t-in grid grid-cols-[36%_1fr] gap-3 p-3 sm:gap-6 sm:p-5 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10 lg:p-7"
             >
               {/* Photo (left) */}
-              <div className="relative aspect-[4/5] self-center overflow-hidden rounded-2xl bg-gradient-to-b from-[#F5EDD3] to-[#E6F0E0] ring-1 ring-[#C59B38]/25 lg:aspect-auto lg:min-h-[24rem] lg:self-stretch">
+              <div className="relative aspect-[4/5] self-center overflow-hidden rounded-2xl bg-gradient-to-b from-[#F6D2DB] to-[#F4D2E1] ring-1 ring-[#C59B38]/25 lg:aspect-auto lg:min-h-[24rem] lg:self-stretch">
                 {current.authorPhoto ? (
                   <img
                     src={current.authorPhoto}
@@ -725,13 +725,13 @@ export function TestimonialCarousel() {
               <div className="flex min-w-0 flex-col justify-center py-1 sm:py-3">
                 <QuoteMark className="h-4 w-5 text-[#C59B38] sm:h-7 sm:w-9" />
 
-                <blockquote className="mt-2 text-[13px] font-medium leading-relaxed text-[#234C3A] sm:mt-3 sm:text-lg sm:leading-[1.65] lg:text-[1.65rem] lg:leading-[1.55]">
+                <blockquote className="mt-2 text-[13px] font-medium leading-relaxed text-[#511E34] sm:mt-3 sm:text-lg sm:leading-[1.65] lg:text-[1.65rem] lg:leading-[1.55]">
                   {text(current.quote)}
                 </blockquote>
 
                 {/* Video testimonial */}
                 {current.type === "video" && (
-                  <div className="mt-4 overflow-hidden rounded-xl bg-[#173D2E]">
+                  <div className="mt-4 overflow-hidden rounded-xl bg-[#4E162E]">
                     {current.videoUrl ? (
                       <video
                         key={current.videoUrl}
@@ -755,8 +755,8 @@ export function TestimonialCarousel() {
 
                 {/* Author */}
                 <div className="mt-4 sm:mt-6">
-                  <p className="text-sm font-bold text-[#1A2E22] sm:text-base lg:text-lg">— {text(current.authorName)}</p>
-                  <p className="mt-0.5 text-[11px] text-[#81897E] sm:text-sm">
+                  <p className="text-sm font-bold text-[#3F1829] sm:text-base lg:text-lg">— {text(current.authorName)}</p>
+                  <p className="mt-0.5 text-[11px] text-[#C1467B] sm:text-sm">
                     {location ? text(location) : t(`testimonials.types.${current.type}`)}
                   </p>
                   {current.isPlaceholder && (
@@ -769,7 +769,7 @@ export function TestimonialCarousel() {
             </div>
 
             {current.isPlaceholder && (
-              <p className="px-4 pb-1 text-center text-[11px] leading-5 text-[#8A8F85] sm:px-8">
+              <p className="px-4 pb-1 text-center text-[11px] leading-5 text-[#C45082] sm:px-8">
                 {t("testimonials.sampleNotice")}
               </p>
             )}
@@ -789,7 +789,7 @@ export function TestimonialCarousel() {
                     <span
                       className={cn(
                         "block h-1.5 rounded-full transition-all duration-500 group-focus-visible/dot:ring-2 group-focus-visible/dot:ring-[#C59B38]",
-                        dotIndex === activeIndex ? "w-7 bg-[#1B4332]" : "w-1.5 bg-[#1B4332]/25 group-hover/dot:bg-[#C59B38]",
+                        dotIndex === activeIndex ? "w-7 bg-[#541A33]" : "w-1.5 bg-[#541A33]/25 group-hover/dot:bg-[#C59B38]",
                       )}
                     />
                   </button>
@@ -802,7 +802,7 @@ export function TestimonialCarousel() {
                       ? t("testimonials.resume", { defaultValue: "Resume slideshow" })
                       : t("testimonials.pause", { defaultValue: "Pause slideshow" })
                   }
-                  className="ms-2 grid size-7 place-items-center rounded-full text-[#315B48] transition hover:bg-[#EAF0E8]"
+                  className="ms-2 grid size-7 place-items-center rounded-full text-[#662742] transition hover:bg-[#F5D8E5]"
                 >
                   {isPaused ? <Play size={13} /> : <Pause size={13} />}
                 </button>
@@ -811,7 +811,7 @@ export function TestimonialCarousel() {
 
             {/* Autoplay progress */}
             {items.length > 1 && (
-              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-[#1B4332]/5">
+              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-[#541A33]/5">
                 {autoplayOn && (
                   <span
                     key={`${activeIndex}-${autoplayOn}`}
