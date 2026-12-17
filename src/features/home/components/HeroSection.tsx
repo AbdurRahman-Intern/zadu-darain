@@ -292,7 +292,7 @@ export const HeroSection: React.FC = () => {
               </span>
 
               {/* Headline: scales with the screen, each line rises in from behind a mask */}
-              <h1 className="font-serif text-[2.2rem] font-bold leading-[1.08] tracking-tight text-[#3F1829] min-[400px]:text-[2.5rem] sm:text-6xl lg:text-[clamp(3.4rem,5.4vw,5.5rem)]">
+              <h1 className="font-serif text-[2.2rem] font-bold leading-[1.08] tracking-tight text-[#3F1829] min-[400px]:text-[2.5rem] sm:text-6xl lg:text-[clamp(2.9rem,4.5vw,4.7rem)]">
                 <span className="block overflow-hidden pb-2">
                   <span
                     className="zd-line block"

@@ -29,15 +29,15 @@ export function WhyChooseUs() {
           {reasons.map(({ key, icon: Icon }) => (
             <li
               key={key}
-              className="rounded-2xl border border-white/10 bg-brand-700/60 p-6"
+              className="rounded-2xl border border-[#C59B38]/30 bg-white/80 shadow-card p-6"
             >
               <span className="mb-4 inline-flex size-12 items-center justify-center rounded-xl bg-gold-500 text-brand-900">
                 <Icon aria-hidden="true" className="size-6" />
               </span>
-              <h3 className="font-sans text-lg font-semibold text-ivory">
+              <h3 className="font-sans text-lg font-semibold text-brand-900">
                 {t(`why.${key}.title`)}
               </h3>
-              <p className="mt-1.5 text-sm text-ivory/75">
+              <p className="mt-1.5 text-sm text-ink-soft">
                 {t(`why.${key}.text`)}
               </p>
             </li>

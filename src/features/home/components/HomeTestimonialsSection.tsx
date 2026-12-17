@@ -44,17 +44,17 @@ function Lantern({ className }: { className?: string }) {
 function CommunityBand() {
   const { t } = useTranslation();
   return (
-    <div className="relative mt-8 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#561933] via-[#4A162D] to-[#381022] px-5 py-6 text-white shadow-[0_30px_60px_-28px_rgba(56,16,34,0.7)] ring-1 ring-[#E8C766]/40 sm:mt-10 sm:px-10 sm:py-8">
+    <div className="relative mt-8 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#FDEBF1] via-[#FADCE7] to-[#F6CBDC] px-5 py-6 text-[#3F1829] shadow-[0_30px_60px_-28px_rgba(114,37,70,0.35)] ring-1 ring-[#C59B38]/40 sm:mt-10 sm:px-10 sm:py-8">
       <span aria-hidden="true" className="absolute inset-0" style={{ backgroundImage: `url("data:image/svg+xml,${bandPattern}")` }} />
       <span aria-hidden="true" className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#E8C766]/70 to-transparent" />
       <Leaves className="pointer-events-none absolute -bottom-2 -start-3 w-24 opacity-90 sm:w-32" />
 
       <div className="relative flex items-center justify-between gap-3 ps-14 sm:gap-6 sm:ps-24">
         <div className="min-w-0">
-          <h3 className="font-display text-base font-bold leading-snug text-white sm:text-2xl">
+          <h3 className="font-display text-base font-bold leading-snug text-[#3F1829] sm:text-2xl">
             {t("testimonials.joinTitle", { defaultValue: "Join Our Growing Community" })}
           </h3>
-          <p className="mt-1 text-[11px] leading-snug text-white/80 sm:text-base">
+          <p className="mt-1 text-[11px] leading-snug text-[#6B2545] sm:text-base">
             {t("testimonials.joinText", { defaultValue: "Be part of a trusted Islamic learning family." })}
           </p>
         </div>

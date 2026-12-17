@@ -58,10 +58,10 @@ export default function AboutPage() {
           <SectionHeading id="values" tone="dark" title={t('about.valuesTitle')} />
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {values.map(({ key, icon: Icon }) => (
-              <li key={key} className="rounded-2xl border border-white/10 bg-brand-700/60 p-6 text-center">
-                <Icon aria-hidden="true" className="mx-auto mb-3 size-8 text-gold-500" />
-                <h3 className="font-sans text-lg font-semibold text-ivory">{t(`about.values.${key}.title`)}</h3>
-                <p className="mt-1.5 text-sm text-ivory/75">{t(`about.values.${key}.text`)}</p>
+              <li key={key} className="rounded-2xl border border-[#C59B38]/30 bg-white/80 shadow-card p-6 text-center">
+                <Icon aria-hidden="true" className="mx-auto mb-3 size-8 text-gold-700" />
+                <h3 className="font-sans text-lg font-semibold text-brand-900">{t(`about.values.${key}.title`)}</h3>
+                <p className="mt-1.5 text-sm text-ink-soft">{t(`about.values.${key}.text`)}</p>
               </li>
             ))}
           </ul>

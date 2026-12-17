@@ -8,7 +8,7 @@ const tones: Record<Tone, string> = {
   ivory: "bg-ivory",
   cream: "bg-cream",
   white: "bg-white",
-  dark: "bg-brand-900 text-ivory",
+  dark: "bg-gradient-to-b from-[#F9D6E3] to-[#F6CBDC] text-ink",
 };
 
 /* Faint Islamic geometric texture, one version for light bands and one for the dark band */
@@ -30,6 +30,8 @@ interface SectionProps {
   className?: string;
   /** Accessible name for the landmark, usually the id of the section heading. */
   labelledBy?: string;
+  /** Generous vertical spacing, used on the homepage. */
+  spacious?: boolean;
   children: ReactNode;
 }
 
@@ -39,6 +41,7 @@ export function Section({
   id,
   className,
   labelledBy,
+  spacious,
   children,
 }: SectionProps) {
   const dark = tone === "dark";
@@ -47,7 +50,8 @@ export function Section({
       id={id}
       aria-labelledby={labelledBy}
       className={cn(
-        "relative overflow-hidden py-4 sm:py-6 lg:py-8",
+        "relative overflow-hidden",
+        spacious ? "py-14 sm:py-20 lg:py-28" : "py-4 sm:py-6 lg:py-8",
         tones[tone],
         className,
       )}
@@ -67,13 +71,13 @@ export function Section({
         <div
           className={cn(
             "absolute -top-24 -start-24 h-72 w-72 rounded-full blur-3xl",
-            dark ? "bg-[#E8C766]/15" : "bg-[#E8C766]/25",
+            dark ? "bg-[#E8C766]/25" : "bg-[#E8C766]/25",
           )}
         />
         <div
           className={cn(
             "absolute -bottom-24 -end-24 h-72 w-72 rounded-full blur-3xl",
-            dark ? "bg-[#722546]/40" : "bg-[#722546]/10",
+            dark ? "bg-[#722546]/10" : "bg-[#722546]/10",
           )}
         />
       </div>
@@ -119,7 +123,7 @@ export function SectionHeading({
           className={cn(
             "mb-4 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] backdrop-blur sm:text-xs rtl:tracking-normal",
             dark
-              ? "border-[#E8C766]/30 bg-white/5 text-[#E8C766]"
+              ? "border-[#C59B38]/40 bg-white/70 text-[#8A5A16]"
               : "border-[#C59B38]/30 bg-white/70 text-[#8A6A1E]",
           )}
         >
@@ -132,7 +136,7 @@ export function SectionHeading({
         id={id}
         className={cn(
           "text-balance text-3xl font-bold leading-[1.15] sm:text-4xl lg:text-[44px]",
-          dark ? "text-ivory" : "text-[#3F1829]",
+          dark ? "text-[#3F1829]" : "text-[#3F1829]",
         )}
       >
         {title}
@@ -170,7 +174,7 @@ export function SectionHeading({
         <p
           className={cn(
             "mt-5 text-base leading-relaxed sm:text-lg",
-            dark ? "text-ivory/80" : "text-ink-soft",
+            dark ? "text-ink-soft" : "text-ink-soft",
           )}
         >
           {subtitle}

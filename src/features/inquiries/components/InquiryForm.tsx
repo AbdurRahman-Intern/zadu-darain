@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useMutation } from '@tanstack/react-query';
 import { useForm, type FieldError, type UseFormRegisterReturn } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CheckCircle2, MessageCircle } from 'lucide-react';
+import { BookOpen, CheckCircle2, Globe, Languages, MessageCircle, Phone, User, type LucideIcon } from 'lucide-react';
 import { Button, ButtonAnchor } from '@/components/ui/Button';
 import { useCourses } from '@/features/courses/hooks/useCourses';
 import { useLocalized } from '@/hooks/useLocalized';
@@ -21,18 +21,21 @@ const ageGroups = ['children', 'teens', 'adults'] as const;
 const schedules = ['morning', 'afternoon', 'evening', 'weekend', 'flexible'] as const;
 
 const inputClass =
-  'w-full rounded-xl border border-brand-900/20 bg-white px-4 py-3 text-base text-ink placeholder:text-ink-soft/60 ' +
-  'focus:border-brand-900 aria-[invalid=true]:border-red-700';
+  'w-full rounded-xl border border-[#EBC3D2] bg-white px-4 py-3 text-sm text-[#3F1829] placeholder:text-[#A06A82] ' +
+  'focus:border-[#722546] focus:outline-none focus:ring-2 focus:ring-[#722546]/15 aria-[invalid=true]:border-red-700';
 
 /** Label + control + error message, wired together for screen readers. */
-function Field({ label, error, children, htmlFor, errorId }: { label: string; error?: FieldError; children: ReactNode; htmlFor: string; errorId: string }) {
+function Field({ label, error, children, htmlFor, errorId, icon: Icon }: { label: string; error?: FieldError; children: ReactNode; htmlFor: string; errorId: string; icon?: LucideIcon }) {
   const { t } = useTranslation();
   return (
     <div>
-      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-semibold text-brand-900">
+      <label htmlFor={htmlFor} className="mb-1 block text-xs font-medium text-[#6B2545]">
         {label}
       </label>
-      {children}
+      <div className="relative">
+        {Icon && <Icon aria-hidden="true" className="pointer-events-none absolute start-3.5 top-3.5 z-10 size-4 text-[#A06A82]" />}
+        {children}
+      </div>
       {error?.message && (
         <p id={errorId} role="alert" className="mt-1.5 text-sm text-red-700">
           {t(error.message)}
@@ -69,6 +72,14 @@ export function InquiryForm() {
   // Allow links such as /contact?course=tajweed to preselect a course.
   const presetCourse = searchParams.get('course') ?? '';
 
+  // A quote request from the pricing page arrives as ?plan=&students=&weekly=&duration=&currency=
+  const quoteSummary = (() => {
+    const plan = searchParams.get('plan');
+    if (!plan || !['individual', 'sibling', 'family'].includes(plan)) return '';
+    const num = (key: string) => Number(searchParams.get(key)) || '';
+    return `Quote request: ${plan} plan, ${num('students')} student(s), ${num('weekly')} classes per week, ${num('duration')} minutes, preferred currency ${(searchParams.get('currency') ?? '').slice(0, 3).toUpperCase()}.`;
+  })();
+
   const {
     register,
     handleSubmit,
@@ -85,7 +96,7 @@ export function InquiryForm() {
       country: '',
       preferredLanguage: language,
       courseSlug: presetCourse,
-      message: '',
+      message: quoteSummary,
       consent: false,
     },
   });
@@ -161,50 +172,48 @@ export function InquiryForm() {
     <form
       noValidate
       onSubmit={handleSubmit((values) => mutation.mutate(values))}
-      className="space-y-5 rounded-3xl border border-brand-900/10 bg-white p-6 shadow-card sm:p-8"
+      className="space-y-4"
     >
       <div>
-        <h2 className="text-2xl sm:text-3xl">{t('inquiry.title')}</h2>
-        <p className="mt-1 text-ink-soft">{t('inquiry.subtitle')}</p>
-        <p className="mt-3 rounded-xl bg-sage/60 px-4 py-3 text-sm text-brand-900">{t('inquiry.guardianNote')}</p>
+        <p className="rounded-xl bg-[#FBE0E9] px-4 py-3 text-xs text-[#541A33]">{t('inquiry.guardianNote')}</p>
       </div>
 
-      <Field label={t('inquiry.fields.contactName')} {...fieldProps('contactName')}>
+      <Field label={t('inquiry.fields.contactName')} {...fieldProps('contactName')} icon={User}>
         <input
           type="text"
           autoComplete="name"
           placeholder={t('inquiry.placeholders.contactName')}
-          className={inputClass}
+          className={cn(inputClass, 'ps-10')}
           {...bind('contactName', register('contactName'))}
         />
       </Field>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label={t('inquiry.fields.phone')} {...fieldProps('phone')}>
+        <Field label={t('inquiry.fields.phone')} {...fieldProps('phone')} icon={Phone}>
           <input
             type="tel"
             inputMode="tel"
             autoComplete="tel"
             dir="ltr"
             placeholder={t('inquiry.placeholders.phone')}
-            className={cn(inputClass, 'text-start')}
+            className={cn(inputClass, 'ps-10 text-start')}
             {...bind('phone', register('phone'))}
           />
         </Field>
-        <Field label={t('inquiry.fields.country')} {...fieldProps('country')}>
+        <Field label={t('inquiry.fields.country')} {...fieldProps('country')} icon={Globe}>
           <input
             type="text"
             autoComplete="country-name"
             placeholder={t('inquiry.placeholders.country')}
-            className={inputClass}
+            className={cn(inputClass, 'ps-10')}
             {...bind('country', register('country'))}
           />
         </Field>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label={t('inquiry.fields.preferredLanguage')} {...fieldProps('preferredLanguage')}>
-          <select className={inputClass} {...bind('preferredLanguage', register('preferredLanguage'))}>
+        <Field label={t('inquiry.fields.preferredLanguage')} {...fieldProps('preferredLanguage')} icon={Languages}>
+          <select className={cn(inputClass, 'ps-10')} {...bind('preferredLanguage', register('preferredLanguage'))}>
             {supportedLanguages.map((code) => (
               <option key={code} value={code}>
                 {languageMeta[code].label}
@@ -227,8 +236,8 @@ export function InquiryForm() {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label={t('inquiry.fields.course')} {...fieldProps('courseSlug')}>
-          <select className={inputClass} {...bind('courseSlug', register('courseSlug'))}>
+        <Field label={t('inquiry.fields.course')} {...fieldProps('courseSlug')} icon={BookOpen}>
+          <select className={cn(inputClass, 'ps-10')} {...bind('courseSlug', register('courseSlug'))}>
             <option value="">{t('inquiry.undecidedCourse')}</option>
             {(courses ?? []).map((course) => (
               <option key={course.id} value={course.slug}>
@@ -256,10 +265,10 @@ export function InquiryForm() {
       </Field>
 
       <div>
-        <label className="flex items-start gap-3 text-sm">
+        <label className="flex items-start gap-3 text-sm text-[#6B2545]">
           <input
             type="checkbox"
-            className="mt-1 size-5 shrink-0 accent-brand-900"
+            className="mt-0.5 size-5 shrink-0 accent-[#722546]"
             aria-invalid={errors.consent ? true : undefined}
             aria-describedby={describedBy('consent')}
             {...register('consent')}

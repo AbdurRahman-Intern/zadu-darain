@@ -381,7 +381,65 @@
     "whatsappText": "Chat with us anytime",
     "emailTitle": "Email",
     "locationTitle": "Location",
-    "locationText": "Online, worldwide"
+    "locationText": "Online, worldwide",
+    "hero": {
+      "eyebrow": "Contact us",
+      "title": "We're here to help you begin your learning journey",
+      "subtitle": "Have questions about our courses, teachers, or learning programs? We'd love to hear from you.",
+      "trustSecure": "Trusted & secure",
+      "trustSupport": "Always here for you"
+    },
+    "channels": {
+      "sectionLabel": "Contact details and inquiry form",
+      "heading": "Get in touch",
+      "subheading": "Choose your preferred way to reach us",
+      "chatNow": "Chat now",
+      "callUs": "Call us",
+      "hoursLabel": "Learning support hours",
+      "languagesLabel": "Available languages",
+      "languagesValue": "English, Arabic, Pashto, Dari"
+    },
+    "form": {
+      "heading": "Send us a message",
+      "subheading": "We'll get back to you as soon as possible."
+    },
+    "faq": {
+      "eyebrow": "Frequently asked questions",
+      "heading": "Find quick answers",
+      "subheading": "Get answers to common questions about our courses and services.",
+      "imageAlt": "A teacher and children reading the Quran together",
+      "q1": {
+        "question": "How do I register for a course?",
+        "answer": "Complete the inquiry form above or message our team on WhatsApp. We will recommend the right level and guide you through enrollment step by step."
+      },
+      "q2": {
+        "question": "Do you offer free trial classes?",
+        "answer": "Yes. New students can request an introductory trial session so you and your family can meet a teacher and experience our learning environment first."
+      },
+      "q3": {
+        "question": "Are classes available for children and adults?",
+        "answer": "Yes. We offer age-appropriate tracks and pace for children, youth, and adult learners, from complete beginners to more advanced study."
+      },
+      "q4": {
+        "question": "Can I choose my preferred class schedule?",
+        "answer": "Yes. Class times are coordinated around your availability and time zone so learning fits comfortably into your weekly routine."
+      },
+      "q5": {
+        "question": "Which languages do your teachers speak?",
+        "answer": "Our instructional and student support team works across English, Arabic, Pashto, and Dari."
+      }
+    },
+    "whatsappBanner": {
+      "title": "Prefer WhatsApp?",
+      "description": "Connect with our team directly. We're happy to guide you in choosing the right learning program.",
+      "cta": "Chat with us on WhatsApp",
+      "prefill": "Assalamu Alaikum! I would like guidance choosing the right learning program."
+    },
+    "finalCta": {
+      "heading": "Every learning journey begins with a question.",
+      "description": "We're here to help you take the first step.",
+      "button": "Contact us today"
+    }
   },
 
   "pricing": {
@@ -411,5 +469,134 @@
     "freeTrialDescription": "Meet your teacher and experience a lesson before deciding to enrol.",
     "bookFreeTrial": "Book your free trial",
     "note": "Have questions? Our team can help you choose a suitable learning schedule."
+  },
+  "gallery": {"eyebrow": "Learning, beautifully", "title": "A calm place to learn", "subtitle": "Warm light, open books and a gentle pace: this is how Quran time should feel."},
+  "pricingPage": {
+    "hero": {
+      "eyebrow": "Simple & transparent pricing",
+      "title": "Choose the Right Learning Plan",
+      "for": "for",
+      "accent": "Your Family",
+      "subtitle": "Quality Islamic education designed around your family's needs, schedule, and learning goals.",
+      "cta": "Explore Learning Plans",
+      "features": {
+        "flexible": "Flexible Schedules",
+        "teachers": "Qualified Teachers",
+        "personal": "Personalized Learning",
+        "trial": "Free Trial Available"
+      }
+    },
+    "plans": {
+      "eyebrow": "Our learning plans",
+      "title": "Flexible Options for Every Learner",
+      "subtitle": "Select a plan that fits your family's unique needs.",
+      "popular": "Most Popular",
+      "choose": "Choose {{plan}}",
+      "individual": {
+        "title": "Individual Learning",
+        "pill": "One Student",
+        "p1": "Personalized one-to-one lessons",
+        "p2": "Flexible weekly schedules",
+        "p3": "Individual progress tracking",
+        "p4": "Suitable for all ages"
+      },
+      "sibling": {
+        "title": "Sibling Learning",
+        "pill": "2–5+ Children",
+        "p1": "Family savings",
+        "p2": "Individual progress",
+        "p3": "Flexible schedules",
+        "p4": "Quality education"
+      },
+      "family": {
+        "title": "Family Learning",
+        "pill": "Multiple Members",
+        "p1": "Children and adults",
+        "p2": "Custom arrangements",
+        "p3": "Flexible schedules",
+        "p4": "Personalized plan"
+      }
+    },
+    "builder": {
+      "eyebrow": "Build your plan",
+      "title": "Customize Your Plan",
+      "text": "Adjust the options below to find the perfect learning arrangement.",
+      "choosePlan": "Choose your plan",
+      "individual": "Individual",
+      "sibling": "Sibling",
+      "family": "Family",
+      "duration": "Class duration",
+      "minutes": "{{n}} Minutes",
+      "minShort": "{{n}} min",
+      "students": "Number of students",
+      "individualNote": "The Individual plan is for one student.",
+      "currency": "Preferred currency",
+      "weekly": "Classes per week"
+    },
+    "summary": {
+      "title": "Your Plan Summary",
+      "plan": "Plan",
+      "students": "Students",
+      "weekly": "Weekly classes",
+      "monthly": "Monthly classes (per student)",
+      "duration": "Duration",
+      "currency": "Currency",
+      "cta": "Request a Quote",
+      "note": "No fee is calculated yet."
+    },
+    "benefits": {
+      "savings": {
+        "title": "Family Savings",
+        "text": "Get special discounts for multiple children."
+      },
+      "teachers": {
+        "title": "Qualified Teachers",
+        "text": "Learn from experienced and caring teachers."
+      },
+      "progress": {
+        "title": "Track Progress",
+        "text": "Monitor your child's learning journey."
+      },
+      "support": {
+        "title": "Dedicated Support",
+        "text": "We're here to help whenever you need us."
+      }
+    },
+    "trial": {
+      "eyebrow": "Experience the learning",
+      "title": "Book Your Free Trial Today",
+      "text": "Meet our teachers, explore our teaching approach, and discover the right program.",
+      "cta": "Start Free Trial"
+    },
+    "faq": {
+      "eyebrow": "Frequently asked questions",
+      "title": "Find Quick Answers",
+      "subtitle": "Get answers to common questions about our courses and services.",
+      "fees": {
+        "q": "How are monthly fees calculated?",
+        "a": "Fees depend on the plan, the number of students, classes per week and class duration. The academy confirms the final fee with you before you pay."
+      },
+      "children": {
+        "q": "Can I enroll multiple children?",
+        "a": "Yes. The Sibling and Family plans are designed for two or more learners, each with their own progress."
+      },
+      "discount": {
+        "q": "Do you offer sibling discounts?",
+        "a": "The Sibling and Family plans include family savings. The exact amount is confirmed when you request a quote."
+      },
+      "schedule": {
+        "q": "Can I change my weekly schedule?",
+        "a": "Tell us what works for your family and we will arrange class times with you. Ask about changes when you request your quote."
+      },
+      "currency": {
+        "q": "Which currencies can I use?",
+        "a": "You can choose your preferred currency in the plan builder. The academy confirms accepted payment currencies and methods when you enquire."
+      }
+    },
+    "cta": {
+      "title": "Every Learning Journey Begins with a Question.",
+      "text": "We're here to help you take the first step.",
+      "button": "Contact Us Today"
+    }
   }
 }

@@ -9,6 +9,8 @@ import { env } from './env';
 export const brand = {
   name: 'Zadud Darain Academy',
   email: env.contactEmail,
+  phone: env.contactPhone,
+  supportHours: env.supportHours,
   whatsappNumber: env.whatsappNumber,
   siteUrl: env.siteUrl,
 } as const;

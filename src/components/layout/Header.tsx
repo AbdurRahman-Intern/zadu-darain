@@ -119,17 +119,17 @@ export function Header() {
       {/* Announcement bar (collapses on scroll, hidden on small phones) */}
       <div
         className={cn(
-          "hidden overflow-hidden bg-gradient-to-r from-[#381022] via-[#541A33] to-[#381022] text-white transition-all duration-300 sm:block",
+          "hidden overflow-hidden bg-gradient-to-r from-[#FBDCE7] via-[#FDEBF1] to-[#FBDCE7] text-[#541A33] border-b border-[#C59B38]/25 transition-all duration-300 sm:block",
           scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100",
         )}
       >
         <p className="mx-auto flex h-9 max-w-7xl items-center justify-center gap-2 px-4 text-[12px] font-medium">
-          <Sparkles className="h-3.5 w-3.5 text-[#E8C766]" />
+          <Sparkles className="h-3.5 w-3.5 text-[#8A5A16]" />
           <span>
             {t("header.announcement", {
               defaultValue: "New batches open now —",
             })}{" "}
-            <span className="font-semibold text-[#E8C766]">
+            <span className="font-semibold text-[#8A5A16]">
               {t("header.announcementHighlight", {
                 defaultValue: "your first trial class is free",
               })}

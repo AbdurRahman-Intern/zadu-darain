@@ -12,6 +12,7 @@ import { PricingGrid } from "@/features/pricing/components/PricingGrid";
 import { MethodSteps } from "@/features/teaching-method/components/MethodSteps";
 import { VideoPanel } from "@/features/teaching-method/components/VideoPanel";
 import { TeacherGrid } from "@/features/teachers/components/TeacherGrid";
+import { Gallery } from "@/features/home/components/Gallery";
 import HomeTestimonialsSection from "@/features/home/components/HomeTestimonialsSection";
 
 /*
@@ -29,7 +30,7 @@ export default function HomePage() {
       />
       <HeroSection />
 
-      <Section tone="ivory" id="courses" labelledBy="courses-title">
+      <Section spacious tone="ivory" id="courses" labelledBy="courses-title">
         <SectionHeading
           id="courses-title"
           eyebrow={t("homeCourses.eyebrow")}
@@ -55,7 +56,7 @@ export default function HomePage() {
 
       {/* <WhyChooseUs /> */}
 
-      <Section tone="cream" labelledBy="method-title">
+      <Section spacious tone="cream" labelledBy="method-title">
         <SectionHeading
           id="method-title"
           eyebrow={t("method.eyebrow")}
@@ -71,7 +72,7 @@ export default function HomePage() {
         </p>
       </Section>
 
-      <Section tone="white" id="teachers" labelledBy="teachers-title">
+      <Section spacious tone="white" id="teachers" labelledBy="teachers-title">
         <SectionHeading
           id="teachers-title"
           eyebrow={t("teachers.eyebrow")}
@@ -104,14 +105,16 @@ export default function HomePage() {
         </div>
       </Section>
 
+      <Gallery />
+
       <HomeTestimonialsSection />
 
-      <Section tone="ivory" labelledBy="pricing-title">
+      <Section spacious tone="ivory" labelledBy="pricing-title">
         <PricingGrid />
       </Section>
 
       {/* Replace your existing FAQ <Section> with this block */}
-      <Section tone="cream" labelledBy="faq-title">
+      <Section spacious tone="cream" labelledBy="faq-title">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.6fr]">
           {/* Illustration */}
           <div aria-hidden="true" className="relative hidden self-end lg:block">

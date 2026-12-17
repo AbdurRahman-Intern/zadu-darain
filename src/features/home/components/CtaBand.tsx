@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, MessageCircle, Sparkles } from "lucide-react";
 import { MosqueSkyline } from "@/components/illustrations/Decor";
@@ -11,8 +12,19 @@ export function CtaBand() {
   return (
     <section
       aria-labelledby="cta-title"
-      className="relative overflow-hidden bg-gradient-to-b from-brand-900 via-[#3D1325] to-[#2A0C19] pb-36 pt-20 text-center text-ivory sm:pb-44 sm:pt-24"
+      className="relative isolate overflow-hidden bg-[#FDEBF1] pb-36 pt-20 text-center text-ink sm:pb-44 sm:pt-28"
     >
+      {/* Sunrise mosque photo under a soft pink wash */}
+      <img
+        src={asset("images/banners/sunrise.jpg")}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 size-full object-cover opacity-60"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#FDEBF1] via-[#FDEBF1]/75 to-[#F9D6E3]/90"
+      />
       {/* Subtle gold top hairline */}
       <div
         aria-hidden="true"
@@ -27,17 +39,17 @@ export function CtaBand() {
 
       {/* Mosque skyline silhouette */}
       <MosqueSkyline
-        fill="#662742"
-        className="pointer-events-none absolute inset-x-0 bottom-0 w-full opacity-55"
+        fill="#F2B8CE"
+        className="pointer-events-none absolute inset-x-0 bottom-0 w-full opacity-70"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#2A0C19] via-[#2A0C19]/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F9D6E3] via-[#F9D6E3]/40 to-transparent"
       />
 
       <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-white/[0.06] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-300 backdrop-blur-sm">
-          <Sparkles aria-hidden="true" className="size-3.5 text-gold-400" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-white/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-700 backdrop-blur-sm">
+          <Sparkles aria-hidden="true" className="size-3.5 text-gold-500" />
           <span>
             {t("cta.eyebrow", { defaultValue: "Begin Your Journey" })}
           </span>
@@ -45,7 +57,7 @@ export function CtaBand() {
 
         <h2
           id="cta-title"
-          className="mt-5 text-3xl font-bold tracking-tight text-ivory sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]"
+          className="mt-5 text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]"
         >
           {t("cta.title")}
         </h2>
@@ -60,7 +72,7 @@ export function CtaBand() {
           <span className="h-px w-12 bg-gradient-to-l from-transparent to-gold-400/60" />
         </div>
 
-        <p className="mx-auto max-w-xl text-base leading-relaxed text-ivory/80 sm:text-lg">
+        <p className="mx-auto max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
           {t("cta.text")}
         </p>
 
@@ -84,11 +96,11 @@ export function CtaBand() {
             rel="noopener noreferrer"
             variant="light"
             size="lg"
-            className="w-full justify-center border border-white/15 bg-white/10 !text-ivory backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:bg-white/15 sm:w-auto"
+            className="w-full justify-center border border-brand-900/15 transition duration-200 hover:-translate-y-0.5 sm:w-auto"
           >
             <MessageCircle
               aria-hidden="true"
-              className="size-5 text-gold-300"
+              className="size-5 text-[#25D366]"
             />
             <span>{t("common.chatWhatsApp")}</span>
           </ButtonAnchor>
