@@ -14,7 +14,7 @@ export function Footer() {
   const { data: courses } = useCourses();
 
   return (
-    <footer className="relative mt-0 bg-gradient-to-b from-[#FDEBF1] to-[#F8D3E1] text-ink border-t border-[#C59B38]/30">
+    <footer className="relative mt-0 bg-gradient-to-b from-[#F5F0E4] to-[#DCE8DB] text-ink border-t border-[#C59B38]/30">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="space-y-4">
           <BrandLogo tone="dark" />

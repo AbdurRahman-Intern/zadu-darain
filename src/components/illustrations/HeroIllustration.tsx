@@ -20,11 +20,11 @@ export function HeroIllustration(props: SVGProps<SVGSVGElement>) {
       {/* arch + glow */}
       <path d="M40 480V190a240 240 0 0 1 480 0v290z" fill="#F5F0E4" />
       <g clipPath="url(#hero-arch)">
-      <path d="M70 480V196a210 210 0 0 1 420 0v284z" fill="#F1C8DA" fillOpacity=".7" />
+      <path d="M70 480V196a210 210 0 0 1 420 0v284z" fill="#DCE8DB" fillOpacity=".7" />
       <path d="M40 480V190a240 240 0 0 1 480 0v290z" fill="none" stroke="#C69A53" strokeOpacity=".5" strokeWidth="2" />
 
       {/* mosque in the distance */}
-      <g fill="#E598BA">
+      <g fill="#ABD2C0">
         <rect x="76" y="190" width="14" height="150" />
         <path d="M74 190l9-26 9 26z" />
         <rect x="470" y="210" width="14" height="130" />
@@ -42,8 +42,8 @@ export function HeroIllustration(props: SVGProps<SVGSVGElement>) {
       <path d="M463 110h14l-2 20h-10z" fill="#FBE9B8" />
 
       {/* ground */}
-      <path d="M0 400c120-30 260-40 400-20 60 8 120 20 160 40v60H0z" fill="#662742" />
-      <path d="M0 430c140-20 300-20 560 10v40H0z" fill="#511E34" />
+      <path d="M0 400c120-30 260-40 400-20 60 8 120 20 160 40v60H0z" fill="#315B48" />
+      <path d="M0 430c140-20 300-20 560 10v40H0z" fill="#234C3A" />
       </g>
       {/* people and book stay unclipped-looking because they sit well inside the arch */}
 
@@ -63,7 +63,7 @@ export function HeroIllustration(props: SVGProps<SVGSVGElement>) {
 
       {/* boy */}
       <g>
-        <path d="M120 440c-4-50 6-92 40-108h50c30 14 40 58 36 108z" fill="#963961" />
+        <path d="M120 440c-4-50 6-92 40-108h50c30 14 40 58 36 108z" fill="#547B60" />
         <circle cx="178" cy="296" r="30" fill={skinDark} />
         <path d="M150 288a28 24 0 0 1 56 0c-10-6-46-6-56 0z" fill="#FFFFFF" />
         <circle cx="168" cy="300" r="2.5" fill={hair} />
@@ -73,8 +73,8 @@ export function HeroIllustration(props: SVGProps<SVGSVGElement>) {
 
       {/* girl */}
       <g>
-        <path d="M350 440c-4-48 6-88 38-104h50c32 16 42 56 38 104z" fill="#662742" />
-        <path d="M382 276a38 40 0 0 1 76 0c0 20-8 38-14 52h-48c-6-14-14-32-14-52z" fill="#853356" />
+        <path d="M350 440c-4-48 6-88 38-104h50c32 16 42 56 38 104z" fill="#315B48" />
+        <path d="M382 276a38 40 0 0 1 76 0c0 20-8 38-14 52h-48c-6-14-14-32-14-52z" fill="#4A6E5D" />
         <ellipse cx="420" cy="298" rx="24" ry="27" fill={skin} />
         <circle cx="411" cy="298" r="2.5" fill={hair} />
         <circle cx="430" cy="298" r="2.5" fill={hair} />
@@ -87,7 +87,7 @@ export function HeroIllustration(props: SVGProps<SVGSVGElement>) {
         <path d="M210 360l70 14v54l-70-14z" fill="#FFFFFF" stroke="#C69A53" strokeWidth="2" />
         <path d="M350 360l-70 14v54l70-14z" fill="#F5F0E4" stroke="#C69A53" strokeWidth="2" />
         <path d="M280 374v54" stroke="#C69A53" strokeWidth="2" />
-        <g stroke="#963961" strokeOpacity=".55" strokeWidth="2" strokeLinecap="round">
+        <g stroke="#547B60" strokeOpacity=".55" strokeWidth="2" strokeLinecap="round">
           <path d="M222 378l46 10M222 390l46 10M222 402l40 8" />
           <path d="M338 378l-46 10M338 390l-46 10M338 402l-40 8" />
         </g>

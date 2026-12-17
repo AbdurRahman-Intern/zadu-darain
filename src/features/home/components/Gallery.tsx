@@ -28,7 +28,7 @@ export function Gallery() {
           <figure
             key={img}
             className={cn(
-              "group relative overflow-hidden rounded-[1.75rem] bg-[#F9D6E3] p-1.5 shadow-[0_24px_50px_-26px_rgba(114,37,70,0.45)] ring-1 ring-[#C59B38]/40",
+              "group relative overflow-hidden rounded-[1.75rem] bg-[#DCE8DB] p-1.5 shadow-[0_24px_50px_-26px_rgba(58,93,77,0.45)] ring-1 ring-[#C59B38]/40",
               cls,
             )}
           >

@@ -11,7 +11,7 @@ import { HeroSection } from "@/features/home/components/HeroSection";
 import { PricingGrid } from "@/features/pricing/components/PricingGrid";
 import { MethodSteps } from "@/features/teaching-method/components/MethodSteps";
 import { VideoPanel } from "@/features/teaching-method/components/VideoPanel";
-import { TeacherGrid } from "@/features/teachers/components/TeacherGrid";
+import { HomeTeachers } from "@/features/home/components/HomeTeachers";
 import { Gallery } from "@/features/home/components/Gallery";
 import HomeTestimonialsSection from "@/features/home/components/HomeTestimonialsSection";
 
@@ -72,38 +72,7 @@ export default function HomePage() {
         </p>
       </Section>
 
-      <Section spacious tone="white" id="teachers" labelledBy="teachers-title">
-        <SectionHeading
-          id="teachers-title"
-          eyebrow={t("teachers.eyebrow")}
-          title={t("teachers.title")}
-          subtitle={t("teachers.subtitle")}
-        />
-
-        <TeacherGrid limit={4} />
-
-        {/* View all */}
-        <div className="mt-12 flex flex-col items-center gap-4 sm:mt-14">
-          <div aria-hidden="true" className="flex items-center gap-3">
-            <span className="h-px w-14 bg-gradient-to-r from-transparent to-[#C59B38]" />
-            <svg
-              viewBox="0 0 20 20"
-              className="size-3.5 text-[#C59B38]"
-              fill="currentColor"
-            >
-              <path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2L10 0z" />
-            </svg>
-            <span className="h-px w-14 bg-gradient-to-l from-transparent to-[#C59B38]" />
-          </div>
-          <ButtonLink
-            to="/teachers"
-            className="group inline-flex items-center gap-2.5 rounded-full border border-[#C59B38]/40 bg-[#FBE6EB] px-7 py-3.5 text-sm font-semibold text-[#541A33] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#541A33] hover:bg-[#541A33] hover:text-white hover:shadow-lg hover:shadow-[#541A33]/25"
-          >
-            {t("common.viewAll")}
-            <ArrowIcon className="size-4 text-[#C59B38] transition duration-300 group-hover:translate-x-1 group-hover:text-[#E8C766] rtl:group-hover:-translate-x-1" />
-          </ButtonLink>
-        </div>
-      </Section>
+      <HomeTeachers />
 
       <Gallery />
 
@@ -119,7 +88,7 @@ export default function HomePage() {
           {/* Illustration */}
           <div aria-hidden="true" className="relative hidden self-end lg:block">
             {/* soft arch behind the child */}
-            <div className="absolute inset-x-4 bottom-0 top-8 rounded-t-full border border-rose-200/60 bg-rose-100/50" />
+            <div className="absolute inset-x-4 bottom-0 top-8 rounded-t-full border border-emerald-200/60 bg-emerald-100/50" />
 
             {/* question marks */}
             <span className="absolute left-6 top-24 -rotate-12 font-serif text-4xl font-bold text-brand-900">

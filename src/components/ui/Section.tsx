@@ -8,7 +8,7 @@ const tones: Record<Tone, string> = {
   ivory: "bg-ivory",
   cream: "bg-cream",
   white: "bg-white",
-  dark: "bg-gradient-to-b from-[#F9D6E3] to-[#F6CBDC] text-ink",
+  dark: "bg-gradient-to-b from-[#DCE8DB] to-[#DCE8DB] text-ink",
 };
 
 /* Faint Islamic geometric texture, one version for light bands and one for the dark band */
@@ -21,7 +21,7 @@ const makePattern = (stroke: string, opacity: number) =>
       </g>
     </svg>`,
   );
-const PATTERN_LIGHT = makePattern("#541A33", 0.06);
+const PATTERN_LIGHT = makePattern("#234C3A", 0.06);
 const PATTERN_DARK = makePattern("#E8C766", 0.1);
 
 interface SectionProps {
@@ -77,7 +77,7 @@ export function Section({
         <div
           className={cn(
             "absolute -bottom-24 -end-24 h-72 w-72 rounded-full blur-3xl",
-            dark ? "bg-[#722546]/10" : "bg-[#722546]/10",
+            dark ? "bg-[#2F5E48]/10" : "bg-[#2F5E48]/10",
           )}
         />
       </div>
@@ -136,7 +136,7 @@ export function SectionHeading({
         id={id}
         className={cn(
           "text-balance text-3xl font-bold leading-[1.15] sm:text-4xl lg:text-[44px]",
-          dark ? "text-[#3F1829]" : "text-[#3F1829]",
+          dark ? "text-[#1B3A2E]" : "text-[#1B3A2E]",
         )}
       >
         {title}

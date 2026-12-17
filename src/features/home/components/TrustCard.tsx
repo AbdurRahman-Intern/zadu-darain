@@ -12,9 +12,9 @@ const STATS = [
 ];
 
 const AVATARS = [
-  { initial: "A", tone: "from-[#722546] to-[#541A33]" },
+  { initial: "A", tone: "from-[#2F5E48] to-[#234C3A]" },
   { initial: "S", tone: "from-[#D9B04C] to-[#B8892B]" },
-  { initial: "M", tone: "from-[#9B3662] to-[#722546]" },
+  { initial: "M", tone: "from-[#527F6A] to-[#2F5E48]" },
   { initial: "F", tone: "from-[#E8C766] to-[#C59B38]" },
 ];
 
@@ -125,9 +125,9 @@ export const TrustCard: React.FC<{ className?: string }> = ({ className = "" }) 
       {/* Gold gradient border shell */}
       <section
         aria-label="Why parents trust us"
-        className="group rounded-[28px] bg-gradient-to-br from-[#E8C766]/85 via-[#C59B38]/25 to-[#E8C766]/75 p-px shadow-[0_28px_60px_-24px_rgba(84,26,51,0.42)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_36px_70px_-24px_rgba(84,26,51,0.5)] motion-reduce:hover:translate-y-0"
+        className="group rounded-[28px] bg-gradient-to-br from-[#E8C766]/85 via-[#C59B38]/25 to-[#E8C766]/75 p-px shadow-[0_28px_60px_-24px_rgba(42,68,56,0.42)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_36px_70px_-24px_rgba(42,68,56,0.5)] motion-reduce:hover:translate-y-0"
       >
-        <div className="relative overflow-hidden rounded-[27px] bg-gradient-to-b from-white to-[#FEF3F5] p-4 text-start sm:p-5">
+        <div className="relative overflow-hidden rounded-[27px] bg-gradient-to-b from-white to-[#FAF8F1] p-4 text-start sm:p-5">
           {/* decorative glows */}
           <span
             aria-hidden="true"
@@ -135,7 +135,7 @@ export const TrustCard: React.FC<{ className?: string }> = ({ className = "" }) 
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-12 -start-10 h-28 w-28 rounded-full bg-[#722546]/10 blur-2xl"
+            className="pointer-events-none absolute -bottom-12 -start-10 h-28 w-28 rounded-full bg-[#2F5E48]/10 blur-2xl"
           />
           {/* light sweep across the card, once, when it appears */}
           <span
@@ -164,7 +164,7 @@ export const TrustCard: React.FC<{ className?: string }> = ({ className = "" }) 
                     {a.initial}
                   </span>
                 ))}
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-[#FBE6EB] text-[10px] font-bold text-[#8A6A1E] shadow-sm ring-2 ring-white">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-[#F5F0E4] text-[10px] font-bold text-[#8A6A1E] shadow-sm ring-2 ring-white">
                   {STATS[0].value}
                 </span>
               </div>
@@ -172,21 +172,21 @@ export const TrustCard: React.FC<{ className?: string }> = ({ className = "" }) 
               <div className="leading-tight">
                 <div className="flex items-center gap-1.5">
                   <Stars rating={RATING} />
-                  <span className="text-sm font-bold text-[#3F1829]">{RATING}</span>
+                  <span className="text-sm font-bold text-[#1B3A2E]">{RATING}</span>
                 </div>
-                <p className="mt-1 text-xs text-[#752D4C]">
-                  from <span className="font-semibold text-[#3F1829]">{REVIEWS}</span> parent reviews
+                <p className="mt-1 text-xs text-[#3A6450]">
+                  from <span className="font-semibold text-[#1B3A2E]">{REVIEWS}</span> parent reviews
                 </p>
               </div>
             </div>
 
             {/* Verified seal */}
-            <div className="inline-flex items-center justify-center gap-2.5 rounded-2xl border border-[#C59B38]/30 bg-gradient-to-br from-[#FFECF1] to-[#F7C4D1] px-3.5 py-2 shadow-sm">
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#682341] to-[#541A33] text-[#E8C766] ring-1 ring-[#E8C766]/50">
+            <div className="inline-flex items-center justify-center gap-2.5 rounded-2xl border border-[#C59B38]/30 bg-gradient-to-br from-[#F5F0E4] to-[#DCE8DB] px-3.5 py-2 shadow-sm">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#2B5442] to-[#234C3A] text-[#E8C766] ring-1 ring-[#E8C766]/50">
                 <BadgeCheck className="h-4 w-4" />
               </span>
               <span className="leading-tight">
-                <span className="block text-xs font-bold text-[#3F1829]">Verified tutors</span>
+                <span className="block text-xs font-bold text-[#1B3A2E]">Verified tutors</span>
                 <span className="block text-[11px] text-[#6B5A22]">Ijazah-certified</span>
               </span>
             </div>
@@ -196,13 +196,13 @@ export const TrustCard: React.FC<{ className?: string }> = ({ className = "" }) 
           <dl className="relative mt-4 grid grid-cols-3 divide-x divide-[#C59B38]/25 border-t border-[#C59B38]/20 pt-4 text-center rtl:divide-x-reverse">
             {STATS.map(({ icon: Icon, value, label }) => (
               <div key={label} className="flex flex-col items-center px-1 sm:px-2">
-                <span className="mb-2 grid h-8 w-8 place-items-center rounded-full bg-[#541A33]/5 text-[#541A33] ring-1 ring-[#C59B38]/25 transition duration-300 group-hover:bg-[#541A33] group-hover:text-[#E8C766]">
+                <span className="mb-2 grid h-8 w-8 place-items-center rounded-full bg-[#234C3A]/5 text-[#234C3A] ring-1 ring-[#C59B38]/25 transition duration-300 group-hover:bg-[#234C3A] group-hover:text-[#E8C766]">
                   <Icon className="h-4 w-4" />
                 </span>
-                <dd className="order-1 font-serif text-xl font-bold leading-none tabular-nums text-[#3F1829] sm:text-[28px]">
+                <dd className="order-1 font-serif text-xl font-bold leading-none tabular-nums text-[#1B3A2E] sm:text-[28px]">
                   <CountUp value={value} run={shown} />
                 </dd>
-                <dt className="order-2 mt-1.5 text-[10px] font-medium uppercase leading-tight tracking-wide text-[#A63F6C] sm:text-[11px] rtl:tracking-normal">
+                <dt className="order-2 mt-1.5 text-[10px] font-medium uppercase leading-tight tracking-wide text-[#4F8A6B] sm:text-[11px] rtl:tracking-normal">
                   {label}
                 </dt>
               </div>

@@ -45,7 +45,7 @@ export default function CoursesPage() {
                 aria-pressed={category === key}
                 onClick={() => setCategory(key)}
                 className={cn(
-                  'rounded-full border px-4 py-2 text-sm font-medium transition-colors',
+                  'min-h-11 rounded-full border px-4 py-2 text-sm font-medium transition-colors',
                   category === key ? 'border-brand-900 bg-brand-900 text-white' : 'border-brand-900/20 bg-white text-brand-900 hover:bg-sage/60',
                 )}
               >

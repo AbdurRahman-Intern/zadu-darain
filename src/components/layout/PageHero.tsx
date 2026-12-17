@@ -36,7 +36,7 @@ export function PageHero({ title, subtitle, crumbs, children }: PageHeroProps) {
   const banner = BANNERS[useLocation().pathname.split('/')[1]];
   return (
     <div className="relative overflow-hidden bg-cream">
-      <MosqueSkyline fill="#F1C8DA" className="pointer-events-none absolute inset-x-0 bottom-0 w-full opacity-70" />
+      <MosqueSkyline fill="#DCE8DB" className="pointer-events-none absolute inset-x-0 bottom-0 w-full opacity-70" />
       {banner && (
         <img
           src={asset(`images/banners/${banner}.jpg`)}

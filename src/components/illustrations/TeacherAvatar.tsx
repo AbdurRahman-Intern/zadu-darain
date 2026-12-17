@@ -6,10 +6,10 @@ interface TeacherAvatarProps {
 }
 
 const palettes = [
-  { cloth: '#662742', soft: '#963961' },
-  { cloth: '#511E34', soft: '#662742' },
-  { cloth: '#963961', soft: '#C65485' },
-  { cloth: '#9D3C66', soft: '#C85A8A' },
+  { cloth: '#315B48', soft: '#547B60' },
+  { cloth: '#234C3A', soft: '#315B48' },
+  { cloth: '#547B60', soft: '#70AA8F' },
+  { cloth: '#57826E', soft: '#75AC93' },
 ];
 
 /** Neutral illustrated placeholder shown when a teacher has no photo yet. */
@@ -19,7 +19,7 @@ export function TeacherAvatar({ gender, variant = 0, className }: TeacherAvatarP
   return (
     // "slice" fills the whole card instead of letterboxing the portrait.
     <svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax slice" className={className} aria-hidden="true">
-      <rect x="-200" y="-200" width="600" height="640" fill="#F1C8DA" />
+      <rect x="-200" y="-200" width="600" height="640" fill="#DCE8DB" />
       <circle cx="160" cy="40" r="60" fill="#FAF8F1" fillOpacity=".5" />
       {gender === 'male' ? (
         <g>

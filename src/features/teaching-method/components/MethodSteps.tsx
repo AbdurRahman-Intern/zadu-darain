@@ -37,17 +37,17 @@ function AssessArt() {
         width="42"
         height="56"
         rx="7"
-        fill="#FBE6EB"
+        fill="#F5F0E4"
         stroke="#C59B38"
         strokeWidth="1.6"
       />
       <rect x="32" y="7" width="18" height="9" rx="4" fill={GOLD} />
       {[0, 1, 2].map((i) => (
         <g key={i} transform={`translate(0 ${i * 13})`}>
-          <circle cx="30" cy="28" r="4.2" fill="#FFFFFF" stroke="#DA90B0" />
+          <circle cx="30" cy="28" r="4.2" fill="#FFFFFF" stroke="#A9CDB8" />
           <path
             d="M28 28l1.6 1.8L32.4 26"
-            stroke="#9A2457"
+            stroke="#447A61"
             strokeWidth="1.6"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -59,7 +59,7 @@ function AssessArt() {
             width={i === 1 ? 14 : 19}
             height="3.4"
             rx="1.7"
-            fill="#E9A6C3"
+            fill="#B7D8C9"
           />
         </g>
       ))}
@@ -114,12 +114,12 @@ function SelectArt() {
         width="44"
         height="56"
         rx="8"
-        fill="#FBE6EB"
+        fill="#F5F0E4"
         stroke="#C59B38"
         strokeWidth="1.6"
       />
-      <circle cx="52" cy="36" r="8.5" fill="#722848" />
-      <path d="M36 64c1-10 7-15 16-15s15 5 16 15z" fill="#722848" />
+      <circle cx="52" cy="36" r="8.5" fill="#315B48" />
+      <path d="M36 64c1-10 7-15 16-15s15 5 16 15z" fill="#315B48" />
       <path
         d="M52 21l12 5.6-12 5.6-12-5.6z"
         fill={GOLD}
@@ -164,14 +164,14 @@ function LessonsArt() {
         width="68"
         height="42"
         rx="5"
-        fill="#FBE6EB"
+        fill="#F5F0E4"
         stroke="#C59B38"
         strokeWidth="1.6"
       />
-      <rect x="19" y="19" width="32" height="32" rx="3" fill="#F2CCDC" />
-      <circle cx="35" cy="32" r="6" fill="#722848" />
-      <path d="M25 49c1-7 5-10 10-10s9 3 10 10z" fill="#722848" />
-      <rect x="55" y="19" width="22" height="32" rx="3" fill="#F6D2DB" />
+      <rect x="19" y="19" width="32" height="32" rx="3" fill="#DCE8DB" />
+      <circle cx="35" cy="32" r="6" fill="#315B48" />
+      <path d="M25 49c1-7 5-10 10-10s9 3 10 10z" fill="#315B48" />
+      <rect x="55" y="19" width="22" height="32" rx="3" fill="#DCE8DB" />
       <circle cx="66" cy="33" r="5" fill="#C59B38" />
       <path d="M58 49c1-6 4-8 8-8s7 2 8 8z" fill="#C59B38" />
       <rect
@@ -180,7 +180,7 @@ function LessonsArt() {
         width="15"
         height="7"
         rx="3.5"
-        fill="#381022"
+        fill="#163026"
         fillOpacity=".75"
       />
       <circle cx="25" cy="24.5" r="2" fill="#34D399" className="zd-ms-live" />
@@ -249,7 +249,7 @@ function MonitorArt({ run }: { run: boolean }) {
         cy="14"
         r="9"
         fill="none"
-        stroke="#DA90B0"
+        stroke="#A9CDB8"
         strokeWidth="3"
         strokeOpacity=".7"
       />
@@ -275,7 +275,7 @@ function FeedbackArt() {
       <circle cx="44" cy="36" r="32" fill="url(#zdMsGlow)" />
       <path
         d="M16 14H66a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10H34l-12 10V54h-6A10 10 0 0 1 6 44V24A10 10 0 0 1 16 14z"
-        fill="#FBE6EB"
+        fill="#F5F0E4"
         stroke="#C59B38"
         strokeWidth="1.6"
         strokeLinejoin="round"
@@ -294,7 +294,7 @@ function FeedbackArt() {
         cx="80"
         cy="16"
         r="9"
-        fill="#9A2457"
+        fill="#447A61"
         stroke="#FFFFFF"
         strokeWidth="2"
       />
@@ -457,13 +457,13 @@ export function MethodSteps({ tone = "light" }: { tone?: "light" | "dark" }) {
               className="relative z-10 grid size-12 shrink-0 place-items-center"
             >
               <Octagram
-                fill={dark ? "#4A162D" : "#FFFFFF"}
+                fill={dark ? "#1E4333" : "#FFFFFF"}
                 className="absolute inset-0 h-full w-full drop-shadow-[0_6px_10px_rgba(0,0,0,0.3)] transition-transform duration-700 group-hover:rotate-[22.5deg] motion-reduce:group-hover:rotate-0"
               />
               <span
                 className={cn(
                   "relative font-display text-base font-bold",
-                  dark ? "text-[#F0D27A]" : "text-[#541A33]",
+                  dark ? "text-[#F0D27A]" : "text-[#234C3A]",
                 )}
               >
                 {index + 1}
@@ -483,10 +483,10 @@ export function MethodSteps({ tone = "light" }: { tone?: "light" | "dark" }) {
                 <h3
                   className={cn(
                     "flex items-center gap-2 font-display text-[15px] font-bold leading-snug sm:gap-2.5 sm:text-lg",
-                    dark ? "text-ivory" : "text-[#3F1829]",
+                    dark ? "text-ivory" : "text-[#1B3A2E]",
                   )}
                 >
-                  <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#F6DD8E] to-[#C59B38] text-[#381022] shadow-[0_6px_14px_-6px_rgba(197,155,56,0.8)] sm:size-8">
+                  <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#F6DD8E] to-[#C59B38] text-[#163026] shadow-[0_6px_14px_-6px_rgba(197,155,56,0.8)] sm:size-8">
                     <Icon aria-hidden="true" className="size-3.5 sm:size-4" />
                   </span>
                   <span className="min-w-0">
@@ -509,8 +509,8 @@ export function MethodSteps({ tone = "light" }: { tone?: "light" | "dark" }) {
                 className={cn(
                   "relative h-[4.25rem] w-[5.25rem] shrink-0 overflow-hidden rounded-xl ring-1 sm:h-[5.5rem] sm:w-28",
                   dark
-                    ? "bg-gradient-to-br from-[#682341] to-[#4A162D] ring-white/10"
-                    : "bg-gradient-to-br from-[#F9E7EF] to-[#EDB8CF] ring-[#DA90B0]/40",
+                    ? "bg-gradient-to-br from-[#2B5442] to-[#1E4333] ring-white/10"
+                    : "bg-gradient-to-br from-[#F5F0E4] to-[#C5E0D3] ring-[#A9CDB8]/40",
                 )}
               >
                 <div className="h-full w-full p-0.5 transition duration-700 ease-out group-hover:scale-110 motion-reduce:group-hover:scale-100">

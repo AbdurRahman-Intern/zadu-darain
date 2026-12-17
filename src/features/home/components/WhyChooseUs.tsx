@@ -76,9 +76,9 @@ export function WhyChooseUs() {
 // //       <circle cx="176" cy="48" r="46" fill="url(#zdWhyGlow)" />
 // //       <path
 // //         d="M0 150 Q50 108 100 138 T200 124 T240 138 V180 H0Z"
-// //         fill="#561933"
+// //         fill="#2A4538"
 // //       />
-// //       <path d="M0 166 Q60 134 120 158 T240 150 V180 H0Z" fill="#4A162D" />
+// //       <path d="M0 166 Q60 134 120 158 T240 150 V180 H0Z" fill="#1E4333" />
 // //       <path
 // //         d="M28 150 C66 150 62 112 104 112 S150 84 176 48"
 // //         stroke="url(#zdWhyGold)"
@@ -92,12 +92,12 @@ export function WhyChooseUs() {
 // //         [104, 112],
 // //       ].map(([cx, cy]) => (
 // //         <g key={cx}>
-// //           <circle cx={cx} cy={cy} r="9" fill="#381022" fillOpacity=".5" />
+// //           <circle cx={cx} cy={cy} r="9" fill="#163026" fillOpacity=".5" />
 // //           <circle
 // //             cx={cx}
 // //             cy={cy}
 // //             r="6.5"
-// //             fill="#FBE6EB"
+// //             fill="#F5F0E4"
 // //             stroke="#C59B38"
 // //             strokeWidth="2.5"
 // //           />
@@ -108,12 +108,12 @@ export function WhyChooseUs() {
 // //         cy="48"
 // //         r="15"
 // //         fill="url(#zdWhyGold)"
-// //         stroke="#FBE6EB"
+// //         stroke="#F5F0E4"
 // //         strokeWidth="2"
 // //       />
 // //       <path
 // //         d="M176 37l2.6 8.4L187 48l-8.4 2.6L176 59l-2.6-8.4L165 48l8.4-2.6L176 37z"
-// //         fill="#4A162D"
+// //         fill="#1E4333"
 // //       />
 // //       {[
 // //         [58, 52, 3],
@@ -152,13 +152,13 @@ export function WhyChooseUs() {
 // //         <path
 // //           d="M120 108C80 82 80 46 102 44c11-1 18 6 18 12 0-6 7-13 18-12 22 2 22 38-18 64z"
 // //           fill="url(#zdWhyGold)"
-// //           stroke="#FBE6EB"
+// //           stroke="#F5F0E4"
 // //           strokeWidth="2"
 // //           strokeLinejoin="round"
 // //         />
 // //         <path
 // //           d="M100 56c-5 3-7 9-5 15"
-// //           stroke="#FFC4D3"
+// //           stroke="#DCE8DB"
 // //           strokeWidth="3"
 // //           strokeLinecap="round"
 // //           opacity=".8"
@@ -167,12 +167,12 @@ export function WhyChooseUs() {
 // //       {/* open book */}
 // //       <path
 // //         d="M52 146Q86 132 120 144Q154 132 188 146V164Q154 152 120 164Q86 152 52 164Z"
-// //         fill="#FBE6EB"
+// //         fill="#F5F0E4"
 // //       />
 // //       <path d="M120 144V164" stroke="#C59B38" strokeWidth="2" />
 // //       <path
 // //         d="M64 150Q86 143 108 150M64 157Q86 150 108 157M132 150Q154 143 176 150M132 157Q154 150 176 157"
-// //         stroke="#722848"
+// //         stroke="#315B48"
 // //         strokeWidth="1.6"
 // //         strokeLinecap="round"
 // //         fill="none"
@@ -216,7 +216,7 @@ export function WhyChooseUs() {
 // //             width="56"
 // //             height={s.h}
 // //             rx="7"
-// //             fill="#722848"
+// //             fill="#315B48"
 // //             stroke="#E8C766"
 // //             strokeOpacity=".7"
 // //             strokeWidth="1.5"
@@ -235,7 +235,7 @@ export function WhyChooseUs() {
 // //             width="36"
 // //             height="4"
 // //             rx="2"
-// //             fill="#FBE6EB"
+// //             fill="#F5F0E4"
 // //             fillOpacity=".55"
 // //           />
 // //           <rect
@@ -244,14 +244,14 @@ export function WhyChooseUs() {
 // //             width="24"
 // //             height="4"
 // //             rx="2"
-// //             fill="#FBE6EB"
+// //             fill="#F5F0E4"
 // //             fillOpacity=".35"
 // //           />
 // //           <circle
 // //             cx={s.x + 28}
 // //             cy={s.y - 12}
 // //             r="11"
-// //             fill="#FBE6EB"
+// //             fill="#F5F0E4"
 // //             stroke="#C59B38"
 // //             strokeWidth="2"
 // //           />
@@ -261,7 +261,7 @@ export function WhyChooseUs() {
 // //             textAnchor="middle"
 // //             fontSize="13"
 // //             fontWeight="700"
-// //             fill="#4A162D"
+// //             fill="#1E4333"
 // //             fontFamily="Georgia, serif"
 // //           >
 // //             {s.n}
@@ -282,7 +282,7 @@ export function WhyChooseUs() {
 // //         <path
 // //           d="M178 14l4 12.6L194.6 31 182 35l-4 12.6L174 35l-12.6-4L174 26.6z"
 // //           fill="url(#zdWhyGold)"
-// //           stroke="#FBE6EB"
+// //           stroke="#F5F0E4"
 // //           strokeWidth="1.5"
 // //           strokeLinejoin="round"
 // //         />
@@ -317,7 +317,7 @@ export function WhyChooseUs() {
 // //       <circle cx="120" cy="90" r="74" fill="url(#zdWhyGlow)" />
 // //       {/* globe */}
 // //       <g stroke="#E8C766" strokeWidth="1.6" fill="none">
-// //         <circle cx="120" cy="90" r="30" fill="#561933" strokeOpacity=".9" />
+// //         <circle cx="120" cy="90" r="30" fill="#2A4538" strokeOpacity=".9" />
 // //         <ellipse cx="120" cy="90" rx="13" ry="30" strokeOpacity=".7" />
 // //         <path d="M90 90h60M95 74h50M95 106h50" strokeOpacity=".55" />
 // //       </g>
@@ -335,8 +335,8 @@ export function WhyChooseUs() {
 // //           className="zd-why-bob"
 // //           style={{ animationDelay: b.delay }}
 // //         >
-// //           <rect x={b.x} y={b.y} width="64" height="46" rx="16" fill="#FBE6EB" />
-// //           <path d={b.tail} fill="#FBE6EB" />
+// //           <rect x={b.x} y={b.y} width="64" height="46" rx="16" fill="#F5F0E4" />
+// //           <path d={b.tail} fill="#F5F0E4" />
 // //           <rect
 // //             x={b.x + 4}
 // //             y={b.y + 4}
@@ -353,7 +353,7 @@ export function WhyChooseUs() {
 // //             textAnchor="middle"
 // //             fontSize={b.latin ? 28 : 30}
 // //             fontWeight="700"
-// //             fill="#4A162D"
+// //             fill="#1E4333"
 // //             fontFamily={b.latin ? "Georgia, serif" : ARABIC_FONT}
 // //           >
 // //             {b.letter}
@@ -451,9 +451,9 @@ export function WhyChooseUs() {
 // //     >
 // //       {/* Gold gradient border shell */}
 // //       <div className="group h-full rounded-[28px] bg-gradient-to-br from-[#E8C766]/55 via-[#C59B38]/10 to-[#E8C766]/40 p-px transition duration-500 hover:-translate-y-2 hover:from-[#F6DD8E] hover:via-[#C59B38]/50 hover:to-[#F6DD8E] hover:shadow-[0_30px_70px_-20px_rgba(232,199,102,0.35)] motion-reduce:hover:translate-y-0">
-// //         <article className="relative flex h-full flex-col overflow-hidden rounded-[27px] bg-gradient-to-b from-[#561933] to-[#3D1225] p-3 text-center sm:p-4">
+// //         <article className="relative flex h-full flex-col overflow-hidden rounded-[27px] bg-gradient-to-b from-[#2A4538] to-[#1E3128] p-3 text-center sm:p-4">
 // //           {/* Illustration panel */}
-// //           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-[#682341] via-[#501730] to-[#431428] ring-1 ring-white/10">
+// //           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-[#2B5442] via-[#274034] to-[#21362C] ring-1 ring-white/10">
 // //             <span
 // //               aria-hidden="true"
 // //               className="absolute inset-0 opacity-80"
@@ -480,7 +480,7 @@ export function WhyChooseUs() {
 
 // //           {/* Gold icon medallion overlapping the panel edge */}
 // //           <div className="relative z-10 -mt-7 flex justify-center">
-// //             <span className="grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-[#F6DD8E] to-[#C59B38] text-[#381022] shadow-[0_12px_24px_-8px_rgba(0,0,0,0.6)] ring-4 ring-[#4A162D] transition duration-500 group-hover:rotate-[-6deg] group-hover:scale-110 motion-reduce:group-hover:rotate-0">
+// //             <span className="grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-[#F6DD8E] to-[#C59B38] text-[#163026] shadow-[0_12px_24px_-8px_rgba(0,0,0,0.6)] ring-4 ring-[#1E4333] transition duration-500 group-hover:rotate-[-6deg] group-hover:scale-110 motion-reduce:group-hover:rotate-0">
 // //               <Icon aria-hidden="true" className="size-6" />
 // //             </span>
 // //           </div>
@@ -569,7 +569,7 @@ export function WhyChooseUs() {
 // //         <div className="mt-12 flex justify-center sm:mt-14">
 // //           <Link
 // //             to="/contact"
-// //             className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-b from-[#F6DD8E] to-[#C59B38] px-8 py-4 text-sm font-semibold text-[#381022] shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_16px_36px_-12px_rgba(232,199,102,0.6)] ring-1 ring-white/30 transition hover:-translate-y-0.5"
+// //             className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-b from-[#F6DD8E] to-[#C59B38] px-8 py-4 text-sm font-semibold text-[#163026] shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_16px_36px_-12px_rgba(232,199,102,0.6)] ring-1 ring-white/30 transition hover:-translate-y-0.5"
 // //           >
 // //             {t("common.bookTrial")}
 // //             <ArrowIcon className="transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
@@ -608,8 +608,8 @@ export function WhyChooseUs() {
 //       aria-hidden="true"
 //     >
 //       <circle cx="176" cy="48" r="46" fill="url(#zdWhyGlow)" />
-//       <path d="M0 150Q50 108 100 138T200 124T240 138V180H0Z" fill="#E9A6C3" />
-//       <path d="M0 166Q60 134 120 158T240 150V180H0Z" fill="#DA90B0" />
+//       <path d="M0 150Q50 108 100 138T200 124T240 138V180H0Z" fill="#B7D8C9" />
+//       <path d="M0 166Q60 134 120 158T240 150V180H0Z" fill="#A9CDB8" />
 //       <path
 //         d="M28 150C66 150 62 112 104 112S150 84 176 48"
 //         stroke="url(#zdWhyGold)"
@@ -703,7 +703,7 @@ export function WhyChooseUs() {
 //       <path d="M120 144V164" stroke="#C59B38" strokeWidth="2" />
 //       <path
 //         d="M64 150Q86 143 108 150M64 157Q86 150 108 157M132 150Q154 143 176 150M132 157Q154 150 176 157"
-//         stroke="#DA90B0"
+//         stroke="#A9CDB8"
 //         strokeWidth="1.8"
 //         strokeLinecap="round"
 //         fill="none"
@@ -737,7 +737,7 @@ export function WhyChooseUs() {
 //   return (
 //     <svg viewBox={VIEW} className="h-full w-full" aria-hidden="true">
 //       <circle cx="178" cy="40" r="44" fill="url(#zdWhyGlow)" />
-//       <path d="M0 164H240" stroke="#DA90B0" strokeWidth="2" />
+//       <path d="M0 164H240" stroke="#A9CDB8" strokeWidth="2" />
 //       {steps.map((s) => (
 //         <g key={s.n}>
 //           <rect
@@ -765,7 +765,7 @@ export function WhyChooseUs() {
 //             width="36"
 //             height="4"
 //             rx="2"
-//             fill="#E9A6C3"
+//             fill="#B7D8C9"
 //           />
 //           <rect
 //             x={s.x + 10}
@@ -773,13 +773,13 @@ export function WhyChooseUs() {
 //             width="24"
 //             height="4"
 //             rx="2"
-//             fill="#EFC0D4"
+//             fill="#CCE3D8"
 //           />
 //           <circle
 //             cx={s.x + 28}
 //             cy={s.y - 12}
 //             r="11"
-//             fill="#FBE6EB"
+//             fill="#F5F0E4"
 //             stroke="#C59B38"
 //             strokeWidth="2"
 //           />
@@ -789,7 +789,7 @@ export function WhyChooseUs() {
 //             textAnchor="middle"
 //             fontSize="13"
 //             fontWeight="700"
-//             fill="#541A33"
+//             fill="#234C3A"
 //             fontFamily="Georgia, serif"
 //           >
 //             {s.n}
@@ -836,7 +836,7 @@ export function WhyChooseUs() {
 //       letter: "A",
 //       tail: "M160 48l-10 10 14-3z",
 //       delay: "-1.4s",
-//       fill: "#FBE6EB",
+//       fill: "#F5F0E4",
 //       latin: true,
 //     },
 //     {
@@ -845,7 +845,7 @@ export function WhyChooseUs() {
 //       letter: "ښ",
 //       tail: "M72 112l8-9 2 12z",
 //       delay: "-2.6s",
-//       fill: "#FBE6EB",
+//       fill: "#F5F0E4",
 //     },
 //     {
 //       x: 152,
@@ -895,7 +895,7 @@ export function WhyChooseUs() {
 //             textAnchor="middle"
 //             fontSize={b.latin ? 28 : 30}
 //             fontWeight="700"
-//             fill="#541A33"
+//             fill="#234C3A"
 //             fontFamily={b.latin ? "Georgia, serif" : ARABIC_FONT}
 //           >
 //             {b.letter}
@@ -1014,10 +1014,10 @@ export function WhyChooseUs() {
 //       style={{ transitionDelay: shown ? `${index * 100}ms` : "0ms" }}
 //     >
 //       {/* Gold gradient border shell */}
-//       <div className="group h-full rounded-3xl bg-gradient-to-br from-[#E8C766]/75 via-[#C59B38]/20 to-[#E8C766]/60 p-px shadow-[0_14px_30px_-18px_rgba(84,26,51,0.35)] transition duration-500 hover:-translate-y-1.5 hover:from-[#F6DD8E] hover:via-[#C59B38]/60 hover:to-[#F6DD8E] hover:shadow-[0_26px_50px_-20px_rgba(84,26,51,0.4)] motion-reduce:hover:translate-y-0">
-//         <article className="relative flex h-full flex-col overflow-hidden rounded-[23px] bg-gradient-to-b from-white to-[#FEF3F5] p-2 text-center sm:p-2.5">
+//       <div className="group h-full rounded-3xl bg-gradient-to-br from-[#E8C766]/75 via-[#C59B38]/20 to-[#E8C766]/60 p-px shadow-[0_14px_30px_-18px_rgba(42,68,56,0.35)] transition duration-500 hover:-translate-y-1.5 hover:from-[#F6DD8E] hover:via-[#C59B38]/60 hover:to-[#F6DD8E] hover:shadow-[0_26px_50px_-20px_rgba(42,68,56,0.4)] motion-reduce:hover:translate-y-0">
+//         <article className="relative flex h-full flex-col overflow-hidden rounded-[23px] bg-gradient-to-b from-white to-[#FAF8F1] p-2 text-center sm:p-2.5">
 //           {/* Illustration panel: short and wide, light green */}
-//           <div className="relative h-[104px] overflow-hidden rounded-2xl bg-gradient-to-br from-[#F9E7EF] via-[#F2CCDC] to-[#EDB8CF] ring-1 ring-[#DA90B0]/40 sm:h-[124px]">
+//           <div className="relative h-[104px] overflow-hidden rounded-2xl bg-gradient-to-br from-[#F5F0E4] via-[#DCE8DB] to-[#C5E0D3] ring-1 ring-[#A9CDB8]/40 sm:h-[124px]">
 //             <span
 //               aria-hidden="true"
 //               className="absolute inset-0"
@@ -1034,7 +1034,7 @@ export function WhyChooseUs() {
 //               {scene}
 //             </div>
 //             {/* meaning tag */}
-//             <span className="absolute bottom-1.5 start-1.5 z-10 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-bold text-[#541A33] shadow-sm ring-1 ring-[#C59B38]/30 backdrop-blur sm:bottom-2 sm:start-2 sm:px-2.5 sm:py-1 sm:text-[10px]">
+//             <span className="absolute bottom-1.5 start-1.5 z-10 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-bold text-[#234C3A] shadow-sm ring-1 ring-[#C59B38]/30 backdrop-blur sm:bottom-2 sm:start-2 sm:px-2.5 sm:py-1 sm:text-[10px]">
 //               <svg
 //                 aria-hidden="true"
 //                 viewBox="0 0 20 20"
@@ -1049,19 +1049,19 @@ export function WhyChooseUs() {
 
 //           {/* Gold icon medallion overlapping the panel edge */}
 //           <div className="relative z-10 -mt-5 flex justify-center">
-//             <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-[#F6DD8E] to-[#C59B38] text-[#541A33] shadow-[0_8px_18px_-6px_rgba(197,155,56,0.8)] ring-4 ring-white transition duration-500 group-hover:rotate-[-6deg] group-hover:scale-110 motion-reduce:group-hover:rotate-0 sm:size-11">
+//             <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-[#F6DD8E] to-[#C59B38] text-[#234C3A] shadow-[0_8px_18px_-6px_rgba(197,155,56,0.8)] ring-4 ring-white transition duration-500 group-hover:rotate-[-6deg] group-hover:scale-110 motion-reduce:group-hover:rotate-0 sm:size-11">
 //               <Icon aria-hidden="true" className="size-5" />
 //             </span>
 //           </div>
 
-//           <h3 className="mt-2 px-1 font-display text-[15px] font-bold leading-snug text-[#3F1829] sm:px-2 sm:text-lg">
+//           <h3 className="mt-2 px-1 font-display text-[15px] font-bold leading-snug text-[#1B3A2E] sm:px-2 sm:text-lg">
 //             {title}
 //           </h3>
 //           <span
 //             aria-hidden="true"
 //             className="mx-auto mt-2 block h-[2px] w-7 rounded-full bg-gradient-to-r from-transparent via-[#C59B38] to-transparent transition-all duration-500 group-hover:w-14"
 //           />
-//           <p className="mt-2 line-clamp-4 flex-1 px-1 pb-1.5 text-[12px] leading-relaxed text-[#752D4C] sm:px-2 sm:text-[13px]">
+//           <p className="mt-2 line-clamp-4 flex-1 px-1 pb-1.5 text-[12px] leading-relaxed text-[#3A6450] sm:px-2 sm:text-[13px]">
 //             {text}
 //           </p>
 //         </article>
@@ -1095,7 +1095,7 @@ export function WhyChooseUs() {
 
 //       {/* Decorative layer: light-green and gold glows, a faint star ring, a gold hairline */}
 //       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-//         <div className="absolute -start-24 top-1/3 h-72 w-72 rounded-full bg-[#EEBCD2]/70 blur-3xl" />
+//         <div className="absolute -start-24 top-1/3 h-72 w-72 rounded-full bg-[#C9E2D6]/70 blur-3xl" />
 //         <div className="absolute -bottom-10 -end-20 h-72 w-72 rounded-full bg-[#E8C766]/25 blur-3xl" />
 //         <svg
 //           viewBox="0 0 200 200"
@@ -1137,7 +1137,7 @@ export function WhyChooseUs() {
 //         <div className="mt-9 flex justify-center sm:mt-11">
 //           <Link
 //             to="/contact"
-//             className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-b from-[#682341] to-[#541A33] px-7 py-3.5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_14px_30px_-10px_rgba(84,26,51,0.65)] ring-1 ring-[#E8C766]/60 transition hover:-translate-y-0.5"
+//             className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-b from-[#2B5442] to-[#234C3A] px-7 py-3.5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_14px_30px_-10px_rgba(42,68,56,0.65)] ring-1 ring-[#E8C766]/60 transition hover:-translate-y-0.5"
 //           >
 //             {t("common.bookTrial")}
 //             <ArrowIcon className="text-[#E8C766] transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />

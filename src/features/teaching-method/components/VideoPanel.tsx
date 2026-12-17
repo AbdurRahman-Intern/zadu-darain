@@ -13,10 +13,10 @@ function PosterFallback() {
   return (
     <div
       aria-hidden="true"
-      className="absolute inset-0 bg-gradient-to-br from-[#F6D2DB] via-[#F4D2E1] to-[#EDB8CF]"
+      className="absolute inset-0 bg-gradient-to-br from-[#DCE8DB] via-[#DCE8DB] to-[#C5E0D3]"
     >
       <MosqueSkyline
-        fill="#E9A6C3"
+        fill="#B7D8C9"
         className="absolute inset-x-0 bottom-0 w-full opacity-80"
       />
       <svg
@@ -25,15 +25,15 @@ function PosterFallback() {
         preserveAspectRatio="xMidYMax meet"
       >
         {/* teacher */}
-        <path d="M28 90c0-22 9-34 24-34s24 12 24 34z" fill="#722848" />
+        <path d="M28 90c0-22 9-34 24-34s24 12 24 34z" fill="#315B48" />
         <path
           d="M38 42c0-14 6-22 14-22s14 8 14 22c0 6-3 11-5 14H43c-2-3-5-8-5-14z"
-          fill="#722848"
+          fill="#315B48"
         />
-        <circle cx="52" cy="42" r="8.5" fill="#F3BFCC" />
+        <circle cx="52" cy="42" r="8.5" fill="#CCE6DA" />
         {/* child */}
-        <path d="M100 90c0-16 7-24 18-24s18 8 18 24z" fill="#D0739C" />
-        <circle cx="118" cy="52" r="9" fill="#F3BFCC" />
+        <path d="M100 90c0-16 7-24 18-24s18 8 18 24z" fill="#8AB9A3" />
+        <circle cx="118" cy="52" r="9" fill="#CCE6DA" />
         <path d="M109 50a9 9 0 0 1 18 0c-4-3-14-3-18 0z" fill="#4A3728" />
         {/* laptop */}
         <rect
@@ -75,15 +75,15 @@ export function VideoPanel() {
       {/* soft glow behind the frame */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-6 -inset-y-3 rounded-[36px] bg-gradient-to-tr from-[#E8C766]/30 via-transparent to-[#DA90B0]/30 blur-3xl"
+        className="absolute inset-x-6 -inset-y-3 rounded-[36px] bg-gradient-to-tr from-[#E8C766]/30 via-transparent to-[#A9CDB8]/30 blur-3xl"
       />
 
       {/* thin gold frame */}
-      <div className="relative h-full rounded-[28px] bg-gradient-to-br from-[#F6DD8E] via-[#C59B38]/40 to-[#F6DD8E]/70 p-[2px] shadow-[0_30px_60px_-28px_rgba(84,26,51,0.45)]">
-        <div className="relative isolate aspect-video w-full overflow-hidden rounded-[26px] bg-[#F2CCDC] lg:aspect-auto lg:h-full lg:min-h-[22rem]">
+      <div className="relative h-full rounded-[28px] bg-gradient-to-br from-[#F6DD8E] via-[#C59B38]/40 to-[#F6DD8E]/70 p-[2px] shadow-[0_30px_60px_-28px_rgba(42,68,56,0.45)]">
+        <div className="relative isolate aspect-video w-full overflow-hidden rounded-[26px] bg-[#DCE8DB] lg:aspect-auto lg:h-full lg:min-h-[22rem]">
           {hasVideo && playing ? (
             <video
-              className="absolute inset-0 size-full bg-[#381022] object-cover"
+              className="absolute inset-0 size-full bg-[#163026] object-cover"
               controls
               autoPlay
               playsInline
@@ -108,7 +108,7 @@ export function VideoPanel() {
               )}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#381022]/35 via-transparent to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#163026]/35 via-transparent to-transparent"
               />
 
               {/* Play button */}
@@ -129,7 +129,7 @@ export function VideoPanel() {
                     className="zd-vp-ring absolute inset-0 rounded-full border-2 border-white/80"
                     style={{ animationDelay: "1.3s" }}
                   />
-                  <span className="relative grid size-full place-items-center rounded-full bg-[#4A162D]/90 text-white shadow-[0_16px_34px_-8px_rgba(56,16,34,0.7)] ring-4 ring-white/70 backdrop-blur transition duration-300 group-hover/play:scale-110 group-focus-visible/play:ring-[#E8C766]">
+                  <span className="relative grid size-full place-items-center rounded-full bg-[#1E4333]/90 text-white shadow-[0_16px_34px_-8px_rgba(27,45,37,0.7)] ring-4 ring-white/70 backdrop-blur transition duration-300 group-hover/play:scale-110 group-focus-visible/play:ring-[#E8C766]">
                     <Play
                       aria-hidden="true"
                       fill="currentColor"
@@ -140,7 +140,7 @@ export function VideoPanel() {
               </button>
 
               {!hasVideo && (
-                <p className="absolute inset-x-0 bottom-3 mx-auto w-fit rounded-full border border-white/40 bg-[#381022]/60 px-3 py-1 text-[11px] text-white backdrop-blur sm:text-xs">
+                <p className="absolute inset-x-0 bottom-3 mx-auto w-fit rounded-full border border-white/40 bg-[#163026]/60 px-3 py-1 text-[11px] text-white backdrop-blur sm:text-xs">
                   {t("method.videoSoon")}
                 </p>
               )}

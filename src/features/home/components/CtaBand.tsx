@@ -12,7 +12,7 @@ export function CtaBand() {
   return (
     <section
       aria-labelledby="cta-title"
-      className="relative isolate overflow-hidden bg-[#FDEBF1] pb-36 pt-20 text-center text-ink sm:pb-44 sm:pt-28"
+      className="relative isolate overflow-hidden bg-[#F5F0E4] pb-36 pt-20 text-center text-ink sm:pb-44 sm:pt-28"
     >
       {/* Sunrise mosque photo under a soft pink wash */}
       <img
@@ -23,7 +23,7 @@ export function CtaBand() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#FDEBF1] via-[#FDEBF1]/75 to-[#F9D6E3]/90"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#F5F0E4] via-[#F5F0E4]/75 to-[#DCE8DB]/90"
       />
       {/* Subtle gold top hairline */}
       <div
@@ -39,12 +39,12 @@ export function CtaBand() {
 
       {/* Mosque skyline silhouette */}
       <MosqueSkyline
-        fill="#F2B8CE"
+        fill="#C6E3D6"
         className="pointer-events-none absolute inset-x-0 bottom-0 w-full opacity-70"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F9D6E3] via-[#F9D6E3]/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#DCE8DB] via-[#DCE8DB]/40 to-transparent"
       />
 
       <div className="relative mx-auto max-w-3xl px-4 sm:px-6">

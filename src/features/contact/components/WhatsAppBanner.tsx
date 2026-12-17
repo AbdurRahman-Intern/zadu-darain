@@ -15,7 +15,7 @@ export function WhatsAppBanner() {
   return (
     <section
       aria-labelledby="whatsapp-cta-heading"
-      className="relative isolate overflow-hidden border-y border-[#C59B38]/25 bg-gradient-to-r from-[#FBDCE7] via-[#FDEBF1] to-[#FBDCE7] py-8 text-[#3F1829] sm:py-10"
+      className="relative isolate overflow-hidden border-y border-[#C59B38]/25 bg-gradient-to-r from-[#DCE8DB] via-[#F5F0E4] to-[#DCE8DB] py-8 text-[#1B3A2E] sm:py-10"
     >
       {/* Subtle geometric lattice accents on left & right */}
       <svg
@@ -54,11 +54,11 @@ export function WhatsAppBanner() {
           <div>
             <h2
               id="whatsapp-cta-heading"
-              className="font-serif text-xl font-semibold text-[#541A33] sm:text-2xl"
+              className="font-serif text-xl font-semibold text-[#234C3A] sm:text-2xl"
             >
               {t('contact.whatsappBanner.title', 'Prefer WhatsApp?')}
             </h2>
-            <p className="mt-1 max-w-xl text-sm text-[#6B2545]">
+            <p className="mt-1 max-w-xl text-sm text-[#2F5E48]">
               {t(
                 'contact.whatsappBanner.description',
                 "Connect with our team directly. We're happy to guide you in choosing the right learning program."
@@ -71,7 +71,7 @@ export function WhatsAppBanner() {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#541A33] px-6 py-3 text-sm font-semibold text-white shadow-md ring-1 ring-[#E8C766]/60 transition hover:bg-[#722546] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#541A33]"
+          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#234C3A] px-6 py-3 text-sm font-semibold text-white shadow-md ring-1 ring-[#E8C766]/60 transition hover:bg-[#2F5E48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#234C3A]"
         >
           <MessageCircle className="h-4 w-4 text-[#E8C766]" aria-hidden="true" />
           <span>{t('contact.whatsappBanner.cta', 'Chat with Us on WhatsApp')}</span>

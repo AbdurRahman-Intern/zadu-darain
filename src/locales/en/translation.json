@@ -598,5 +598,108 @@
       "text": "We're here to help you take the first step.",
       "button": "Contact Us Today"
     }
+  },
+  "programsPage": {
+    "hero": {
+      "eyebrow": "Our Programs",
+      "lead": "Comprehensive Islamic Education",
+      "accent": "for Every Learner",
+      "subtitle": "From Quran to Islamic studies, our programs are designed to nurture faith, knowledge and character.",
+      "f1": "Expert Teachers",
+      "f2": "Flexible Learning",
+      "f3": "For All Ages",
+      "cta": "Explore Our Programs"
+    },
+    "eyebrow": "Our Programs",
+    "title": "Learning Programs Tailored for You",
+    "subtitle": "Choose from our specialized programs designed for different age groups and learning goals.",
+    "cards": {
+      "quran": {
+        "title": "Quran Learning",
+        "text": "Learn to read and understand the Holy Quran with proper tajweed."
+      },
+      "arabic": {
+        "title": "Arabic Language",
+        "text": "Build a strong foundation in Arabic language."
+      },
+      "studies": {
+        "title": "Islamic Studies",
+        "text": "Explore the teachings of Islam with deep understanding."
+      },
+      "fiqh": {
+        "title": "Fiqh & Daily Life",
+        "text": "Learn Islamic rulings for modern life."
+      }
+    },
+    "learnMore": "Learn More",
+    "why": {
+      "title": "Why Choose Our Programs?",
+      "teachers": "Qualified & Experienced Teachers",
+      "interactive": "Interactive & Engaging Lessons",
+      "schedule": "Flexible Schedule",
+      "progress": "Progress Tracking",
+      "ages": "Support for All Ages",
+      "quote": "Knowledge today… A brighter tomorrow."
+    },
+    "path": {
+      "eyebrow": "Our Learning Path",
+      "title": "A Step-by-Step Journey",
+      "choose": {
+        "title": "1. Choose a Program",
+        "text": "Select the course that fits your needs."
+      },
+      "schedule": {
+        "title": "2. Set Your Schedule",
+        "text": "Pick your preferred time and frequency."
+      },
+      "start": {
+        "title": "3. Start Learning",
+        "text": "Join your classes with expert teachers."
+      },
+      "track": {
+        "title": "4. Track Progress",
+        "text": "See your improvement and achieve your goals."
+      }
+    },
+    "cta": {
+      "title": "Ready to Start Your Learning Journey?",
+      "text": "Join our Islamic Academy today and discover the beauty of knowledge.",
+      "button": "Explore Courses"
+    }
+  },
+  "teachersPage": {
+    "hero": {
+      "eyebrow": "Meet our teachers",
+      "lead": "Learn from Caring,",
+      "accent": "Dedicated Teachers",
+      "subtitle": "Patient, supportive guidance for children and adults, in a safe and welcoming online classroom.",
+      "f1": "Personal Attention",
+      "f2": "Clear Feedback",
+      "f3": "Caring Approach",
+      "cta": "Meet the Teachers"
+    },
+    "cta": {
+      "title": "Ready to Meet Your Teacher?",
+      "text": "Book a free trial class and see how we teach."
+    }
+  },
+  "aboutPage": {
+    "hero": {
+      "eyebrow": "About us",
+      "lead": "Rooted in Faith,",
+      "accent": "Growing Together",
+      "f1": "Safe Learning",
+      "f2": "Family Partnership",
+      "f3": "Good Character",
+      "cta": "Our Mission"
+    },
+    "eyebrow": "Our Academy",
+    "cta": {
+      "title": "Begin Your Journey with Us",
+      "text": "Book a free trial class and meet your teacher."
+    }
+  },
+  "homeTeachers": {
+    "title": "Our Dedicated Instructors"
   }
 }

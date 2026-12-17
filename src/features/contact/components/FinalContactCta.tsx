@@ -13,7 +13,7 @@ export function FinalContactCta() {
   return (
     <section
       aria-labelledby="final-contact-cta-heading"
-      className="relative isolate overflow-hidden bg-gradient-to-r from-[#F9D6E3] via-[#FDEBF1] to-[#F9D6E3] py-12 text-[#3F1829] sm:py-14"
+      className="relative isolate overflow-hidden bg-gradient-to-r from-[#DCE8DB] via-[#F5F0E4] to-[#DCE8DB] py-12 text-[#1B3A2E] sm:py-14"
     >
       {/* Left geometric lattice decoration */}
       <svg
@@ -33,7 +33,7 @@ export function FinalContactCta() {
       {/* Right mosque silhouette decoration */}
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 h-28 w-64 text-[#F2B8CE]/70 sm:h-36 sm:w-80"
+        className="pointer-events-none absolute right-0 bottom-0 h-28 w-64 text-[#C6E3D6]/70 sm:h-36 sm:w-80"
         viewBox="0 0 320 120"
         fill="currentColor"
       >
@@ -44,11 +44,11 @@ export function FinalContactCta() {
         <div>
           <h2
             id="final-contact-cta-heading"
-            className="font-serif text-2xl font-semibold text-[#541A33] sm:text-3xl"
+            className="font-serif text-2xl font-semibold text-[#234C3A] sm:text-3xl"
           >
             {t('contact.finalCta.heading', 'Every Learning Journey Begins with a Question.')}
           </h2>
-          <p className="mt-1.5 text-sm text-[#6B2545] sm:text-base">
+          <p className="mt-1.5 text-sm text-[#2F5E48] sm:text-base">
             {t('contact.finalCta.description', "We're here to help you take the first step.")}
           </p>
         </div>
@@ -56,7 +56,7 @@ export function FinalContactCta() {
         <button
           type="button"
           onClick={scrollToInquiry}
-          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#E6C27A] px-6 py-3 text-sm font-semibold text-[#3F1829] shadow-md transition hover:bg-[#D8B164] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#541A33]"
+          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#E6C27A] px-6 py-3 text-sm font-semibold text-[#1B3A2E] shadow-md transition hover:bg-[#D8B164] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#234C3A]"
         >
           <span>{t('contact.finalCta.button', 'Contact Us Today')}</span>
           <span aria-hidden="true" className="rtl:rotate-180">→</span>

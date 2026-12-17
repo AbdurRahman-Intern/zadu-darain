@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MessageCircle } from 'lucide-react';
+import { CalendarCheck, MessageCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
@@ -15,10 +16,44 @@ function ScrollToTop() {
   return null;
 }
 
+/**
+ * Phones only: the two main actions stay pinned to the bottom of the screen.
+ * Hidden on the contact page, where the form is already the main action.
+ */
+function StickyMobileCta() {
+  const { t } = useTranslation();
+  const { pathname } = useLocation();
+  if (pathname.endsWith('/contact')) return null;
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#C59B38]/40 bg-white/95 px-3 pt-2.5 shadow-[0_-10px_30px_-12px_rgba(35,76,58,0.35)] backdrop-blur md:hidden pb-[max(0.625rem,env(safe-area-inset-bottom))]">
+      <div className="mx-auto flex max-w-md gap-2.5">
+        <Link
+          to="/contact"
+          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#2F5E48] to-[#234C3A] px-4 text-sm font-semibold text-white shadow-md ring-1 ring-[#E8C766]/60 active:translate-y-px"
+        >
+          <CalendarCheck aria-hidden="true" className="size-4 shrink-0" />
+          {t('common.bookTrial')}
+        </Link>
+        <a
+          href={buildWhatsAppUrl(t('inquiry.whatsappGreeting'))}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border-2 border-[#234C3A] bg-white px-4 text-sm font-semibold text-[#234C3A] active:translate-y-px"
+        >
+          <MessageCircle aria-hidden="true" className="size-4 shrink-0" />
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  );
+}
+
 export function RootLayout() {
   const { t } = useTranslation();
+  const { pathname } = useLocation();
+  const hasBar = !pathname.endsWith('/contact');
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className={`flex min-h-screen flex-col ${hasBar ? 'max-md:pb-[calc(4.75rem+env(safe-area-inset-bottom))]' : ''}`}>
       <ScrollToTop />
       <a
         href="#main"
@@ -31,12 +66,13 @@ export function RootLayout() {
         <Outlet />
       </main>
       <Footer />
+      <StickyMobileCta />
       <a
         href={buildWhatsAppUrl(t('inquiry.whatsappGreeting'))}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t('common.chatWhatsApp')}
-        className="fixed bottom-5 end-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-brand-900 text-white shadow-lift ring-2 ring-gold-500 transition hover:scale-105 hover:bg-brand-700"
+        className="fixed bottom-5 end-5 z-40 hidden size-14 md:inline-flex items-center justify-center rounded-full bg-brand-900 text-white shadow-lift ring-2 ring-gold-500 transition hover:scale-105 hover:bg-brand-700"
       >
         <MessageCircle aria-hidden="true" className="size-7" />
       </a>

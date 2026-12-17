@@ -7,10 +7,10 @@ import { cn } from '@/lib/cn';
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      <rect width="48" height="48" rx="12" fill="#511E34" />
-      <path d="M10 38V26a14 14 0 0 1 28 0v12z" fill="#F9EFF2" />
+      <rect width="48" height="48" rx="12" fill="#234C3A" />
+      <path d="M10 38V26a14 14 0 0 1 28 0v12z" fill="#FAF8F1" />
       <path d="M24 6v5" stroke="#C69A53" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M18 38V28a6 6 0 0 1 12 0v10z" fill="#511E34" />
+      <path d="M18 38V28a6 6 0 0 1 12 0v10z" fill="#234C3A" />
       <path d="M4 38h40" stroke="#C69A53" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );

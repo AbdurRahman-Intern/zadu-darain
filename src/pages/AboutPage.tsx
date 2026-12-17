@@ -1,13 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { BookHeart, Check, Compass, Eye, HandHeart, Sprout, Target } from 'lucide-react';
+import { BookHeart, Check, HeartHandshake, ShieldCheck, Users, Compass, Eye, HandHeart, Sprout, Target } from 'lucide-react';
 import { MosqueSkyline } from '@/components/illustrations/Decor';
-import { PageHero } from '@/components/layout/PageHero';
+import { Eyebrow, FeatureHero, GreenCta } from '@/components/page/FeatureHero';
 import { Seo } from '@/components/shared/Seo';
 import { ArrowIcon } from '@/components/ui/ArrowIcon';
 import { ButtonLink } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Section, SectionHeading } from '@/components/ui/Section';
-import { CtaBand } from '@/features/home/components/CtaBand';
 import { brand } from '@/services/config/brand';
 
 const values = [
@@ -25,11 +24,24 @@ export default function AboutPage() {
   return (
     <>
       <Seo title={t('seo.about.title')} description={t('seo.about.description')} />
-      <PageHero title={t('about.title')} subtitle={t('about.subtitle')} crumbs={[{ label: t('nav.about') }]} />
+      <FeatureHero
+        id="about-hero"
+        eyebrow={t('aboutPage.hero.eyebrow', 'About us')}
+        lead={t('aboutPage.hero.lead', 'Rooted in Faith,')}
+        accent={t('aboutPage.hero.accent', 'Growing Together')}
+        subtitle={t('about.subtitle')}
+        features={[
+          { icon: ShieldCheck, label: t('aboutPage.hero.f1', 'Safe Learning') },
+          { icon: Users, label: t('aboutPage.hero.f2', 'Family Partnership') },
+          { icon: HeartHandshake, label: t('aboutPage.hero.f3', 'Good Character') },
+        ]}
+        cta={{ label: t('aboutPage.hero.cta', 'Our Mission'), to: '#intro' }}
+      />
 
       <Section tone="ivory" labelledBy="intro">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 id="intro" className="text-3xl">{t('about.introTitle')}</h2>
+          <Eyebrow>{t('aboutPage.eyebrow', 'Our Academy')}</Eyebrow>
+          <h2 id="intro" className="mt-2 text-3xl sm:text-4xl">{t('about.introTitle')}</h2>
           <p className="mt-4 text-lg text-ink-soft">{t('about.introText', { brand: brand.name })}</p>
         </div>
         <div className="mx-auto mt-10 grid max-w-4xl gap-5 md:grid-cols-2">
@@ -53,7 +65,7 @@ export default function AboutPage() {
       </Section>
 
       <Section tone="dark" labelledBy="values">
-        <MosqueSkyline fill="#662742" className="pointer-events-none absolute inset-x-0 bottom-0 w-full opacity-60" />
+        <MosqueSkyline fill="#315B48" className="pointer-events-none absolute inset-x-0 bottom-0 w-full opacity-60" />
         <div className="relative">
           <SectionHeading id="values" tone="dark" title={t('about.valuesTitle')} />
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -92,7 +104,15 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <CtaBand />
+      <div className="bg-ivory pt-6">
+        <GreenCta
+          id="about-cta"
+          title={t('aboutPage.cta.title', 'Begin Your Journey with Us')}
+          text={t('aboutPage.cta.text', 'Book a free trial class and meet your teacher.')}
+          button={t('common.bookTrial', 'Book a Free Trial')}
+          to="/contact"
+        />
+      </div>
     </>
   );
 }

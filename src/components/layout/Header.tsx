@@ -32,16 +32,16 @@ const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
     baseLink,
     isActive
-      ? "bg-[#541A33] text-white shadow-md shadow-[#541A33]/20"
-      : "text-[#562138] hover:bg-[#541A33]/5 hover:text-[#541A33]",
+      ? "bg-[#234C3A] text-white shadow-md shadow-[#234C3A]/20"
+      : "text-[#2B4F3F] hover:bg-[#234C3A]/5 hover:text-[#234C3A]",
   );
 
 const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
     "block rounded-xl px-4 py-3 text-sm font-medium transition",
     isActive
-      ? "bg-[#541A33] text-white"
-      : "bg-[#541A33]/5 text-[#562138] hover:bg-[#541A33]/10",
+      ? "bg-[#234C3A] text-white"
+      : "bg-[#234C3A]/5 text-[#2B4F3F] hover:bg-[#234C3A]/10",
   );
 
 export function Header() {
@@ -119,7 +119,7 @@ export function Header() {
       {/* Announcement bar (collapses on scroll, hidden on small phones) */}
       <div
         className={cn(
-          "hidden overflow-hidden bg-gradient-to-r from-[#FBDCE7] via-[#FDEBF1] to-[#FBDCE7] text-[#541A33] border-b border-[#C59B38]/25 transition-all duration-300 sm:block",
+          "hidden overflow-hidden bg-gradient-to-r from-[#DCE8DB] via-[#F5F0E4] to-[#DCE8DB] text-[#234C3A] border-b border-[#C59B38]/25 transition-all duration-300 sm:block",
           scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100",
         )}
       >
@@ -156,8 +156,8 @@ export function Header() {
           className={cn(
             "relative flex items-center justify-between gap-2 rounded-2xl border px-3 backdrop-blur-xl transition-all duration-300 sm:px-5",
             scrolled
-              ? "border-white bg-white/85 py-2 shadow-[0_12px_40px_rgba(84,26,51,0.14)]"
-              : "border-white/70 bg-white/60 py-3 shadow-[0_8px_30px_rgba(84,26,51,0.08)]",
+              ? "border-white bg-white/85 py-2 shadow-[0_12px_40px_rgba(42,68,56,0.14)]"
+              : "border-white/70 bg-white/60 py-3 shadow-[0_8px_30px_rgba(42,68,56,0.08)]",
           )}
         >
           {/* gold hairline along the top edge */}
@@ -168,7 +168,7 @@ export function Header() {
             to="/"
             className="group flex min-w-0 items-center gap-2.5 sm:gap-3"
           >
-            <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#541A33] to-[#722546] shadow-md shadow-[#541A33]/25 ring-1 ring-[#E8C766]/40 transition group-hover:scale-105 group-hover:rotate-[-4deg] sm:h-11 sm:w-11">
+            <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#234C3A] to-[#2F5E48] shadow-md shadow-[#234C3A]/25 ring-1 ring-[#E8C766]/40 transition group-hover:scale-105 group-hover:rotate-[-4deg] sm:h-11 sm:w-11">
               <svg viewBox="0 0 32 32" className="h-6 w-6" fill="none">
                 <path
                   d="M4 9c4-1.6 8-1.2 12 1.4 4-2.6 8-3 12-1.4v15c-4-1.6-8-1.2-12 1.4-4-2.6-8-3-12-1.4V9Z"
@@ -184,7 +184,7 @@ export function Header() {
               </svg>
             </span>
             <span className="min-w-0 leading-tight">
-              <span className="block truncate font-serif text-[15px] font-bold tracking-[0.08em] text-[#3F1829] sm:text-[17px] rtl:tracking-normal">
+              <span className="block truncate font-serif text-[15px] font-bold tracking-[0.08em] text-[#1B3A2E] sm:text-[17px] rtl:tracking-normal">
                 {t("brand.name", { defaultValue: "ZADUD DARAIN" })}
               </span>
               <span className="block truncate text-[8px] font-semibold uppercase tracking-[0.2em] text-[#C59B38] sm:text-[9px] sm:tracking-[0.22em] rtl:tracking-normal">
@@ -225,7 +225,7 @@ export function Header() {
                 aria-expanded={langOpen}
                 aria-label={t("common.language", { defaultValue: "Language" })}
                 onClick={() => setLangOpen((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-full border border-[#541A33]/15 bg-white/80 px-3 py-2 text-xs font-semibold text-[#541A33] transition hover:bg-white"
+                className="inline-flex items-center gap-1 rounded-full border border-[#234C3A]/15 bg-white/80 px-3 py-2 text-xs font-semibold text-[#234C3A] transition hover:bg-white"
               >
                 {current.short}
                 <ChevronDown
@@ -250,13 +250,13 @@ export function Header() {
                         className={cn(
                           "flex w-full items-center justify-between rounded-lg px-3 py-2 text-start text-sm transition",
                           current.code === l.code
-                            ? "bg-[#541A33]/5 font-semibold text-[#541A33]"
-                            : "text-[#562138] hover:bg-[#541A33]/5",
+                            ? "bg-[#234C3A]/5 font-semibold text-[#234C3A]"
+                            : "text-[#2B4F3F] hover:bg-[#234C3A]/5",
                         )}
                       >
                         <span>{l.label}</span>
                         {current.code === l.code && (
-                          <Check className="h-4 w-4 text-[#541A33]" />
+                          <Check className="h-4 w-4 text-[#234C3A]" />
                         )}
                       </button>
                     </li>
@@ -268,7 +268,7 @@ export function Header() {
             {/* CTA */}
             <Link
               to="/contact"
-              className="zd-cta relative hidden items-center gap-2 overflow-hidden rounded-full bg-gradient-to-b from-[#5D1E39] to-[#541A33] px-5 py-2.5 text-[13px] font-semibold text-white shadow-lg shadow-[#541A33]/25 ring-1 ring-[#E8C766]/40 transition hover:-translate-y-0.5 hover:shadow-xl sm:inline-flex"
+              className="zd-cta relative hidden items-center gap-2 overflow-hidden rounded-full bg-gradient-to-b from-[#2F4C3E] to-[#234C3A] px-5 py-2.5 text-[13px] font-semibold text-white shadow-lg shadow-[#234C3A]/25 ring-1 ring-[#E8C766]/40 transition hover:-translate-y-0.5 hover:shadow-xl sm:inline-flex"
             >
               <span className="zd-dot h-2 w-2 rounded-full bg-emerald-400" />
               {t("common.bookTrial")}
@@ -281,7 +281,7 @@ export function Header() {
               aria-expanded={open}
               aria-controls="zd-mobile-menu"
               onClick={() => setOpen((v) => !v)}
-              className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-[#541A33] to-[#722546] text-white shadow-md xl:hidden"
+              className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-[#234C3A] to-[#2F5E48] text-white shadow-md xl:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -320,7 +320,7 @@ export function Header() {
                 <Link
                   to="/contact"
                   tabIndex={open ? 0 : -1}
-                  className="flex items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#5D1E39] to-[#541A33] px-5 py-3 text-sm font-semibold text-white ring-1 ring-[#E8C766]/40"
+                  className="flex items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#2F4C3E] to-[#234C3A] px-5 py-3 text-sm font-semibold text-white ring-1 ring-[#E8C766]/40"
                 >
                   {t("common.bookTrial")}
                 </Link>
@@ -329,7 +329,7 @@ export function Header() {
                   target="_blank"
                   rel="noreferrer"
                   tabIndex={open ? 0 : -1}
-                  className="flex items-center justify-center gap-2 rounded-full border border-[#541A33]/20 bg-white px-5 py-3 text-sm font-semibold text-[#3F1829]"
+                  className="flex items-center justify-center gap-2 rounded-full border border-[#234C3A]/20 bg-white px-5 py-3 text-sm font-semibold text-[#1B3A2E]"
                 >
                   <MessageCircle className="h-4 w-4 text-[#25D366]" />
                   WhatsApp
@@ -345,10 +345,10 @@ export function Header() {
                     tabIndex={open ? 0 : -1}
                     onClick={() => changeLang(l.code)}
                     className={cn(
-                      "rounded-full px-3.5 py-1.5 text-xs font-semibold transition",
+                      "min-h-11 rounded-full px-4 py-2 text-sm font-semibold transition",
                       current.code === l.code
-                        ? "bg-[#541A33] text-white"
-                        : "border border-[#541A33]/15 bg-white text-[#562138]",
+                        ? "bg-[#234C3A] text-white"
+                        : "border border-[#234C3A]/15 bg-white text-[#2B4F3F]",
                     )}
                   >
                     {l.label}

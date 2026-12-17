@@ -21,19 +21,19 @@ const ageGroups = ['children', 'teens', 'adults'] as const;
 const schedules = ['morning', 'afternoon', 'evening', 'weekend', 'flexible'] as const;
 
 const inputClass =
-  'w-full rounded-xl border border-[#EBC3D2] bg-white px-4 py-3 text-sm text-[#3F1829] placeholder:text-[#A06A82] ' +
-  'focus:border-[#722546] focus:outline-none focus:ring-2 focus:ring-[#722546]/15 aria-[invalid=true]:border-red-700';
+  'w-full rounded-xl border border-[#CDE1D8] bg-white px-4 py-3 text-sm text-[#1B3A2E] placeholder:text-[#789286] ' +
+  'focus:border-[#2F5E48] focus:outline-none focus:ring-2 focus:ring-[#2F5E48]/15 aria-[invalid=true]:border-red-700';
 
 /** Label + control + error message, wired together for screen readers. */
 function Field({ label, error, children, htmlFor, errorId, icon: Icon }: { label: string; error?: FieldError; children: ReactNode; htmlFor: string; errorId: string; icon?: LucideIcon }) {
   const { t } = useTranslation();
   return (
     <div>
-      <label htmlFor={htmlFor} className="mb-1 block text-xs font-medium text-[#6B2545]">
+      <label htmlFor={htmlFor} className="mb-1 block text-xs font-medium text-[#2F5E48]">
         {label}
       </label>
       <div className="relative">
-        {Icon && <Icon aria-hidden="true" className="pointer-events-none absolute start-3.5 top-3.5 z-10 size-4 text-[#A06A82]" />}
+        {Icon && <Icon aria-hidden="true" className="pointer-events-none absolute start-3.5 top-3.5 z-10 size-4 text-[#789286]" />}
         {children}
       </div>
       {error?.message && (
@@ -175,7 +175,7 @@ export function InquiryForm() {
       className="space-y-4"
     >
       <div>
-        <p className="rounded-xl bg-[#FBE0E9] px-4 py-3 text-xs text-[#541A33]">{t('inquiry.guardianNote')}</p>
+        <p className="rounded-xl bg-[#F5F0E4] px-4 py-3 text-xs text-[#234C3A]">{t('inquiry.guardianNote')}</p>
       </div>
 
       <Field label={t('inquiry.fields.contactName')} {...fieldProps('contactName')} icon={User}>
@@ -265,10 +265,10 @@ export function InquiryForm() {
       </Field>
 
       <div>
-        <label className="flex items-start gap-3 text-sm text-[#6B2545]">
+        <label className="flex items-start gap-3 text-sm text-[#2F5E48]">
           <input
             type="checkbox"
-            className="mt-0.5 size-5 shrink-0 accent-[#722546]"
+            className="mt-0.5 size-5 shrink-0 accent-[#2F5E48]"
             aria-invalid={errors.consent ? true : undefined}
             aria-describedby={describedBy('consent')}
             {...register('consent')}

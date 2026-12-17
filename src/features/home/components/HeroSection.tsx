@@ -19,7 +19,7 @@ const SPARKLES = [
 /* Soft geometric Islamic pattern, used as a very faint texture */
 const patternSvg = encodeURIComponent(
   `<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'>
-    <g fill='none' stroke='#541A33' stroke-opacity='0.06' stroke-width='1'>
+    <g fill='none' stroke='#234C3A' stroke-opacity='0.06' stroke-width='1'>
       <path d='M32 4 L40 24 L60 32 L40 40 L32 60 L24 40 L4 32 L24 24 Z'/>
       <circle cx='32' cy='32' r='6'/>
     </g>
@@ -68,11 +68,11 @@ const Lantern: React.FC<{ className?: string; delay?: string }> = ({
     <svg viewBox="0 0 40 120" className="h-full w-full" fill="none">
       <defs>
         <linearGradient id="zdLanternBody" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#682341" />
-          <stop offset="1" stopColor="#541A33" />
+          <stop offset="0" stopColor="#2B5442" />
+          <stop offset="1" stopColor="#234C3A" />
         </linearGradient>
         <radialGradient id="zdLanternFlame" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#FFC4D3" />
+          <stop offset="0" stopColor="#DCE8DB" />
           <stop offset="1" stopColor="#E8C766" stopOpacity="0" />
         </radialGradient>
       </defs>
@@ -99,7 +99,7 @@ const Lantern: React.FC<{ className?: string; delay?: string }> = ({
         cy="66"
         rx="3.2"
         ry="6.5"
-        fill="#FFC4D3"
+        fill="#DCE8DB"
         className="zd-glow"
       />
       <path
@@ -141,7 +141,7 @@ export const HeroSection: React.FC = () => {
       id="home"
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      className="relative w-full overflow-hidden bg-[#F6ECEF] font-sans text-[#3F1829]"
+      className="relative w-full overflow-hidden bg-[#F5F0E4] font-sans text-[#1B3A2E]"
     >
       {/* Local keyframes */}
       <style>{`
@@ -207,7 +207,7 @@ export const HeroSection: React.FC = () => {
           aria-hidden="true"
           className="absolute inset-0 hidden h-full w-full object-cover ltr:object-right rtl:-scale-x-100 rtl:object-right lg:block"
         />
-        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(246,236,239,0.98)_0%,rgba(246,236,239,0.92)_42%,rgba(246,236,239,0.25)_75%,rgba(246,236,239,0)_100%)] rtl:bg-[linear-gradient(270deg,rgba(246,236,239,0.98)_0%,rgba(246,236,239,0.92)_42%,rgba(246,236,239,0.25)_75%,rgba(246,236,239,0)_100%)] lg:block" />
+        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(245,240,228,0.98)_0%,rgba(245,240,228,0.92)_42%,rgba(245,240,228,0.25)_75%,rgba(245,240,228,0)_100%)] rtl:bg-[linear-gradient(270deg,rgba(245,240,228,0.98)_0%,rgba(245,240,228,0.92)_42%,rgba(245,240,228,0.25)_75%,rgba(245,240,228,0)_100%)] lg:block" />
 
         {/* Islamic geometric pattern (fades out downward) */}
         <div
@@ -221,7 +221,7 @@ export const HeroSection: React.FC = () => {
         />
         {/* Golden glows */}
         <div className="absolute -top-24 end-[8%] h-[320px] w-[320px] rounded-full bg-[#E8C766]/25 blur-3xl lg:h-[420px] lg:w-[420px]" />
-        <div className="absolute bottom-10 -start-20 h-[300px] w-[300px] rounded-full bg-[#541A33]/10 blur-3xl" />
+        <div className="absolute bottom-10 -start-20 h-[300px] w-[300px] rounded-full bg-[#234C3A]/10 blur-3xl" />
         {/* Twinkling gold sparks */}
         {SPARKLES.map((pos, i) => (
           <span
@@ -236,7 +236,7 @@ export const HeroSection: React.FC = () => {
           style={{ backgroundImage: `url("data:image/svg+xml,${grainSvg}")` }}
         />
         {/* Bottom mist fade */}
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#F6ECEF] via-[#F6ECEF]/70 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#F5F0E4] via-[#F5F0E4]/70 to-transparent" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-0 pb-24 lg:px-10 lg:pb-32">
@@ -251,7 +251,7 @@ export const HeroSection: React.FC = () => {
             {/* Mobile / tablet banner background, exactly the size of the content */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 overflow-hidden rounded-[30px] border border-[#C59B38]/50 shadow-[0_28px_60px_-28px_rgba(84,26,51,0.55)] lg:hidden"
+              className="absolute inset-0 overflow-hidden rounded-[30px] border border-[#C59B38]/50 shadow-[0_28px_60px_-28px_rgba(42,68,56,0.55)] lg:hidden"
             >
               <img
                 src={MOBILE_BANNER_IMAGE}
@@ -259,7 +259,7 @@ export const HeroSection: React.FC = () => {
                 className="h-full w-full object-cover object-[72%_center] rtl:-scale-x-100"
               />
               {/* Cream wash for readability. Raise the alpha values if text is hard to read. */}
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(246,236,239,0.78)_0%,rgba(246,236,239,0.58)_45%,rgba(246,236,239,0.86)_100%)]" />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(245,240,228,0.78)_0%,rgba(245,240,228,0.58)_45%,rgba(245,240,228,0.86)_100%)]" />
               {/* Inner hairline frame */}
               <div className="absolute inset-1.5 rounded-[24px] border border-white/70" />
               <div className="absolute inset-3 rounded-[20px] border border-[#C59B38]/25" />
@@ -292,7 +292,7 @@ export const HeroSection: React.FC = () => {
               </span>
 
               {/* Headline: scales with the screen, each line rises in from behind a mask */}
-              <h1 className="font-serif text-[2.2rem] font-bold leading-[1.08] tracking-tight text-[#3F1829] min-[400px]:text-[2.5rem] sm:text-6xl lg:text-[clamp(2.9rem,4.5vw,4.7rem)]">
+              <h1 className="font-serif text-[2.2rem] font-bold leading-[1.08] tracking-tight text-[#1B3A2E] min-[400px]:text-[2.5rem] sm:text-6xl lg:text-[clamp(2.9rem,4.5vw,4.7rem)]">
                 <span className="block overflow-hidden pb-2">
                   <span
                     className="zd-line block"
@@ -348,7 +348,7 @@ export const HeroSection: React.FC = () => {
               </div>
 
               <p
-                className="zd-fade-up mx-auto max-w-md text-[15px] leading-relaxed text-[#501E34] sm:text-lg lg:mx-0 lg:max-w-lg lg:text-xl lg:text-[#6C2946]"
+                className="zd-fade-up mx-auto max-w-md text-[15px] leading-relaxed text-[#2C4238] sm:text-lg lg:mx-0 lg:max-w-lg lg:text-xl lg:text-[#3B5A4C]"
                 style={{ animationDelay: "0.65s" }}
               >
                 Online Islamic education for children and adults, with qualified
@@ -362,7 +362,7 @@ export const HeroSection: React.FC = () => {
               >
                 <a
                   href="#courses"
-                  className="zd-btn-shine group inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-b from-[#682341] to-[#541A33] px-3 py-3.5 text-[12px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_14px_30px_-10px_rgba(84,26,51,0.65)] ring-1 ring-[#E8C766]/60 transition hover:-translate-y-0.5 hover:from-[#541A33] hover:to-[#431428] min-[400px]:text-[13px] sm:flex-none sm:gap-2.5 sm:px-8 sm:py-4 sm:text-sm"
+                  className="zd-btn-shine group inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-b from-[#2B5442] to-[#234C3A] px-3 py-3.5 text-[12px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_14px_30px_-10px_rgba(42,68,56,0.65)] ring-1 ring-[#E8C766]/60 transition hover:-translate-y-0.5 hover:from-[#234C3A] hover:to-[#21362C] min-[400px]:text-[13px] sm:flex-none sm:gap-2.5 sm:px-8 sm:py-4 sm:text-sm"
                 >
                   <span>Explore Courses</span>
                   <ArrowRight className="hidden h-4 w-4 transition-transform group-hover:translate-x-1 min-[400px]:block rtl:rotate-180 rtl:group-hover:-translate-x-1" />
@@ -372,7 +372,7 @@ export const HeroSection: React.FC = () => {
                   href="https://wa.me"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#541A33]/20 bg-white/95 px-3 py-3.5 text-[12px] font-semibold text-[#3F1829] shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-[#25D366]/50 hover:bg-white hover:shadow-md min-[400px]:text-[13px] sm:flex-none sm:gap-2.5 sm:px-8 sm:py-4 sm:text-sm"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#234C3A]/20 bg-white/95 px-3 py-3.5 text-[12px] font-semibold text-[#1B3A2E] shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-[#25D366]/50 hover:bg-white hover:shadow-md min-[400px]:text-[13px] sm:flex-none sm:gap-2.5 sm:px-8 sm:py-4 sm:text-sm"
                 >
                   <MessageCircle className="hidden h-4 w-4 text-[#25D366] min-[360px]:block" />
                   <span>Chat on WhatsApp</span>
@@ -410,7 +410,7 @@ export const HeroSection: React.FC = () => {
 
               {/* Layer 1: glow + rotating ornamental star ring */}
               <div className="zd-par absolute inset-0" style={par(-10, -8)}>
-                <div className="absolute inset-x-4 bottom-4 top-12 rounded-full bg-gradient-to-tr from-[#E8C766]/50 via-white/40 to-[#722546]/20 blur-3xl" />
+                <div className="absolute inset-x-4 bottom-4 top-12 rounded-full bg-gradient-to-tr from-[#E8C766]/50 via-white/40 to-[#2F5E48]/20 blur-3xl" />
                 <div className="absolute left-1/2 top-[45%] h-[125%] w-[125%] -translate-x-1/2 -translate-y-1/2 opacity-60">
                   <svg
                     viewBox="0 0 200 200"
@@ -434,7 +434,7 @@ export const HeroSection: React.FC = () => {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-[8%] bottom-0 top-8 rounded-t-[999px] bg-gradient-to-b from-white/85 via-[#FBE6EB]/85 to-[#E8C766]/40 shadow-[inset_0_0_0_1px_rgba(197,155,56,0.45),0_30px_60px_-20px_rgba(84,26,51,0.35)] backdrop-blur-sm"
+                  className="absolute inset-x-[8%] bottom-0 top-8 rounded-t-[999px] bg-gradient-to-b from-white/85 via-[#F5F0E4]/85 to-[#E8C766]/40 shadow-[inset_0_0_0_1px_rgba(197,155,56,0.45),0_30px_60px_-20px_rgba(42,68,56,0.35)] backdrop-blur-sm"
                 />
                 <span
                   aria-hidden="true"
@@ -446,7 +446,7 @@ export const HeroSection: React.FC = () => {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="absolute left-1/2 top-0 grid h-9 w-9 -translate-x-1/2 place-items-center rounded-full bg-gradient-to-br from-[#682341] to-[#541A33] shadow-lg ring-2 ring-[#E8C766]"
+                  className="absolute left-1/2 top-0 grid h-9 w-9 -translate-x-1/2 place-items-center rounded-full bg-gradient-to-br from-[#2B5442] to-[#234C3A] shadow-lg ring-2 ring-[#E8C766]"
                 >
                   <Diamond className="h-4 w-4 text-[#E8C766]" />
                 </span>
@@ -470,22 +470,22 @@ export const HeroSection: React.FC = () => {
                 <img
                   src={asset("images/family-image.png")}
                   alt="Father reading the Quran with his children"
-                  className="zd-float relative mx-auto w-[96%] object-contain drop-shadow-[0_30px_40px_rgba(84,26,51,0.3)] lg:h-[min(calc(100svh-15rem),780px)] lg:w-auto lg:max-w-[600px]"
+                  className="zd-float relative mx-auto w-[96%] object-contain drop-shadow-[0_30px_40px_rgba(42,68,56,0.3)] lg:h-[min(calc(100svh-15rem),780px)] lg:w-auto lg:max-w-[600px]"
                 />
               </div>
 
               {/* Layer 4: floating badges move against the image for depth */}
               <div className="zd-float-a absolute start-0 top-20 sm:-start-4 sm:top-24">
                 <div className="zd-par" style={par(-18, -10)}>
-                  <div className="flex items-center gap-2.5 rounded-2xl border border-white/80 bg-white/90 px-3 py-2 shadow-xl shadow-[#541A33]/15 ring-1 ring-[#C59B38]/15 backdrop-blur-xl sm:px-3.5 sm:py-2.5">
-                    <span className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-[#541A33] to-[#722546] text-[#E8C766] ring-1 ring-[#E8C766]/40">
+                  <div className="flex items-center gap-2.5 rounded-2xl border border-white/80 bg-white/90 px-3 py-2 shadow-xl shadow-[#234C3A]/15 ring-1 ring-[#C59B38]/15 backdrop-blur-xl sm:px-3.5 sm:py-2.5">
+                    <span className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-[#234C3A] to-[#2F5E48] text-[#E8C766] ring-1 ring-[#E8C766]/40">
                       <Video className="h-4 w-4" />
                     </span>
                     <div className="leading-tight">
-                      <p className="text-xs font-bold text-[#3F1829] sm:text-[13px]">
+                      <p className="text-xs font-bold text-[#1B3A2E] sm:text-[13px]">
                         Live 1-on-1 Classes
                       </p>
-                      <p className="flex items-center gap-1.5 text-[10px] text-[#752D4C] sm:text-[11px]">
+                      <p className="flex items-center gap-1.5 text-[10px] text-[#3A6450] sm:text-[11px]">
                         <span className="zd-live h-1.5 w-1.5 rounded-full bg-emerald-500" />
                         Teachers online now
                       </p>
@@ -496,12 +496,12 @@ export const HeroSection: React.FC = () => {
 
               <div className="zd-float-b absolute bottom-6 end-0 sm:-end-4 sm:bottom-12">
                 <div className="zd-par" style={par(-30, -14)}>
-                  <div className="flex items-center gap-2.5 rounded-2xl border border-[#C59B38]/35 bg-gradient-to-br from-[#FFE3EA] to-[#F7C4D1] px-3 py-2 shadow-xl shadow-[#C59B38]/25 sm:px-3.5 sm:py-2.5">
+                  <div className="flex items-center gap-2.5 rounded-2xl border border-[#C59B38]/35 bg-gradient-to-br from-[#F5F0E4] to-[#DCE8DB] px-3 py-2 shadow-xl shadow-[#C59B38]/25 sm:px-3.5 sm:py-2.5">
                     <span className="grid h-8 w-8 place-items-center rounded-xl bg-white text-[#C59B38] ring-1 ring-[#C59B38]/30">
                       <Gift className="h-4 w-4" />
                     </span>
                     <div className="leading-tight">
-                      <p className="text-xs font-bold text-[#3F1829] sm:text-[13px]">
+                      <p className="text-xs font-bold text-[#1B3A2E] sm:text-[13px]">
                         Free Trial Class
                       </p>
                       <p className="text-[10px] text-[#6B5A22] sm:text-[11px]">

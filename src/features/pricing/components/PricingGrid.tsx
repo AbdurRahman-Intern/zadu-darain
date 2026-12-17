@@ -405,12 +405,12 @@ function StepLabel({
   return (
     <div className="mb-3 flex items-center justify-between gap-3">
       <div className="flex items-center gap-2.5">
-        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#F6DD8E] to-[#C59B38] text-[11px] font-bold text-[#381022]">
+        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#F6DD8E] to-[#C59B38] text-[11px] font-bold text-[#163026]">
           {n}
         </span>
-        <span className="font-semibold text-[#3F1829]">{children}</span>
+        <span className="font-semibold text-[#1B3A2E]">{children}</span>
       </div>
-      {hint && <span className="text-xs text-[#A63F6C]">{hint}</span>}
+      {hint && <span className="text-xs text-[#4F8A6B]">{hint}</span>}
     </div>
   );
 }
@@ -433,8 +433,8 @@ function Segment({
       aria-pressed={selected}
       className={`rounded-xl border px-3 py-3 text-sm font-semibold transition-all duration-200 ${
         selected
-          ? "border-[#541A33] bg-gradient-to-b from-[#682341] to-[#541A33] text-white shadow-md shadow-[#541A33]/20 ring-1 ring-[#E8C766]/60"
-          : "border-[#C59B38]/25 bg-white text-[#562138] hover:border-[#C59B38] hover:bg-[#FBE6EB]"
+          ? "border-[#234C3A] bg-gradient-to-b from-[#2B5442] to-[#234C3A] text-white shadow-md shadow-[#234C3A]/20 ring-1 ring-[#E8C766]/60"
+          : "border-[#C59B38]/25 bg-white text-[#2B4F3F] hover:border-[#C59B38] hover:bg-[#F5F0E4]"
       } ${className}`}
     >
       {children}
@@ -635,12 +635,12 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
   if (isLoading) {
     return (
       <section className="mx-auto max-w-7xl px-5 py-20">
-        <div className="mx-auto mb-10 h-10 w-72 animate-pulse rounded-lg bg-[#F5D0D9]" />
+        <div className="mx-auto mb-10 h-10 w-72 animate-pulse rounded-lg bg-[#DCE8DB]" />
         <div className="grid gap-6 md:grid-cols-3">
           {[1, 2, 3].map((item) => (
             <div
               key={item}
-              className="h-64 animate-pulse rounded-3xl bg-[#F7D8E0]"
+              className="h-64 animate-pulse rounded-3xl bg-[#DCE8DB]"
             />
           ))}
         </div>
@@ -651,11 +651,11 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
   if (isError || !configuration) {
     return (
       <div className="mx-auto max-w-xl px-5 py-20 text-center">
-        <p className="font-semibold text-[#3F1829]">{COPY.loadError}</p>
+        <p className="font-semibold text-[#1B3A2E]">{COPY.loadError}</p>
         <button
           type="button"
           onClick={() => refetch()}
-          className="mt-4 rounded-full bg-[#541A33] px-6 py-3 text-sm font-semibold text-white ring-1 ring-[#E8C766]/60"
+          className="mt-4 rounded-full bg-[#234C3A] px-6 py-3 text-sm font-semibold text-white ring-1 ring-[#E8C766]/60"
         >
           {COPY.retry}
         </button>
@@ -680,11 +680,11 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
   return (
     <section
       id="pricing"
-      className="relative overflow-hidden bg-[#F7EFF1] px-4 py-16 sm:px-6 sm:py-24"
+      className="relative overflow-hidden bg-[#F5F0E4] px-4 py-16 sm:px-6 sm:py-24"
     >
       {/* Decorative background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -end-40 -top-40 h-96 w-96 rounded-full bg-[#EEBCD2]/60 blur-3xl" />
+        <div className="absolute -end-40 -top-40 h-96 w-96 rounded-full bg-[#C9E2D6]/60 blur-3xl" />
         <div className="absolute -bottom-40 -start-40 h-96 w-96 rounded-full bg-[#E8C766]/25 blur-3xl" />
         <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#C59B38]/50 to-transparent" />
       </div>
@@ -696,7 +696,7 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
             <Sparkles size={14} className="text-[#C59B38]" />
             {COPY.eyebrow}
           </div>
-          <h2 className="font-display text-4xl font-bold leading-[1.1] tracking-tight text-[#3F1829] sm:text-5xl lg:text-6xl">
+          <h2 className="font-display text-4xl font-bold leading-[1.1] tracking-tight text-[#1B3A2E] sm:text-5xl lg:text-6xl">
             {COPY.titleLine1}
             <span className="block bg-gradient-to-r from-[#B8892B] via-[#E8C766] to-[#B8892B] bg-clip-text font-medium italic text-transparent">
               {COPY.titleLine2}
@@ -710,7 +710,7 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
             <Diamond className="size-4 text-[#C59B38]" />
             <span className="h-px w-14 bg-gradient-to-l from-transparent to-[#C59B38]" />
           </div>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#752D4C] sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#3A6450] sm:text-lg">
             {COPY.subtitle}
           </p>
         </Reveal>
@@ -743,64 +743,64 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                   }`}
                 >
                   {option.popular && (
-                    <span className="absolute -top-3 start-6 z-10 rounded-full bg-gradient-to-r from-[#C59B38] to-[#E8C766] px-3.5 py-1 text-[10px] font-bold tracking-wider text-[#381022] shadow-md">
+                    <span className="absolute -top-3 start-6 z-10 rounded-full bg-gradient-to-r from-[#C59B38] to-[#E8C766] px-3.5 py-1 text-[10px] font-bold tracking-wider text-[#163026] shadow-md">
                       MOST POPULAR
                     </span>
                   )}
-                  <span className="flex h-full w-full flex-col rounded-[25px] bg-gradient-to-b from-white to-[#FEF3F5] p-5 sm:p-6">
+                  <span className="flex h-full w-full flex-col rounded-[25px] bg-gradient-to-b from-white to-[#FAF8F1] p-5 sm:p-6">
                     <span className="mb-4 flex items-start justify-between">
                       <span
                         className={`grid size-12 place-items-center rounded-2xl transition ${
                           selected
-                            ? "bg-gradient-to-br from-[#682341] to-[#541A33] text-[#E8C766]"
-                            : "bg-[#F9E7EF] text-[#541A33]"
+                            ? "bg-gradient-to-br from-[#2B5442] to-[#234C3A] text-[#E8C766]"
+                            : "bg-[#F5F0E4] text-[#234C3A]"
                         }`}
                       >
                         <Icon size={24} strokeWidth={1.7} />
                       </span>
-                      <span className="rounded-full bg-[#FBE6EB] px-3 py-1 text-xs font-medium text-[#6B5A22] ring-1 ring-[#C59B38]/25">
+                      <span className="rounded-full bg-[#F5F0E4] px-3 py-1 text-xs font-medium text-[#6B5A22] ring-1 ring-[#C59B38]/25">
                         {option.label}
                       </span>
                     </span>
 
-                    <span className="font-display text-xl font-bold text-[#3F1829]">
+                    <span className="font-display text-xl font-bold text-[#1B3A2E]">
                       {option.title}
                     </span>
-                    <span className="mt-1.5 min-h-[3.25rem] text-sm leading-6 text-[#752D4C]">
+                    <span className="mt-1.5 min-h-[3.25rem] text-sm leading-6 text-[#3A6450]">
                       {option.description}
                     </span>
 
                     <span className="mt-4 flex items-end justify-between border-t border-dashed border-[#C59B38]/30 pt-4">
                       <span>
-                        <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#A63F6C]">
+                        <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#4F8A6B]">
                           {COPY.fromLabel}
                         </span>
-                        <span className="font-display text-2xl font-bold text-[#541A33]">
+                        <span className="font-display text-2xl font-bold text-[#234C3A]">
                           <AnimatedAmount
                             key={code}
                             value={amount(planPrices[option.id])}
                             code={code}
                             symbol={symbol}
                           />
-                          <span className="ms-1 text-xs font-medium text-[#A63F6C]">
+                          <span className="ms-1 text-xs font-medium text-[#4F8A6B]">
                             {COPY.perMonth}
                           </span>
                         </span>
                       </span>
-                      <span className="rounded-full bg-[#541A33]/5 px-2.5 py-1 text-[11px] font-semibold text-[#541A33] ring-1 ring-[#541A33]/10">
+                      <span className="rounded-full bg-[#234C3A]/5 px-2.5 py-1 text-[11px] font-semibold text-[#234C3A] ring-1 ring-[#234C3A]/10">
                         {perk}
                       </span>
                     </span>
 
                     <span className="mt-4 flex items-center justify-between">
-                      <span className="text-sm font-semibold text-[#541A33]">
+                      <span className="text-sm font-semibold text-[#234C3A]">
                         {selected ? "Selected plan" : "Choose this plan"}
                       </span>
                       <span
                         className={`grid size-8 place-items-center rounded-full transition ${
                           selected
-                            ? "bg-[#541A33] text-[#E8C766]"
-                            : "bg-[#F7D8E0] text-[#8A6A1E] group-hover:bg-[#541A33] group-hover:text-[#E8C766]"
+                            ? "bg-[#234C3A] text-[#E8C766]"
+                            : "bg-[#DCE8DB] text-[#8A6A1E] group-hover:bg-[#234C3A] group-hover:text-[#E8C766]"
                         }`}
                       >
                         {selected ? (
@@ -823,15 +823,15 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
             <Reveal className="mt-10 sm:mt-12">
               <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:items-start">
                 {/* Builder */}
-                <div className="relative rounded-[2rem] border border-[#C59B38]/25 bg-white p-5 shadow-xl shadow-[#541A33]/5 sm:p-9">
+                <div className="relative rounded-[2rem] border border-[#C59B38]/25 bg-white p-5 shadow-xl shadow-[#234C3A]/5 sm:p-9">
                   <div className="mb-8">
                     <span className="text-[11px] font-bold tracking-[0.18em] text-[#8A6A1E]">
                       {COPY.builderEyebrow}
                     </span>
-                    <h3 className="mt-2 font-display text-2xl font-bold text-[#3F1829] sm:text-3xl">
+                    <h3 className="mt-2 font-display text-2xl font-bold text-[#1B3A2E] sm:text-3xl">
                       {COPY.builderTitle}
                     </h3>
-                    <p className="mt-2 text-sm leading-6 text-[#A63F6C]">
+                    <p className="mt-2 text-sm leading-6 text-[#4F8A6B]">
                       {COPY.builderText}
                     </p>
                   </div>
@@ -855,11 +855,11 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                           aria-label="Fewer students"
                           onClick={() => changeStudents(-1)}
                           disabled={students <= 2}
-                          className="grid size-11 place-items-center rounded-xl border border-[#C59B38]/30 bg-white text-[#541A33] transition hover:bg-[#FBE6EB] disabled:opacity-40"
+                          className="grid size-11 place-items-center rounded-xl border border-[#C59B38]/30 bg-white text-[#234C3A] transition hover:bg-[#F5F0E4] disabled:opacity-40"
                         >
                           <Minus size={18} />
                         </button>
-                        <div className="grid h-11 min-w-[5.5rem] flex-1 place-items-center rounded-xl bg-[#FBE6EB] font-display text-xl font-bold text-[#541A33] ring-1 ring-[#C59B38]/25 tabular-nums">
+                        <div className="grid h-11 min-w-[5.5rem] flex-1 place-items-center rounded-xl bg-[#F5F0E4] font-display text-xl font-bold text-[#234C3A] ring-1 ring-[#C59B38]/25 tabular-nums">
                           {students}
                         </div>
                         <button
@@ -867,7 +867,7 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                           aria-label="More students"
                           onClick={() => changeStudents(1)}
                           disabled={students >= MAX_STUDENTS}
-                          className="grid size-11 place-items-center rounded-xl border border-[#C59B38]/30 bg-white text-[#541A33] transition hover:bg-[#FBE6EB] disabled:opacity-40"
+                          className="grid size-11 place-items-center rounded-xl border border-[#C59B38]/30 bg-white text-[#234C3A] transition hover:bg-[#F5F0E4] disabled:opacity-40"
                         >
                           <Plus size={18} />
                         </button>
@@ -875,7 +875,7 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
 
                       {plan === "sibling" && (
                         <div className="mt-4">
-                          <p className="mb-2 text-xs font-semibold text-[#A63F6C]">
+                          <p className="mb-2 text-xs font-semibold text-[#4F8A6B]">
                             {COPY.siblingLadderTitle}
                           </p>
                           <div className="flex flex-wrap gap-2">
@@ -891,8 +891,8 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                                     key={tier.children}
                                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ring-1 transition ${
                                       active
-                                        ? "bg-gradient-to-r from-[#F6DD8E] to-[#E8C766] text-[#381022] ring-[#C59B38]"
-                                        : "bg-[#FBE6EB] text-[#6B5A22] ring-[#C59B38]/25"
+                                        ? "bg-gradient-to-r from-[#F6DD8E] to-[#E8C766] text-[#163026] ring-[#C59B38]"
+                                        : "bg-[#F5F0E4] text-[#6B5A22] ring-[#C59B38]/25"
                                     }`}
                                   >
                                     {tier.children}
@@ -965,12 +965,12 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                             aria-pressed={selected}
                             className={`relative flex flex-col items-center rounded-xl border px-2 pb-3 pt-4 text-center transition-all duration-200 ${
                               selected
-                                ? "border-[#541A33] bg-gradient-to-b from-[#682341] to-[#541A33] text-white shadow-md shadow-[#541A33]/20 ring-1 ring-[#E8C766]/60"
-                                : "border-[#C59B38]/25 bg-white text-[#562138] hover:border-[#C59B38] hover:bg-[#FBE6EB]"
+                                ? "border-[#234C3A] bg-gradient-to-b from-[#2B5442] to-[#234C3A] text-white shadow-md shadow-[#234C3A]/20 ring-1 ring-[#E8C766]/60"
+                                : "border-[#C59B38]/25 bg-white text-[#2B4F3F] hover:border-[#C59B38] hover:bg-[#F5F0E4]"
                             }`}
                           >
                             {option.badge && (
-                              <span className="absolute -top-2.5 rounded-full bg-gradient-to-r from-[#C59B38] to-[#E8C766] px-2 py-0.5 text-[9px] font-bold tracking-wide text-[#381022]">
+                              <span className="absolute -top-2.5 rounded-full bg-gradient-to-r from-[#C59B38] to-[#E8C766] px-2 py-0.5 text-[9px] font-bold tracking-wide text-[#163026]">
                                 {option.badge}
                               </span>
                             )}
@@ -985,7 +985,7 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                                 : "No commitment"}
                             </span>
                             <span
-                              className={`mt-1.5 text-xs tabular-nums ${selected ? "text-white/80" : "text-[#A63F6C]"}`}
+                              className={`mt-1.5 text-xs tabular-nums ${selected ? "text-white/80" : "text-[#4F8A6B]"}`}
                             >
                               {money(usd)}
                               {COPY.perMonth.replace(" ", "")}
@@ -1013,8 +1013,8 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                             title={item.name}
                             className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition ${
                               selected
-                                ? "border-[#C59B38] bg-gradient-to-r from-[#F6DD8E] to-[#E8C766] text-[#381022] shadow-sm"
-                                : "border-[#C59B38]/25 bg-white text-[#562138] hover:border-[#C59B38] hover:bg-[#FBE6EB]"
+                                ? "border-[#C59B38] bg-gradient-to-r from-[#F6DD8E] to-[#E8C766] text-[#163026] shadow-sm"
+                                : "border-[#C59B38]/25 bg-white text-[#2B4F3F] hover:border-[#C59B38] hover:bg-[#F5F0E4]"
                             }`}
                           >
                             {item.code}
@@ -1029,7 +1029,7 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
 
                   {/* Mobile: price bar that follows you while you build */}
                   <div className="sticky bottom-3 z-30 mt-8 lg:hidden">
-                    <div className="flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#FDEBF1] via-[#FADCE7] to-[#F6CBDC] p-3 ps-5 shadow-2xl shadow-[#722546]/20 ring-1 ring-[#C59B38]/50">
+                    <div className="flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#F5F0E4] via-[#DCE8DB] to-[#DCE8DB] p-3 ps-5 shadow-2xl shadow-[#2F5E48]/20 ring-1 ring-[#C59B38]/50">
                       <div className="leading-tight">
                         <p className="font-display text-xl font-bold text-[#8A5A16]">
                           <AnimatedAmount
@@ -1038,19 +1038,19 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                             code={code}
                             symbol={symbol}
                           />
-                          <span className="ms-1 text-xs font-medium text-[#6B2545]">
+                          <span className="ms-1 text-xs font-medium text-[#2F5E48]">
                             {COPY.perMonth}
                           </span>
                         </p>
                         {result.savingsPct >= 1 && (
-                          <p className="text-[11px] text-[#9B3662]">
+                          <p className="text-[11px] text-[#527F6A]">
                             {COPY.youSave} {Math.round(result.savingsPct)}%
                           </p>
                         )}
                       </div>
                       <a
                         href={buildUrl("pricing")}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-[#F6DD8E] to-[#C59B38] px-4 py-2.5 text-xs font-bold text-[#381022]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-[#F6DD8E] to-[#C59B38] px-4 py-2.5 text-xs font-bold text-[#163026]"
                       >
                         {COPY.stickyCta}
                         <ArrowRight size={14} className="rtl:rotate-180" />
@@ -1060,14 +1060,14 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                 </div>
 
                 {/* Live summary */}
-                <aside className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#FDEBF1] via-[#FADCE7] to-[#F6CBDC] p-6 text-[#3F1829] shadow-[0_40px_80px_-30px_rgba(114,37,70,0.35)] ring-1 ring-[#C59B38]/40 sm:p-9 lg:sticky lg:top-24">
+                <aside className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#F5F0E4] via-[#DCE8DB] to-[#DCE8DB] p-6 text-[#1B3A2E] shadow-[0_40px_80px_-30px_rgba(58,93,77,0.35)] ring-1 ring-[#C59B38]/40 sm:p-9 lg:sticky lg:top-24">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -end-24 -top-24 size-72 rounded-full border border-[#541A33]/15"
+                    className="pointer-events-none absolute -end-24 -top-24 size-72 rounded-full border border-[#234C3A]/15"
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -end-12 -top-12 size-48 rounded-full border border-[#541A33]/15"
+                    className="pointer-events-none absolute -end-12 -top-12 size-48 rounded-full border border-[#234C3A]/15"
                   />
                   <div
                     aria-hidden="true"
@@ -1082,7 +1082,7 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                     <h3 className="font-display text-2xl font-bold sm:text-3xl">
                       {planTitle}
                     </h3>
-                    <p className="mt-1.5 text-sm text-[#6B2545]/75">
+                    <p className="mt-1.5 text-sm text-[#2F5E48]/75">
                       {COPY.summaryText}
                     </p>
 
@@ -1096,17 +1096,17 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                             symbol={symbol}
                           />
                         </span>
-                        <span className="pb-1.5 text-sm text-[#6B2545]/70">
+                        <span className="pb-1.5 text-sm text-[#2F5E48]/70">
                           {COPY.perMonth}
                         </span>
                       </div>
 
                       {result.savingsUsd > 0.005 && (
                         <div className="mt-2 flex flex-wrap items-center gap-2">
-                          <span className="text-sm text-[#6B2545]/60 line-through tabular-nums">
+                          <span className="text-sm text-[#2F5E48]/60 line-through tabular-nums">
                             {money(result.listUsd)}
                           </span>
-                          <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#F6DD8E] to-[#E8C766] px-2.5 py-1 text-xs font-bold text-[#381022]">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#F6DD8E] to-[#E8C766] px-2.5 py-1 text-xs font-bold text-[#163026]">
                             <Sparkles size={12} />
                             {COPY.youSave} {money(result.savingsUsd)} (
                             {Math.round(result.savingsPct)}%)
@@ -1114,7 +1114,7 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                         </div>
                       )}
 
-                      <p className="mt-3 text-xs text-[#6B2545]/70">
+                      <p className="mt-3 text-xs text-[#2F5E48]/70">
                         {result.months > 1
                           ? fill(COPY.billedEvery, {
                               months: result.months,
@@ -1124,7 +1124,7 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                       </p>
                     </div>
 
-                    <dl className="space-y-3 border-y border-[#541A33]/15 py-5 text-sm">
+                    <dl className="space-y-3 border-y border-[#234C3A]/15 py-5 text-sm">
                       {[
                         [COPY.rowStudents, String(result.count)],
                         [COPY.rowWeekly, `${weekly} per student`],
@@ -1150,7 +1150,7 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                           key={label}
                           className="flex items-center justify-between gap-4"
                         >
-                          <dt className="text-[#6B2545]/70">{label}</dt>
+                          <dt className="text-[#2F5E48]/70">{label}</dt>
                           <dd className="font-semibold tabular-nums">
                             {value}
                           </dd>
@@ -1169,9 +1169,9 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                             .map((line) => (
                               <li
                                 key={line}
-                                className="flex items-start gap-2 text-[#6B2545]"
+                                className="flex items-start gap-2 text-[#2F5E48]"
                               >
-                                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#E8C766] text-[#381022]">
+                                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#E8C766] text-[#163026]">
                                   <Check size={12} strokeWidth={3} />
                                 </span>
                                 {line}
@@ -1179,19 +1179,19 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                             ))}
                         </ul>
                       ) : (
-                        <p className="text-sm text-[#6B2545]/70">
+                        <p className="text-sm text-[#2F5E48]/70">
                           {COPY.noDiscounts}
                         </p>
                       )}
 
                       <div className="mt-4">
-                        <div className="mb-1.5 flex items-center justify-between text-xs text-[#6B2545]/70">
+                        <div className="mb-1.5 flex items-center justify-between text-xs text-[#2F5E48]/70">
                           <span>{COPY.meterLabel}</span>
                           <span className="font-semibold tabular-nums text-[#8A5A16]">
                             {Math.round(result.savingsPct)}%
                           </span>
                         </div>
-                        <div className="h-2 overflow-hidden rounded-full bg-[#541A33]/5">
+                        <div className="h-2 overflow-hidden rounded-full bg-[#234C3A]/5">
                           <div
                             className="h-full rounded-full bg-gradient-to-r from-[#C59B38] to-[#F6DD8E] transition-all duration-500"
                             style={{
@@ -1205,7 +1205,7 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                     <div className="mt-7 space-y-3">
                       <a
                         href={buildUrl("pricing")}
-                        className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#F6DD8E] to-[#C59B38] px-5 py-4 text-sm font-bold text-[#381022] shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_16px_36px_-12px_rgba(232,199,102,0.6)] transition hover:-translate-y-0.5"
+                        className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#F6DD8E] to-[#C59B38] px-5 py-4 text-sm font-bold text-[#163026] shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_16px_36px_-12px_rgba(232,199,102,0.6)] transition hover:-translate-y-0.5"
                       >
                         {COPY.quoteButton}
                         <ArrowRight size={17} className="rtl:rotate-180" />
@@ -1214,7 +1214,7 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                       {configuration.trialAvailable && (
                         <a
                           href={buildUrl("free-trial")}
-                          className="flex w-full items-center justify-center gap-2 rounded-full border border-[#541A33]/15 px-5 py-3.5 text-sm font-semibold text-[#3F1829] transition hover:bg-[#541A33]/5"
+                          className="flex w-full items-center justify-center gap-2 rounded-full border border-[#234C3A]/15 px-5 py-3.5 text-sm font-semibold text-[#1B3A2E] transition hover:bg-[#234C3A]/5"
                         >
                           <BadgeCheck size={17} className="text-[#8A5A16]" />
                           {COPY.trialButton}
@@ -1225,7 +1225,7 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                         href={whatsappUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex w-full items-center justify-center gap-2 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 px-5 py-3.5 text-sm font-semibold text-[#3F1829] transition hover:bg-[#25D366]/20"
+                        className="flex w-full items-center justify-center gap-2 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 px-5 py-3.5 text-sm font-semibold text-[#1B3A2E] transition hover:bg-[#25D366]/20"
                       >
                         <MessageCircle size={17} className="text-[#25D366]" />
                         {COPY.whatsappButton}
@@ -1246,10 +1246,10 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                 key={text}
                 className="flex items-center gap-3 rounded-2xl border border-[#C59B38]/25 bg-white/80 p-4 shadow-sm backdrop-blur"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#F6DD8E] to-[#C59B38] text-[#381022]">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#F6DD8E] to-[#C59B38] text-[#163026]">
                   <Icon size={19} />
                 </span>
-                <span className="text-sm font-semibold text-[#3F1829]">
+                <span className="text-sm font-semibold text-[#1B3A2E]">
                   {text}
                 </span>
               </div>
@@ -1258,7 +1258,7 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
 
           {features.length > 0 && (
             <div className="mt-12 text-center">
-              <h3 className="font-display text-2xl font-bold text-[#3F1829]">
+              <h3 className="font-display text-2xl font-bold text-[#1B3A2E]">
                 {COPY.featuresTitle}
               </h3>
               <div className="mt-7 grid gap-3 text-start sm:grid-cols-2 lg:grid-cols-4">
@@ -1267,10 +1267,10 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
                     key={`${feature}-${index}`}
                     className="flex items-center gap-3 rounded-2xl border border-[#C59B38]/20 bg-white p-4"
                   >
-                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#F9E7EF] text-[#541A33]">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#F5F0E4] text-[#234C3A]">
                       <Check size={17} />
                     </span>
-                    <span className="text-sm font-medium text-[#562138]">
+                    <span className="text-sm font-medium text-[#2B4F3F]">
                       {feature}
                     </span>
                   </div>
@@ -1279,7 +1279,7 @@ export function PricingGrid({ showBuilder }: PricingGridProps) {
             </div>
           )}
 
-          <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-5 text-[#A63F6C]">
+          <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-5 text-[#4F8A6B]">
             {COPY.finePrint}
           </p>
         </Reveal>
