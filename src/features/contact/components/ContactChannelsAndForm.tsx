@@ -36,7 +36,8 @@ export function ContactChannelsAndForm() {
             </div>
 
             <ul className="mt-6 divide-y divide-[#DCE8DB]">
-              {/* WhatsApp Support */}
+              {/* WhatsApp Support (hidden until a real number is configured) */}
+              {whatsappHref && (
               <li className="flex flex-wrap items-center justify-between gap-3 py-4 first:pt-0">
                 <div className="flex items-start gap-3.5">
                   <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm">
@@ -62,8 +63,10 @@ export function ContactChannelsAndForm() {
                   <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
                 </a>
               </li>
+              )}
 
-              {/* Email Address */}
+              {/* Email (hidden until a real address is configured) */}
+              {brand.email && (
               <li className="flex items-start gap-3.5 py-4">
                 <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2F5E48] text-white">
                   <EmailIcon className="h-4 w-4" aria-hidden="true" />
@@ -80,6 +83,7 @@ export function ContactChannelsAndForm() {
                   </a>
                 </div>
               </li>
+              )}
 
               {/* Phone Number (shown only when a real number is configured) */}
               {phoneRaw && (

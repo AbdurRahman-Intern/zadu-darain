@@ -11,6 +11,7 @@ import { WhatsAppIcon, EmailIcon } from '@/components/ui/BrandIcons';
 
 export function Footer() {
   const { t } = useTranslation();
+  const whatsappUrl = buildWhatsAppUrl();
   const { text } = useLocalized();
 
   return (
@@ -57,18 +58,22 @@ export function Footer() {
         <div>
           <h2 className="mb-4 font-sans text-sm font-semibold uppercase tracking-wider text-[#E8C766]">{t('footer.contact')}</h2>
           <ul className="space-y-3 text-sm">
-            <li className="flex items-center gap-2">
-              <WhatsAppIcon aria-hidden="true" className="size-5 text-[#25D366]" />
-              <a className="hover:text-white hover:underline" href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
-                {t('common.chatWhatsApp')}
-              </a>
-            </li>
-            <li className="flex items-center gap-2">
-              <EmailIcon aria-hidden="true" className="size-5 text-[#E8C766]" />
-              <a className="hover:text-white hover:underline" href={`mailto:${brand.email}`}>
-                {brand.email}
-              </a>
-            </li>
+            {whatsappUrl && (
+              <li className="flex items-center gap-2">
+                <WhatsAppIcon aria-hidden="true" className="size-5 text-[#25D366]" />
+                <a className="hover:text-white hover:underline" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  {t('common.chatWhatsApp')}
+                </a>
+              </li>
+            )}
+            {brand.email && (
+              <li className="flex items-center gap-2">
+                <EmailIcon aria-hidden="true" className="size-5 text-[#E8C766]" />
+                <a className="hover:text-white hover:underline" href={`mailto:${brand.email}`}>
+                  {brand.email}
+                </a>
+              </li>
+            )}
             <li className="flex items-center gap-2">
               <MapPin aria-hidden="true" className="size-4 text-[#E8C766]" />
               <span>{t('footer.online')}</span>

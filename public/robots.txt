@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# Replace with your production domain before launch.
-Sitemap: https://www.example.org/sitemap.xml
+# Search engines only read robots.txt from the domain root. Move this file there when a custom domain is connected.
+Sitemap: https://abdurrahman-intern.github.io/zadu-darain/sitemap.xml

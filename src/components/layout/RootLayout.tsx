@@ -24,6 +24,7 @@ function ScrollToTop() {
 function StickyMobileCta() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
+  const whatsappUrl = buildWhatsAppUrl(t('inquiry.whatsappGreeting'));
   if (pathname.endsWith('/contact')) return null;
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#C59B38]/40 bg-white/95 px-3 pt-2.5 shadow-[0_-10px_30px_-12px_rgba(35,76,58,0.35)] backdrop-blur md:hidden pb-[max(0.625rem,env(safe-area-inset-bottom))]">
@@ -35,15 +36,17 @@ function StickyMobileCta() {
           <CalendarCheck aria-hidden="true" className="size-4 shrink-0" />
           {t('common.bookTrial')}
         </Link>
-        <a
-          href={buildWhatsAppUrl(t('inquiry.whatsappGreeting'))}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 text-sm font-bold text-[#06361A] shadow-md active:translate-y-px"
-        >
-          <WhatsAppIcon aria-hidden="true" className="size-5 shrink-0" />
-          WhatsApp
-        </a>
+        {whatsappUrl && (
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 text-sm font-bold text-[#06361A] shadow-md active:translate-y-px"
+          >
+            <WhatsAppIcon aria-hidden="true" className="size-5 shrink-0" />
+            WhatsApp
+          </a>
+        )}
       </div>
     </div>
   );
@@ -53,6 +56,7 @@ export function RootLayout() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const hasBar = !pathname.endsWith('/contact');
+  const whatsappUrl = buildWhatsAppUrl(t('inquiry.whatsappGreeting'));
   return (
     <div className={`flex min-h-screen flex-col ${hasBar ? 'max-md:pb-[calc(4.75rem+env(safe-area-inset-bottom))]' : ''}`}>
       <ScrollToTop />
@@ -68,8 +72,9 @@ export function RootLayout() {
       </main>
       <Footer />
       <StickyMobileCta />
+      {whatsappUrl && (
       <a
-        href={buildWhatsAppUrl(t('inquiry.whatsappGreeting'))}
+        href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t('common.chatWhatsApp')}
@@ -77,6 +82,7 @@ export function RootLayout() {
       >
         <WhatsAppIcon aria-hidden="true" className="size-8" />
       </a>
+      )}
     </div>
   );
 }

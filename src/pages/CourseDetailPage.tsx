@@ -33,6 +33,7 @@ function CourseContent({ course }: { course: Course }) {
   const related = allCourses.filter((item) => course.relatedSlugs.includes(item.slug));
   const title = text(course.title);
 
+  const whatsappUrl = buildWhatsAppUrl(`${t('inquiry.whatsappGreeting')} (${title})`);
   return (
     <>
       <Seo title={title} description={text(course.summary)} />
@@ -45,16 +46,12 @@ function CourseContent({ course }: { course: Course }) {
           <ButtonLink to={`/contact?course=${course.slug}`} size="lg">
             {t('common.bookTrial')}
           </ButtonLink>
-          <ButtonAnchor
-            href={buildWhatsAppUrl(`${t('inquiry.whatsappGreeting')} (${title})`)}
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="outline"
-            size="lg"
-          >
-            <WhatsAppIcon aria-hidden="true" className="size-5" />
-            {t('common.chatWhatsApp')}
-          </ButtonAnchor>
+          {whatsappUrl && (
+            <ButtonAnchor href={whatsappUrl} target="_blank" rel="noopener noreferrer" variant="outline" size="lg">
+              <WhatsAppIcon aria-hidden="true" className="size-5" />
+              {t('common.chatWhatsApp')}
+            </ButtonAnchor>
+          )}
         </div>
       </PageHero>
 

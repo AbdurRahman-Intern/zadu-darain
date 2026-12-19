@@ -103,7 +103,8 @@
     "flexible": {
       "title": "Flexible Schedules",
       "text": "Classes that fit your day"
-    }
+    },
+    "title": "Why families trust us"
   },
   "homeCourses": {
     "eyebrow": "Our courses",
@@ -365,8 +366,10 @@
     "whatsappContinue": "Continue on WhatsApp",
     "newRequest": "Send another request",
     "whatsappGreeting": "Assalamu alaikum, I would like to book a free trial.",
-    "sendWhatsApp": "Send on WhatsApp",
-    "sendEmail": "Send by email"
+    "sendWhatsApp": "Prepare in WhatsApp",
+    "sendEmail": "Prepare an email",
+    "deliveryNote": "This form does not send anything by itself. It prepares your message in WhatsApp or your email app, and your inquiry is only delivered after you press Send there.",
+    "unavailable": "Online inquiries are not available yet. Please check back soon."
   },
   "contact": {
     "title": "Contact Us",
@@ -700,5 +703,10 @@
     "title": "Our Dedicated Instructors",
     "prev": "Previous teacher",
     "next": "Next teacher"
+  },
+  "header": {
+    "announcement": "New batches open now —",
+    "announcementHighlight": "your first trial class is free",
+    "reserve": "Reserve a seat"
   }
 }

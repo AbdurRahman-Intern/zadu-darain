@@ -2,7 +2,8 @@ import { asset } from "@/lib/asset";
 import React, { useRef } from "react";
 import { ArrowRight, Sparkles, Video, Gift } from 'lucide-react';
 import TrustStrip from "./TrustStrip";
-import TrustCard from "./TrustCard";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { useTranslation } from "react-i18next";
 import { WhatsAppIcon } from '@/components/ui/BrandIcons';
 
 
@@ -115,6 +116,8 @@ const Lantern: React.FC<{ className?: string; delay?: string }> = ({
 );
 
 export const HeroSection: React.FC = () => {
+  const { t } = useTranslation();
+  const whatsappUrl = buildWhatsAppUrl(t("inquiry.whatsappGreeting"));
   /* Pointer position (-0.5..0.5) feeds the depth layers on the family image side */
   const stageRef = useRef<HTMLDivElement>(null);
   const onMove = (e: React.MouseEvent<HTMLElement>) => {
@@ -369,15 +372,17 @@ export const HeroSection: React.FC = () => {
                   <ArrowRight className="hidden h-4 w-4 transition-transform group-hover:translate-x-1 min-[400px]:block rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                 </a>
 
+                {whatsappUrl && (
                 <a
-                  href="https://wa.me"
+                  href={whatsappUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#234C3A]/20 bg-white/95 px-3 py-3.5 text-[12px] font-semibold text-[#1B3A2E] shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-[#25D366]/50 hover:bg-white hover:shadow-md min-[400px]:text-[13px] sm:flex-none sm:gap-2.5 sm:px-8 sm:py-4 sm:text-sm"
                 >
                   <WhatsAppIcon className="hidden h-4 w-4 text-[#25D366] min-[360px]:block" />
-                  <span>Chat on WhatsApp</span>
+                  <span>{t("common.chatWhatsApp")}</span>
                 </a>
+                )}
               </div>
             </div>
           </div>
@@ -486,10 +491,6 @@ export const HeroSection: React.FC = () => {
                       <p className="text-xs font-bold text-[#1B3A2E] sm:text-[13px]">
                         Live 1-on-1 Classes
                       </p>
-                      <p className="flex items-center gap-1.5 text-[10px] text-[#3A6450] sm:text-[11px]">
-                        <span className="zd-live h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                        Teachers online now
-                      </p>
                     </div>
                   </div>
                 </div>
@@ -525,11 +526,6 @@ export const HeroSection: React.FC = () => {
               <span className="zd-scroll-dot h-1.5 w-1 rounded-full bg-[#C59B38]" />
             </span>
           </a>
-        </div>
-
-        {/* ── C: trust card sits just below the first screen ── */}
-        <div className="mt-10 px-5 sm:px-6 lg:mt-14 lg:flex lg:justify-center lg:px-0">
-          <TrustCard />
         </div>
       </div>
 

@@ -49,7 +49,8 @@ export function PlanCards({ selected, onSelect }: Props) {
         <ul className="mt-12 grid gap-8 md:grid-cols-3 md:gap-5 lg:gap-7">
           {PLAN_KINDS.map((kind) => {
             const plan = PLANS[kind];
-            const popular = kind === 'sibling';
+            // "Most Popular" is only allowed once real enrolment data supports it.
+            const popular = false as boolean;
             const active = selected === kind;
             return (
               <li

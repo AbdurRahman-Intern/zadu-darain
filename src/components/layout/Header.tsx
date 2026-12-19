@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ChevronDown, Menu, X, Check, Sparkles, ArrowRight } from 'lucide-react';
 import { navItems } from "@/components/navigation/navItems";
 import { cn } from "@/lib/cn";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from '@/components/ui/BrandIcons';
 
 /**
@@ -39,6 +40,7 @@ const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
 
 export function Header() {
   const { t, i18n } = useTranslation();
+  const whatsappUrl = buildWhatsAppUrl(t("inquiry.whatsappGreeting"));
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -274,7 +276,7 @@ export function Header() {
               aria-expanded={open}
               aria-controls="zd-mobile-menu"
               onClick={() => setOpen((v) => !v)}
-              className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-[#234C3A] to-[#2F5E48] text-white shadow-md xl:hidden"
+              className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-[#234C3A] to-[#2F5E48] text-white shadow-md xl:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -317,16 +319,18 @@ export function Header() {
                 >
                   {t("common.bookTrial")}
                 </Link>
+                {whatsappUrl && (
                 <a
-                  href="https://wa.me"
+                  href={whatsappUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   tabIndex={open ? 0 : -1}
                   className="flex items-center justify-center gap-2 rounded-full border border-[#234C3A]/20 bg-white px-5 py-3 text-sm font-semibold text-[#1B3A2E]"
                 >
                   <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                   WhatsApp
                 </a>
+                )}
               </div>
 
               {/* Language picker, always reachable on phones */}

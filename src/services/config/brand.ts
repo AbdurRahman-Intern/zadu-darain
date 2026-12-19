@@ -8,9 +8,13 @@ import { env } from './env';
  */
 export const brand = {
   name: 'Zadud Darain Academy',
+  /** undefined until a real address is configured (VITE_CONTACT_EMAIL). */
   email: env.contactEmail,
+  hasEmail: Boolean(env.contactEmail),
   phone: env.contactPhone,
   supportHours: env.supportHours,
+  /** undefined until a real number is configured (VITE_WHATSAPP_NUMBER). */
   whatsappNumber: env.whatsappNumber,
+  hasWhatsApp: Boolean(env.whatsappNumber),
   siteUrl: env.siteUrl,
 } as const;

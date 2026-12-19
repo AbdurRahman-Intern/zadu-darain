@@ -13,6 +13,9 @@ export function WhatsAppBanner() {
     )
   );
 
+  // No real number configured: hide the whole banner rather than link to a fake one.
+  if (!href) return null;
+
   return (
     <section
       aria-labelledby="whatsapp-cta-heading"

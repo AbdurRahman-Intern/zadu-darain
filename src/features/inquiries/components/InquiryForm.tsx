@@ -18,7 +18,7 @@ const ageGroups = ['children', 'teens', 'adults'] as const;
 const schedules = ['morning', 'afternoon', 'evening', 'weekend', 'flexible'] as const;
 
 const inputClass =
-  'w-full rounded-xl border border-[#CDE1D8] bg-white px-4 py-3 text-sm text-[#1B3A2E] placeholder:text-[#789286] ' +
+  'w-full rounded-xl border border-[#CDE1D8] bg-white px-4 py-3 text-base text-[#1B3A2E] placeholder:text-[#789286] ' +
   'focus:border-[#2F5E48] focus:outline-none focus:ring-2 focus:ring-[#2F5E48]/15 aria-[invalid=true]:border-red-700';
 
 /** Label + control + error message, wired together for screen readers. */
@@ -97,14 +97,15 @@ export function InquiryForm() {
 
   /** After validation passes, open WhatsApp with the details filled in. */
   const sendViaWhatsApp = handleSubmit((values) => {
-    window.open(buildWhatsAppUrl(buildInquiryMessage(greeting, values)), '_blank', 'noopener,noreferrer');
+    const url = buildWhatsAppUrl(buildInquiryMessage(greeting, values));
+    if (url) window.open(url, '_blank', 'noopener,noreferrer');
   });
 
   /** After validation passes, open the visitor's email app with the details filled in. */
   const sendByEmail = handleSubmit((values) => {
     const subject = encodeURIComponent(greeting);
     const body = encodeURIComponent(buildInquiryMessage(greeting, values));
-    window.location.href = `mailto:${brand.email}?subject=${subject}&body=${body}`;
+    if (brand.email) window.location.href = `mailto:${brand.email}?subject=${subject}&body=${body}`;
   });
 
   const id = (name: string) => `${baseId}-${name}`;
@@ -238,18 +239,29 @@ export function InquiryForm() {
         )}
       </div>
 
+      {/* Honest delivery note: the form prepares a message; the visitor sends it. Nothing is stored on a server. */}
+      <p className="rounded-xl bg-[#F5F0E4] px-4 py-3 text-sm text-[#2F5E48]">
+        {brand.hasWhatsApp || brand.hasEmail
+          ? t('inquiry.deliveryNote', 'This form does not send anything by itself. It prepares your message in WhatsApp or your email app, and your inquiry is only delivered after you press Send there.')
+          : t('inquiry.unavailable', 'Online inquiries are not available yet. Please check back soon.')}
+      </p>
+
       <div className="flex flex-col gap-3 sm:flex-row">
-        <button
-          type="submit"
-          className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-6 text-base font-semibold text-[#06361A] shadow-md transition hover:brightness-95 active:translate-y-px sm:flex-1"
-        >
-          <WhatsAppIcon className="size-6" />
-          {t('inquiry.sendWhatsApp', 'Send on WhatsApp')}
-        </button>
-        <Button type="button" variant="outline" size="lg" onClick={() => void sendByEmail()} className="sm:flex-1">
-          <EmailIcon className="size-5" />
-          {t('inquiry.sendEmail', 'Send by email')}
-        </Button>
+        {brand.hasWhatsApp && (
+          <button
+            type="submit"
+            className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-6 text-base font-semibold text-[#06361A] shadow-md transition hover:brightness-95 active:translate-y-px sm:flex-1"
+          >
+            <WhatsAppIcon className="size-6" />
+            {t('inquiry.sendWhatsApp', 'Prepare in WhatsApp')}
+          </button>
+        )}
+        {brand.hasEmail && (
+          <Button type="button" variant="outline" size="lg" onClick={() => void sendByEmail()} className="sm:flex-1">
+            <EmailIcon className="size-5" />
+            {t('inquiry.sendEmail', 'Prepare an email')}
+          </Button>
+        )}
       </div>
     </form>
   );

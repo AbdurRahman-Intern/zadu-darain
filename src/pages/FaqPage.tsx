@@ -10,6 +10,7 @@ import { WhatsAppIcon } from '@/components/ui/BrandIcons';
 
 export default function FaqPage() {
   const { t } = useTranslation();
+  const whatsappUrl = buildWhatsAppUrl();
   return (
     <>
       <Seo title={t('seo.faq.title')} description={t('seo.faq.description')} />
@@ -22,10 +23,12 @@ export default function FaqPage() {
             <p className="mt-2 text-ink-soft">{t('faq.stillText')}</p>
             <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
               <ButtonLink to="/contact">{t('nav.contact')}</ButtonLink>
-              <ButtonAnchor href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" variant="outline">
-                <WhatsAppIcon aria-hidden="true" className="size-4" />
-                {t('common.chatWhatsApp')}
-              </ButtonAnchor>
+              {whatsappUrl && (
+                <ButtonAnchor href={whatsappUrl} target="_blank" rel="noopener noreferrer" variant="outline">
+                  <WhatsAppIcon aria-hidden="true" className="size-4" />
+                  {t('common.chatWhatsApp')}
+                </ButtonAnchor>
+              )}
             </div>
           </div>
         </div>

@@ -5,6 +5,13 @@ import { Play } from "lucide-react";
 import { MosqueSkyline } from "@/components/illustrations/Decor";
 import { env } from "@/services/config/env";
 
+/** Returns a privacy-friendly YouTube embed URL for watch / short / embed links, or null for any other URL. */
+function toYouTubeEmbed(url: string | null): string | null {
+  if (!url) return null;
+  const match = url.match(/(?:youtube\.com\/(?:embed\/|watch\?v=|shorts\/)|youtu\.be\/)([\w-]{11})/);
+  return match ? `https://www.youtube-nocookie.com/embed/${match[1]}?autoplay=1&rel=0&playsinline=1` : null;
+}
+
 /** Poster photo shown behind the play button. Put your image here (landscape, e.g. 1280x900). */
 const POSTER_IMAGE = asset("images/method-video-poster.jpg");
 
@@ -63,6 +70,8 @@ export function VideoPanel() {
   const [playing, setPlaying] = useState(false);
   const [posterFailed, setPosterFailed] = useState(false);
   const hasVideo = Boolean(env.introVideoUrl);
+  // A YouTube link must be shown in an iframe: a <video> element cannot play it and shows a black box.
+  const youtubeEmbed = toYouTubeEmbed(env.introVideoUrl);
 
   return (
     <div className="relative h-full">
@@ -81,7 +90,17 @@ export function VideoPanel() {
       {/* thin gold frame */}
       <div className="relative h-full rounded-[28px] bg-gradient-to-br from-[#F6DD8E] via-[#C59B38]/40 to-[#F6DD8E]/70 p-[2px] shadow-[0_30px_60px_-28px_rgba(42,68,56,0.45)]">
         <div className="relative isolate aspect-video w-full overflow-hidden rounded-[26px] bg-[#DCE8DB] lg:aspect-auto lg:h-full lg:min-h-[22rem]">
-          {hasVideo && playing ? (
+          {hasVideo && playing && youtubeEmbed ? (
+            <iframe
+              className="absolute inset-0 size-full border-0"
+              src={youtubeEmbed}
+              title={t("method.videoTitle")}
+              loading="lazy"
+              allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          ) : hasVideo && playing ? (
             <video
               className="absolute inset-0 size-full bg-[#163026] object-cover"
               controls
