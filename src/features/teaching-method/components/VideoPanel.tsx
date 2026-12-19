@@ -13,7 +13,7 @@ function PosterFallback() {
   return (
     <div
       aria-hidden="true"
-      className="absolute inset-0 bg-gradient-to-br from-[#DCE8DB] via-[#DCE8DB] to-[#C5E0D3]"
+      className="absolute inset-0 bg-gradient-to-br from-[#FAF8F1] via-[#F5F0E4] to-[#C5E0D3]"
     >
       <MosqueSkyline
         fill="#B7D8C9"

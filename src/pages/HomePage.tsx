@@ -6,9 +6,9 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { CourseGrid } from "@/features/courses/components/CourseGrid";
 import { FaqList } from "@/features/faq/components/FaqList";
-import { CtaBand } from "@/features/home/components/CtaBand";
+import { GreenCta } from "@/components/page/FeatureHero";
 import { HeroSection } from "@/features/home/components/HeroSection";
-import { PricingGrid } from "@/features/pricing/components/PricingGrid";
+import { HomePlans } from "@/features/home/components/HomePlans";
 import { MethodSteps } from "@/features/teaching-method/components/MethodSteps";
 import { VideoPanel } from "@/features/teaching-method/components/VideoPanel";
 import { HomeTeachers } from "@/features/home/components/HomeTeachers";
@@ -78,9 +78,7 @@ export default function HomePage() {
 
       <HomeTestimonialsSection />
 
-      <Section spacious tone="ivory" labelledBy="pricing-title">
-        <PricingGrid />
-      </Section>
+      <HomePlans />
 
       {/* Replace your existing FAQ <Section> with this block */}
       <Section spacious tone="cream" labelledBy="faq-title">
@@ -133,7 +131,9 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <CtaBand />
+      <div className="bg-ivory pt-14">
+        <GreenCta id="home-cta" title={t("cta.title")} text={t("cta.text")} button={t("cta.trial")} to="/contact" />
+      </div>
     </>
   );
 }

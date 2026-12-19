@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CalendarCheck, MessageCircle } from 'lucide-react';
+import { CalendarCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
+import { WhatsAppIcon } from '@/components/ui/BrandIcons';
 
 /** Scroll to the top on route change, but let in-page #anchors work normally. */
 function ScrollToTop() {
@@ -38,9 +39,9 @@ function StickyMobileCta() {
           href={buildWhatsAppUrl(t('inquiry.whatsappGreeting'))}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border-2 border-[#234C3A] bg-white px-4 text-sm font-semibold text-[#234C3A] active:translate-y-px"
+          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 text-sm font-bold text-[#06361A] shadow-md active:translate-y-px"
         >
-          <MessageCircle aria-hidden="true" className="size-4 shrink-0" />
+          <WhatsAppIcon aria-hidden="true" className="size-5 shrink-0" />
           WhatsApp
         </a>
       </div>
@@ -72,9 +73,9 @@ export function RootLayout() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t('common.chatWhatsApp')}
-        className="fixed bottom-5 end-5 z-40 hidden size-14 md:inline-flex items-center justify-center rounded-full bg-brand-900 text-white shadow-lift ring-2 ring-gold-500 transition hover:scale-105 hover:bg-brand-700"
+        className="fixed bottom-5 end-5 z-40 hidden size-14 md:inline-flex items-center justify-center rounded-full bg-[#25D366] text-white shadow-lift ring-2 ring-white transition hover:scale-105"
       >
-        <MessageCircle aria-hidden="true" className="size-7" />
+        <WhatsAppIcon aria-hidden="true" className="size-8" />
       </a>
     </div>
   );

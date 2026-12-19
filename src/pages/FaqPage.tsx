@@ -1,11 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { MessageCircle } from 'lucide-react';
+
 import { PageHero } from '@/components/layout/PageHero';
 import { Seo } from '@/components/shared/Seo';
 import { ButtonAnchor, ButtonLink } from '@/components/ui/Button';
 import { Section } from '@/components/ui/Section';
 import { FaqList } from '@/features/faq/components/FaqList';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
+import { WhatsAppIcon } from '@/components/ui/BrandIcons';
 
 export default function FaqPage() {
   const { t } = useTranslation();
@@ -22,7 +23,7 @@ export default function FaqPage() {
             <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
               <ButtonLink to="/contact">{t('nav.contact')}</ButtonLink>
               <ButtonAnchor href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" variant="outline">
-                <MessageCircle aria-hidden="true" className="size-4" />
+                <WhatsAppIcon aria-hidden="true" className="size-4" />
                 {t('common.chatWhatsApp')}
               </ButtonAnchor>
             </div>

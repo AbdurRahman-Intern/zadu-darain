@@ -18,9 +18,9 @@ function TrialBanner() {
   return (
     <section aria-labelledby="trial-title" className="bg-[#FAF8F1] py-6">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative isolate flex flex-col items-center gap-5 overflow-hidden rounded-3xl bg-gradient-to-r from-[#DCE8DB] via-[#F5F0E4] to-[#DCE8DB] p-5 shadow-[0_24px_50px_-30px_rgba(58,93,77,0.5)] ring-1 ring-[#C59B38]/45 sm:p-6 md:flex-row md:gap-8">
+        <div className="relative isolate flex flex-col items-center gap-5 overflow-hidden rounded-3xl bg-gradient-to-r from-[#FAF8F1] via-[#F5F0E4] to-[#F5F0E4] p-5 shadow-[0_24px_50px_-30px_rgba(58,93,77,0.5)] ring-1 ring-[#C59B38]/45 sm:p-6 md:flex-row md:gap-8">
           <img src={asset('images/banners/sunrise.jpg')} alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute inset-y-0 end-0 -z-10 hidden h-full w-3/5 object-cover opacity-50 [mask-image:linear-gradient(to_right,transparent,black_60%)] rtl:[mask-image:linear-gradient(to_left,transparent,black_60%)] md:block" />
-          <div aria-hidden="true" className="relative h-36 w-44 shrink-0 overflow-hidden rounded-2xl bg-gradient-to-b from-[#DCE8DB] to-[#DCE8DB] md:h-32">
+          <div aria-hidden="true" className="relative h-36 w-44 shrink-0 overflow-hidden rounded-2xl bg-gradient-to-b from-[#FAF8F1] to-[#F5F0E4] md:h-32">
             <img src={asset('images/pricing/siblings.webp')} alt="" loading="lazy" className="absolute bottom-0 -end-[8%] h-[110%] max-w-none" />
           </div>
           <div className="flex-1 text-center md:text-start">
@@ -91,7 +91,7 @@ function PricingFaq() {
 function PricingCta() {
   const { t } = useTranslation();
   return (
-    <section aria-labelledby="pcta-title" className="relative isolate overflow-hidden bg-gradient-to-r from-[#DCE8DB] via-[#F5F0E4] to-[#DCE8DB] py-14 sm:py-16">
+    <section aria-labelledby="pcta-title" className="relative isolate overflow-hidden bg-gradient-to-r from-[#FAF8F1] via-[#F5F0E4] to-[#F5F0E4] py-14 sm:py-16">
       <img src={asset('images/banners/sunrise.jpg')} alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute inset-y-0 end-0 -z-10 hidden h-full w-3/5 object-cover [mask-image:linear-gradient(to_right,transparent,black_55%)] rtl:[mask-image:linear-gradient(to_left,transparent,black_55%)] md:block" />
       <svg aria-hidden="true" viewBox="0 0 200 160" fill="none" className="pointer-events-none absolute inset-y-0 start-0 -z-10 h-full w-40 text-[#C59B38]/40 sm:w-56">
         <path d="M0 20L45 65L0 110M45 10L95 65L45 120M95 25L135 65L95 105" stroke="currentColor" strokeWidth="1.2" />

@@ -237,14 +237,6 @@
       "video": "Video feedback"
     }
   },
-
-  "programs": {
-    "eyebrow": "Extra programs",
-    "title": "Weekly and Extra Programs",
-    "subtitle": "More ways to learn together beyond regular classes.",
-    "schedule": "Schedule",
-    "ask": "Ask about this program"
-  },
   "faq": {
     "eyebrow": "FAQ",
     "title": "Frequently Asked Questions",
@@ -372,7 +364,9 @@
     "demoNotice": "Demo mode: no data was actually sent because the backend is not connected yet.",
     "whatsappContinue": "Continue on WhatsApp",
     "newRequest": "Send another request",
-    "whatsappGreeting": "Assalamu alaikum, I would like to book a free trial."
+    "whatsappGreeting": "Assalamu alaikum, I would like to book a free trial.",
+    "sendWhatsApp": "Send on WhatsApp",
+    "sendEmail": "Send by email"
   },
   "contact": {
     "title": "Contact Us",
@@ -441,7 +435,6 @@
       "button": "Contact us today"
     }
   },
-
   "pricing": {
     "eyebrow": "SIMPLE & FLEXIBLE PRICING",
     "title": "Learning that fits your schedule",
@@ -470,7 +463,11 @@
     "bookFreeTrial": "Book your free trial",
     "note": "Have questions? Our team can help you choose a suitable learning schedule."
   },
-  "gallery": {"eyebrow": "Learning, beautifully", "title": "A calm place to learn", "subtitle": "Warm light, open books and a gentle pace: this is how Quran time should feel."},
+  "gallery": {
+    "eyebrow": "Learning, beautifully",
+    "title": "A calm place to learn",
+    "subtitle": "Warm light, open books and a gentle pace: this is how Quran time should feel."
+  },
   "pricingPage": {
     "hero": {
       "eyebrow": "Simple & transparent pricing",
@@ -700,6 +697,8 @@
     }
   },
   "homeTeachers": {
-    "title": "Our Dedicated Instructors"
+    "title": "Our Dedicated Instructors",
+    "prev": "Previous teacher",
+    "next": "Next teacher"
   }
 }

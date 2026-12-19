@@ -14,7 +14,7 @@ export function PricingHero() {
   return (
     <section
       aria-labelledby="pricing-hero-title"
-      className="relative isolate overflow-hidden bg-gradient-to-b from-[#FAF8F1] via-[#F5F0E4] to-[#DCE8DB]"
+      className="relative isolate overflow-hidden bg-gradient-to-b from-[#FAF8F1] via-[#F5F0E4] to-[#F5F0E4]"
     >
       {/* Mosque scene fading in from the far side, family on top */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 end-0 -z-10 hidden w-[64%] lg:block">

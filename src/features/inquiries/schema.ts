@@ -3,7 +3,7 @@ import { z } from 'zod';
 /*
  * Validation rules for the inquiry form. Error messages are translation KEYS,
  * not English text; the form passes them through t() so errors are shown in
- * the visitor's language. The same schema can validate the Laravel payload later.
+ * the visitor's language. 
  */
 export const inquirySchema = z.object({
   contactName: z.string().trim().min(2, 'inquiry.errors.name').max(100, 'inquiry.errors.name'),

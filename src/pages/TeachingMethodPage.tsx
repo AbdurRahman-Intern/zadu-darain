@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { PageHero } from '@/components/layout/PageHero';
 import { Seo } from '@/components/shared/Seo';
 import { Section } from '@/components/ui/Section';
-import { CtaBand } from '@/features/home/components/CtaBand';
+import { GreenCta } from '@/components/page/FeatureHero';
 import { MethodSteps } from '@/features/teaching-method/components/MethodSteps';
 import { VideoPanel } from '@/features/teaching-method/components/VideoPanel';
 
@@ -19,7 +19,9 @@ export default function TeachingMethodPage() {
         </div>
         <p className="mt-12 text-center font-display text-xl text-brand-700">{t('method.tagline')}</p>
       </Section>
-      <CtaBand />
+      <div className="bg-ivory pt-14">
+        <GreenCta id="method-cta" title={t('cta.title')} text={t('cta.text')} button={t('cta.trial')} to="/contact" />
+      </div>
     </>
   );
 }

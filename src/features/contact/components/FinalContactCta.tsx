@@ -13,7 +13,7 @@ export function FinalContactCta() {
   return (
     <section
       aria-labelledby="final-contact-cta-heading"
-      className="relative isolate overflow-hidden bg-gradient-to-r from-[#DCE8DB] via-[#F5F0E4] to-[#DCE8DB] py-12 text-[#1B3A2E] sm:py-14"
+      className="relative isolate overflow-hidden bg-gradient-to-r from-[#FAF8F1] via-[#F5F0E4] to-[#F5F0E4] py-12 text-[#1B3A2E] sm:py-14"
     >
       {/* Left geometric lattice decoration */}
       <svg

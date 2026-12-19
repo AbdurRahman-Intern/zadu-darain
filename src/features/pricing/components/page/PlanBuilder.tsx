@@ -92,7 +92,7 @@ export function PlanBuilder({ value, onChange, currencies }: Props) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid overflow-hidden rounded-[2rem] bg-white shadow-[0_30px_70px_-34px_rgba(58,93,77,0.5)] ring-1 ring-[#C59B38]/40 lg:grid-cols-[17rem_1fr_17rem]">
           {/* Intro panel */}
-          <div className="relative isolate overflow-hidden bg-gradient-to-b from-[#DCE8DB] to-[#DCE8DB] p-7 pb-32 lg:pb-7">
+          <div className="relative isolate overflow-hidden bg-gradient-to-b from-[#FAF8F1] to-[#F5F0E4] p-7 pb-32 lg:pb-7">
             <span aria-hidden="true" className="pointer-events-none absolute inset-2 -z-10 rounded-[1.6rem] border border-[#C59B38]/50" />
             <Eyebrow>{t('pricingPage.builder.eyebrow', 'Build your plan')}</Eyebrow>
             <h2 id="builder-title" className="mt-3 font-display text-3xl font-bold leading-tight text-[#234C3A]">

@@ -1,17 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import {
-  MessageCircle,
-  Mail,
-  Phone,
-  Clock,
-  Globe,
-  ArrowRight,
-  Send,
-} from 'lucide-react';
+import { Phone, Clock, Globe, ArrowRight, Send } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { InquiryForm } from '@/features/inquiries/components/InquiryForm';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { brand } from '@/services/config/brand';
+import { WhatsAppIcon, EmailIcon } from '@/components/ui/BrandIcons';
 
 export function ContactChannelsAndForm() {
   const { t } = useTranslation();
@@ -47,7 +40,7 @@ export function ContactChannelsAndForm() {
               <li className="flex flex-wrap items-center justify-between gap-3 py-4 first:pt-0">
                 <div className="flex items-start gap-3.5">
                   <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm">
-                    <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                    <WhatsAppIcon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
                     <p className="text-sm font-semibold text-[#1B3A2E]">
@@ -73,7 +66,7 @@ export function ContactChannelsAndForm() {
               {/* Email Address */}
               <li className="flex items-start gap-3.5 py-4">
                 <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2F5E48] text-white">
-                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <EmailIcon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
                   <p className="text-sm font-semibold text-[#1B3A2E]">

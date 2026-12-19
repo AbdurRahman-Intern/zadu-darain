@@ -44,7 +44,7 @@ function Lantern({ className }: { className?: string }) {
 function CommunityBand() {
   const { t } = useTranslation();
   return (
-    <div className="relative mt-8 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#F5F0E4] via-[#DCE8DB] to-[#DCE8DB] px-5 py-6 text-[#1B3A2E] shadow-[0_30px_60px_-28px_rgba(58,93,77,0.35)] ring-1 ring-[#C59B38]/40 sm:mt-10 sm:px-10 sm:py-8">
+    <div className="relative mt-8 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#F5F0E4] via-[#F5F0E4] to-[#F5F0E4] px-5 py-6 text-[#1B3A2E] shadow-[0_30px_60px_-28px_rgba(58,93,77,0.35)] ring-1 ring-[#C59B38]/40 sm:mt-10 sm:px-10 sm:py-8">
       <span aria-hidden="true" className="absolute inset-0" style={{ backgroundImage: `url("data:image/svg+xml,${bandPattern}")` }} />
       <span aria-hidden="true" className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#E8C766]/70 to-transparent" />
       <Leaves className="pointer-events-none absolute -bottom-2 -start-3 w-24 opacity-90 sm:w-32" />

@@ -71,7 +71,7 @@ export function PlanCards({ selected, onSelect }: Props) {
                   aria-label={t('pricingPage.plans.choose', 'Choose {{plan}}', { plan: t(`pricingPage.plans.${kind}.title`, plan.title) })}
                   className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5E48]"
                 />
-                <div className="relative aspect-[4/5] w-[42%] shrink-0 overflow-hidden rounded-2xl bg-gradient-to-b from-[#DCE8DB] to-[#DCE8DB]">
+                <div className="relative aspect-[4/5] w-[42%] shrink-0 overflow-hidden rounded-2xl bg-gradient-to-b from-[#FAF8F1] to-[#F5F0E4]">
                   <img src={asset(`images/pricing/${plan.image}.webp`)} alt="" loading="lazy" className={cn('absolute', plan.imgClass)} />
                 </div>
                 <div className="min-w-0 flex-1 py-1">

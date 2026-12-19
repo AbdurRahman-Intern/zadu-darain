@@ -61,7 +61,7 @@ export const TrustStrip: React.FC = () => {
       `}</style>
 
       <div className="mx-auto max-w-6xl">
-        <div className="relative overflow-hidden rounded-t-[28px] border border-b-0 border-[#C59B38]/30 bg-gradient-to-b from-[#F5F0E4] via-[#F5F0E4] to-[#DCE8DB] px-4 pb-6 pt-6 shadow-[0_-16px_50px_rgba(42,68,56,0.12)] sm:rounded-t-[40px] sm:px-8 sm:pt-8 lg:px-10">
+        <div className="relative overflow-hidden rounded-t-[28px] border border-b-0 border-[#C59B38]/30 bg-gradient-to-b from-[#F5F0E4] via-[#F5F0E4] to-[#F5F0E4] px-4 pb-6 pt-6 shadow-[0_-16px_50px_rgba(42,68,56,0.12)] sm:rounded-t-[40px] sm:px-8 sm:pt-8 lg:px-10">
           {/* decorative glows */}
           <div className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-[#E8C766]/30 blur-3xl" />
           <div className="pointer-events-none absolute -right-16 -top-10 h-48 w-48 rounded-full bg-[#2F5E48]/10 blur-3xl" />

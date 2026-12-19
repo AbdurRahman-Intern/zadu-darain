@@ -1,541 +1,45 @@
-// import { useEffect, useState } from "react";
-// import { useTranslation } from "react-i18next";
-// import {
-//   ChevronLeft,
-//   ChevronRight,
-//   Quote,
-//   Play,
-//   Pause,
-//   UserRound,
-// } from "lucide-react";
 
-// import { Badge } from "@/components/ui/Badge";
-// import { CardSkeletons, QueryState } from "@/components/ui/QueryState";
-// import { useLocalized } from "@/hooks/useLocalized";
-// import { cn } from "@/lib/cn";
-// import { useTestimonials } from "../hooks/useTestimonials";
 
-// const AUTOPLAY_DELAY = 7000;
 
-// export function TestimonialCarousel() {
-//   const { t, i18n } = useTranslation();
-//   const { text } = useLocalized();
 
-//   const query = useTestimonials();
 
-//   const [index, setIndex] = useState(0);
-//   const [isPaused, setIsPaused] = useState(false);
-//   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
 
-//   const items = query.data ?? [];
 
-//   const activeIndex = Math.min(index, Math.max(items.length - 1, 0));
 
-//   const current = items[activeIndex];
 
-//   const isRTL = ["ar", "ps", "fa"].includes(
-//     i18n.resolvedLanguage?.split("-")[0] ?? "",
-//   );
 
-//   const go = (delta: number) => {
-//     if (items.length <= 1) return;
 
-//     setIndex((activeIndex + delta + items.length) % items.length);
 
-//     setIsVideoPlaying(false);
-//   };
 
-//   // Automatic navigation with cleanup.
-//   useEffect(() => {
-//     if (isPaused || isVideoPlaying || items.length <= 1) {
-//       return;
-//     }
 
-//     const timer = window.setInterval(() => {
-//       setIndex((previous) => (previous + 1) % items.length);
-//     }, AUTOPLAY_DELAY);
 
-//     return () => window.clearInterval(timer);
-//   }, [isPaused, isVideoPlaying, items.length]);
 
-//   const changeSlide = (nextIndex: number) => {
-//     setIndex(nextIndex);
-//     setIsVideoPlaying(false);
-//   };
 
-//   return (
-//     <QueryState
-//       isLoading={query.isLoading}
-//       isError={query.isError}
-//       isEmpty={items.length === 0}
-//       onRetry={() => void query.refetch()}
-//       loadingFallback={
-//         <CardSkeletons count={1} className="mx-auto max-w-5xl" />
-//       }
-//     >
-//       {current && (
-//         <div
-//           className="mx-auto max-w-6xl"
-//           onMouseEnter={() => setIsPaused(true)}
-//           onMouseLeave={() => setIsPaused(false)}
-//           onFocusCapture={() => setIsPaused(true)}
-//           onBlurCapture={(event) => {
-//             if (
-//               !event.currentTarget.contains(event.relatedTarget as Node | null)
-//             ) {
-//               setIsPaused(false);
-//             }
-//           }}
-//         >
-//           {/* Main editorial layout */}
-//           <div
-//             key={current.id}
-//             aria-live="polite"
-//             aria-atomic="true"
-//             className="
-//               group grid overflow-hidden
-//               rounded-[2rem]
-//               border border-[#DCE8DB]
-//               bg-[#FAF8F1]
-//               shadow-[0_25px_70px_rgba(44,67,56,0.10)]
-//               lg:grid-cols-[0.95fr_1.05fr]
-//               animate-[testimonialFade_0.65s_ease]
-//             "
-//           >
-//             {/* LEFT: Large photograph */}
-//             <div
-//               className="
-//               relative isolate min-h-[360px]
-//               overflow-hidden bg-[#234C3A]
-//               sm:min-h-[470px] lg:min-h-[570px]
-//             "
-//             >
-//               {current.authorPhoto ? (
-//                 <img
-//                   src={current.authorPhoto}
-//                   alt={text(current.authorName)}
-//                   loading="lazy"
-//                   decoding="async"
-//                   className="
-//                     absolute inset-0 size-full
-//                     object-cover object-center
-//                     transition-transform duration-1000
-//                     group-hover:scale-[1.035]
-//                   "
-//                 />
-//               ) : (
-//                 <div
-//                   className="
-//                   absolute inset-0 flex
-//                   flex-col items-center
-//                   justify-center gap-4
-//                   bg-gradient-to-br
-//                   from-[#315B48] to-[#253F33]
-//                 "
-//                 >
-//                   <div
-//                     className="
-//                     flex size-24 items-center
-//                     justify-center rounded-full
-//                     border border-white/20
-//                     bg-white/10 text-white
-//                   "
-//                   >
-//                     <UserRound size={42} strokeWidth={1.2} />
-//                   </div>
 
-//                   <span
-//                     className="
-//                     text-sm font-medium
-//                     tracking-wide text-white/80
-//                   "
-//                   >
-//                     {t("testimonials.photoComingSoon", {
-//                       defaultValue: "Community Stories",
-//                     })}
-//                   </span>
-//                 </div>
-//               )}
 
-//               {/* Photo overlay */}
-//               <div
-//                 className="
-//                 pointer-events-none absolute inset-0
-//                 bg-gradient-to-t
-//                 from-[#20322A]/80
-//                 via-transparent to-black/5
-//               "
-//               />
 
-//               {/* Photo label */}
-//               <div
-//                 className="
-//                 absolute left-6 top-6
-//                 flex items-center gap-2
-//                 rounded-full border border-white/30
-//                 bg-white/15 px-4 py-2
-//                 text-xs font-medium text-white
-//                 backdrop-blur-md
-//               "
-//               >
-//                 <span
-//                   className="
-//                   size-1.5 rounded-full bg-[#E4C58C]
-//                 "
-//                 />
-//                 {t("testimonials.eyebrow", {
-//                   defaultValue: "Our Academy Community",
-//                 })}
-//               </div>
 
-//               {/* Author name on image */}
-//               <div
-//                 className="
-//                 absolute inset-x-0 bottom-0
-//                 p-7 sm:p-9
-//               "
-//               >
-//                 <p
-//                   className="
-//                   text-xs font-semibold uppercase
-//                   tracking-[0.18em] text-[#E6C98F]
-//                 "
-//                 >
-//                   {t(`testimonials.types.${current.type}`)}
-//                 </p>
 
-//                 <h3
-//                   className="
-//                   mt-2 font-serif text-2xl
-//                   font-semibold text-white
-//                   sm:text-3xl
-//                 "
-//                 >
-//                   {text(current.authorName)}
-//                 </h3>
 
-//                 <p
-//                   className="
-//                   mt-2 text-sm text-white/75
-//                 "
-//                 >
-//                   {t("testimonials.communityMember", {
-//                     defaultValue: "A member of our academy family",
-//                   })}
-//                 </p>
-//               </div>
 
-//               {/* Decorative quotation mark */}
-//               <div
-//                 className="
-//                 absolute bottom-28 right-7
-//                 text-white/20
-//               "
-//               >
-//                 <Quote size={65} fill="currentColor" />
-//               </div>
-//             </div>
 
-//             {/* RIGHT: Testimonial content */}
-//             <div
-//               className="
-//               relative flex flex-col justify-center
-//               px-7 py-9 sm:px-10 sm:py-12
-//               lg:px-14 lg:py-16
-//             "
-//             >
-//               {/* Decorative background detail */}
-//               <div
-//                 className="
-//                 pointer-events-none absolute
-//                 -right-10 -top-10 size-44
-//                 rounded-full border
-//                 border-[#C69A53]/10
-//               "
-//               />
 
-//               <div className="relative">
-//                 {/* Section label */}
-//                 <div
-//                   className="
-//                   flex items-center gap-3
-//                 "
-//                 >
-//                   <span
-//                     className="
-//                     h-px w-9 bg-[#C69A53]
-//                   "
-//                   />
 
-//                   <span
-//                     className="
-//                     text-xs font-bold uppercase
-//                     tracking-[0.19em]
-//                     text-[#A77C35]
-//                   "
-//                   >
-//                     {t("testimonials.storyLabel", {
-//                       defaultValue: "A Story Worth Sharing",
-//                     })}
-//                   </span>
-//                 </div>
 
-//                 {/* Quote icon */}
-//                 <div
-//                   className="
-//                   mt-8 flex size-14 items-center
-//                   justify-center rounded-2xl
-//                   bg-[#F5F0E4] text-[#315B48]
-//                 "
-//                 >
-//                   <Quote size={27} fill="currentColor" strokeWidth={1.2} />
-//                 </div>
 
-//                 {/* Testimonial text */}
-//                 <blockquote
-//                   className="
-//                   mt-7 font-serif
-//                   text-2xl font-medium
-//                   leading-[1.65]
-//                   text-[#234C3A]
-//                   sm:text-3xl
-//                   lg:text-[2rem]
-//                 "
-//                 >
-//                   {text(current.quote)}
-//                 </blockquote>
 
-//                 {/* Video */}
-//                 {current.type === "video" && (
-//                   <div
-//                     className="
-//                     mt-7 overflow-hidden
-//                     rounded-2xl bg-[#253F33]
-//                   "
-//                   >
-//                     {current.videoUrl ? (
-//                       <video
-//                         key={current.videoUrl}
-//                         controls
-//                         playsInline
-//                         preload="none"
-//                         className="
-//                           aspect-video w-full
-//                           object-contain
-//                         "
-//                         src={current.videoUrl}
-//                         onPlay={() => setIsVideoPlaying(true)}
-//                         onPause={() => setIsVideoPlaying(false)}
-//                         onEnded={() => setIsVideoPlaying(false)}
-//                       />
-//                     ) : (
-//                       <div
-//                         className="
-//                         flex aspect-video
-//                         flex-col items-center
-//                         justify-center gap-3
-//                         text-white
-//                       "
-//                       >
-//                         <Play size={30} />
-//                         <span className="text-sm">
-//                           {t("testimonials.videoSoon")}
-//                         </span>
-//                       </div>
-//                     )}
-//                   </div>
-//                 )}
 
-//                 {/* Author and testimonial type */}
-//                 <div
-//                   className="
-//                   mt-9 flex flex-wrap
-//                   items-center justify-between
-//                   gap-4 border-t
-//                   border-[#DCE8DB] pt-6
-//                 "
-//                 >
-//                   <div>
-//                     <p
-//                       className="
-//                       font-semibold text-[#234C3A]
-//                     "
-//                     >
-//                       {text(current.authorName)}
-//                     </p>
 
-//                     <p
-//                       className="
-//                       mt-1 text-xs text-[#65A286]
-//                     "
-//                     >
-//                       {t("testimonials.communityMember", {
-//                         defaultValue: "Academy Community",
-//                       })}
-//                     </p>
-//                   </div>
 
-//                   <div
-//                     className="
-//                     flex flex-wrap gap-2
-//                   "
-//                   >
-//                     <Badge>{t(`testimonials.types.${current.type}`)}</Badge>
 
-//                     {current.isPlaceholder && (
-//                       <Badge tone="gold">{t("common.sampleBadge")}</Badge>
-//                     )}
-//                   </div>
-//                 </div>
 
-//                 {current.isPlaceholder && (
-//                   <p
-//                     className="
-//                     mt-4 text-xs leading-5
-//                     text-[#6DA78C]
-//                   "
-//                   >
-//                     {t("testimonials.sampleNotice")}
-//                   </p>
-//                 )}
-//               </div>
-//             </div>
-//           </div>
 
-//           {/* Bottom controls */}
-//           {items.length > 1 && (
-//             <div
-//               className="
-//               mt-8 flex flex-wrap
-//               items-center justify-between gap-5
-//             "
-//             >
-//               {/* Slide number */}
-//               <div
-//                 className="
-//                 flex items-center gap-3
-//                 text-sm font-medium text-[#234C3A]
-//               "
-//               >
-//                 <span className="font-serif text-xl">
-//                   {String(activeIndex + 1).padStart(2, "0")}
-//                 </span>
 
-//                 <span
-//                   className="
-//                   h-px w-10 bg-[#C69A53]
-//                 "
-//                 />
 
-//                 <span className="text-[#79AF96]">
-//                   {String(items.length).padStart(2, "0")}
-//                 </span>
-//               </div>
 
-//               {/* Pagination */}
-//               <div
-//                 className="
-//                 flex items-center gap-2
-//               "
-//               >
-//                 {items.map((item, dotIndex) => (
-//                   <button
-//                     key={item.id}
-//                     type="button"
-//                     onClick={() => changeSlide(dotIndex)}
-//                     aria-label={t("testimonials.goTo", {
-//                       number: dotIndex + 1,
-//                     })}
-//                     aria-current={dotIndex === activeIndex ? "true" : undefined}
-//                     className={cn(
-//                       "h-1.5 rounded-full transition-all duration-500",
-//                       "focus-visible:outline-none focus-visible:ring-2",
-//                       "focus-visible:ring-[#C69A53]",
-//                       dotIndex === activeIndex
-//                         ? "w-10 bg-[#315B48]"
-//                         : "w-3 bg-[#315B48]/20 hover:bg-[#C69A53]",
-//                     )}
-//                   />
-//                 ))}
-//               </div>
 
-//               {/* Navigation and autoplay */}
-//               <div
-//                 className="
-//                 flex items-center gap-2
-//               "
-//               >
-//                 <button
-//                   type="button"
-//                   onClick={() => setIsPaused(!isPaused)}
-//                   aria-label={
-//                     isPaused
-//                       ? t("testimonials.resume", {
-//                           defaultValue: "Resume slideshow",
-//                         })
-//                       : t("testimonials.pause", {
-//                           defaultValue: "Pause slideshow",
-//                         })
-//                   }
-//                   className="
-//                     mr-2 flex size-10 items-center
-//                     justify-center rounded-full
-//                     text-[#315B48] transition-colors
-//                     hover:bg-[#DCE8DB]
-//                   "
-//                 >
-//                   {isPaused ? <Play size={17} /> : <Pause size={17} />}
-//                 </button>
 
-//                 <button
-//                   type="button"
-//                   onClick={() => go(-1)}
-//                   aria-label={t("testimonials.previous")}
-//                   className="
-//                     flex size-11 items-center
-//                     justify-center rounded-full
-//                     border border-[#CCE4D9]
-//                     bg-white text-[#315B48]
-//                     transition-all duration-300
-//                     hover:border-[#315B48]
-//                     hover:bg-[#315B48]
-//                     hover:text-white
-//                   "
-//                 >
-//                   <ChevronLeft
-//                     size={20}
-//                     className={cn(isRTL && "rotate-180")}
-//                   />
-//                 </button>
 
-//                 <button
-//                   type="button"
-//                   onClick={() => go(1)}
-//                   aria-label={t("testimonials.next")}
-//                   className="
-//                     flex size-11 items-center
-//                     justify-center rounded-full
-//                     border border-[#CCE4D9]
-//                     bg-white text-[#315B48]
-//                     transition-all duration-300
-//                     hover:border-[#315B48]
-//                     hover:bg-[#315B48]
-//                     hover:text-white
-//                   "
-//                 >
-//                   <ChevronRight
-//                     size={20}
-//                     className={cn(isRTL && "rotate-180")}
-//                   />
-//                 </button>
-//               </div>
-//             </div>
-//           )}
-//         </div>
-//       )}
-//     </QueryState>
-//   );
-// }
 
 
 import { useEffect, useRef, useState } from "react";
@@ -543,10 +47,9 @@ import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
 import { Badge } from "@/components/ui/Badge";
-import { CardSkeletons, QueryState } from "@/components/ui/QueryState";
 import { useLocalized } from "@/hooks/useLocalized";
 import { cn } from "@/lib/cn";
-import { useTestimonials } from "../hooks/useTestimonials";
+import { testimonials } from "@/data";
 
 const AUTOPLAY_DELAY = 7000;
 
@@ -593,13 +96,12 @@ export function TestimonialCarousel() {
   const { t } = useTranslation();
   const { text } = useLocalized();
 
-  const query = useTestimonials();
 
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
 
-  const items = query.data ?? [];
+  const items = testimonials;
   const activeIndex = Math.min(index, Math.max(items.length - 1, 0));
   const current = items[activeIndex];
 
@@ -644,13 +146,7 @@ export function TestimonialCarousel() {
     "absolute top-1/2 z-20 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-gradient-to-b from-[#2B5442] to-[#234C3A] text-white shadow-lg shadow-[#234C3A]/30 ring-1 ring-[#E8C766]/60 transition duration-300 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B38] sm:size-11";
 
   return (
-    <QueryState
-      isLoading={query.isLoading}
-      isError={query.isError}
-      isEmpty={items.length === 0}
-      onRetry={() => void query.refetch()}
-      loadingFallback={<CardSkeletons count={1} className="mx-auto max-w-5xl" />}
-    >
+    <>
       {current && (
         <div
           className="relative mx-auto max-w-5xl px-5 sm:px-7"
@@ -698,7 +194,7 @@ export function TestimonialCarousel() {
               className="zd-t-in grid grid-cols-[36%_1fr] gap-3 p-3 sm:gap-6 sm:p-5 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10 lg:p-7"
             >
               {/* Photo (left) */}
-              <div className="relative aspect-[4/5] self-center overflow-hidden rounded-2xl bg-gradient-to-b from-[#DCE8DB] to-[#DCE8DB] ring-1 ring-[#C59B38]/25 lg:aspect-auto lg:min-h-[24rem] lg:self-stretch">
+              <div className="relative aspect-[4/5] self-center overflow-hidden rounded-2xl bg-gradient-to-b from-[#FAF8F1] to-[#F5F0E4] ring-1 ring-[#C59B38]/25 lg:aspect-auto lg:min-h-[24rem] lg:self-stretch">
                 {current.authorPhoto ? (
                   <img
                     src={current.authorPhoto}
@@ -823,6 +319,6 @@ export function TestimonialCarousel() {
           </div>
         </div>
       )}
-    </QueryState>
+    </>
   );
 }

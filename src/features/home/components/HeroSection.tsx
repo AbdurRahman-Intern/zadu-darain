@@ -1,8 +1,9 @@
 import { asset } from "@/lib/asset";
 import React, { useRef } from "react";
-import { ArrowRight, MessageCircle, Sparkles, Video, Gift } from "lucide-react";
+import { ArrowRight, Sparkles, Video, Gift } from 'lucide-react';
 import TrustStrip from "./TrustStrip";
 import TrustCard from "./TrustCard";
+import { WhatsAppIcon } from '@/components/ui/BrandIcons';
 
 
 /** Image behind the title on phones and tablets. Swap in /images/quran-family.png if you prefer. */
@@ -374,7 +375,7 @@ export const HeroSection: React.FC = () => {
                   rel="noreferrer"
                   className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#234C3A]/20 bg-white/95 px-3 py-3.5 text-[12px] font-semibold text-[#1B3A2E] shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-[#25D366]/50 hover:bg-white hover:shadow-md min-[400px]:text-[13px] sm:flex-none sm:gap-2.5 sm:px-8 sm:py-4 sm:text-sm"
                 >
-                  <MessageCircle className="hidden h-4 w-4 text-[#25D366] min-[360px]:block" />
+                  <WhatsAppIcon className="hidden h-4 w-4 text-[#25D366] min-[360px]:block" />
                   <span>Chat on WhatsApp</span>
                 </a>
               </div>
@@ -496,7 +497,7 @@ export const HeroSection: React.FC = () => {
 
               <div className="zd-float-b absolute bottom-6 end-0 sm:-end-4 sm:bottom-12">
                 <div className="zd-par" style={par(-30, -14)}>
-                  <div className="flex items-center gap-2.5 rounded-2xl border border-[#C59B38]/35 bg-gradient-to-br from-[#F5F0E4] to-[#DCE8DB] px-3 py-2 shadow-xl shadow-[#C59B38]/25 sm:px-3.5 sm:py-2.5">
+                  <div className="flex items-center gap-2.5 rounded-2xl border border-[#C59B38]/35 bg-gradient-to-br from-[#F5F0E4] to-[#F5F0E4] px-3 py-2 shadow-xl shadow-[#C59B38]/25 sm:px-3.5 sm:py-2.5">
                     <span className="grid h-8 w-8 place-items-center rounded-xl bg-white text-[#C59B38] ring-1 ring-[#C59B38]/30">
                       <Gift className="h-4 w-4" />
                     </span>

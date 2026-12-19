@@ -1,21 +1,18 @@
-import { useEffect, useId, type ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useMutation } from '@tanstack/react-query';
 import { useForm, type FieldError, type UseFormRegisterReturn } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { BookOpen, CheckCircle2, Globe, Languages, MessageCircle, Phone, User, type LucideIcon } from 'lucide-react';
-import { Button, ButtonAnchor } from '@/components/ui/Button';
-import { useCourses } from '@/features/courses/hooks/useCourses';
+import { BookOpen, Globe, Languages, Phone, User, type LucideIcon } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
+import { EmailIcon, WhatsAppIcon } from '@/components/ui/BrandIcons';
+import { courses } from '@/data';
 import { useLocalized } from '@/hooks/useLocalized';
 import { cn } from '@/lib/cn';
 import { languageMeta, supportedLanguages } from '@/lib/i18n';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { brand } from '@/services/config/brand';
-import { env } from '@/services/config/env';
-import type { InquiryInput } from '@/types';
 import { inquirySchema, type InquiryFormValues } from '../schema';
-import { inquiryService } from '../services/inquiryService';
 
 const ageGroups = ['children', 'teens', 'adults'] as const;
 const schedules = ['morning', 'afternoon', 'evening', 'weekend', 'flexible'] as const;
@@ -67,7 +64,6 @@ export function InquiryForm() {
   const { text, language } = useLocalized();
   const baseId = useId();
   const [searchParams] = useSearchParams();
-  const { data: courses } = useCourses();
 
   // Allow links such as /contact?course=tajweed to preselect a course.
   const presetCourse = searchParams.get('course') ?? '';
@@ -83,10 +79,6 @@ export function InquiryForm() {
   const {
     register,
     handleSubmit,
-    trigger,
-    getValues,
-    setValue,
-    reset,
     formState: { errors },
   } = useForm<InquiryFormValues>({
     resolver: zodResolver(inquirySchema),
@@ -101,55 +93,19 @@ export function InquiryForm() {
     },
   });
 
-  // The course <select> has no matching <option> until courses load, so the preset
-  // from the URL is applied again once the options exist.
-  const coursesLoaded = Boolean(courses?.length);
-  useEffect(() => {
-    if (coursesLoaded && presetCourse) setValue('courseSlug', presetCourse);
-  }, [coursesLoaded, presetCourse, setValue]);
-
-  const mutation = useMutation({
-    mutationFn: (values: InquiryFormValues) => {
-      const payload: InquiryInput = { ...values };
-      return inquiryService.create(payload);
-    },
-  });
-
   const greeting = t('inquiry.whatsappGreeting');
 
-  /** Validates first, then opens WhatsApp with the entered details. */
-  const sendViaWhatsApp = async () => {
-    if (!(await trigger())) return;
-    window.open(buildWhatsAppUrl(buildInquiryMessage(greeting, getValues())), '_blank', 'noopener,noreferrer');
-  };
+  /** After validation passes, open WhatsApp with the details filled in. */
+  const sendViaWhatsApp = handleSubmit((values) => {
+    window.open(buildWhatsAppUrl(buildInquiryMessage(greeting, values)), '_blank', 'noopener,noreferrer');
+  });
 
-  if (mutation.isSuccess) {
-    return (
-      <div role="status" className="rounded-3xl border border-brand-900/10 bg-white p-8 text-center shadow-card">
-        <CheckCircle2 aria-hidden="true" className="mx-auto size-14 text-brand-500" />
-        <h2 className="mt-4 text-3xl">{t('inquiry.successTitle')}</h2>
-        <p className="mt-2 text-ink-soft">{t('inquiry.successText')}</p>
-        {env.apiMode === 'mock' && (
-          <p className="mx-auto mt-4 max-w-md rounded-xl bg-gold-500/15 px-4 py-3 text-sm text-gold-700">{t('inquiry.demoNotice')}</p>
-        )}
-        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-          <ButtonAnchor href={buildWhatsAppUrl(buildInquiryMessage(greeting, getValues()))} target="_blank" rel="noopener noreferrer">
-            <MessageCircle aria-hidden="true" className="size-4" />
-            {t('inquiry.whatsappContinue')}
-          </ButtonAnchor>
-          <Button
-            variant="outline"
-            onClick={() => {
-              mutation.reset();
-              reset();
-            }}
-          >
-            {t('inquiry.newRequest')}
-          </Button>
-        </div>
-      </div>
-    );
-  }
+  /** After validation passes, open the visitor's email app with the details filled in. */
+  const sendByEmail = handleSubmit((values) => {
+    const subject = encodeURIComponent(greeting);
+    const body = encodeURIComponent(buildInquiryMessage(greeting, values));
+    window.location.href = `mailto:${brand.email}?subject=${subject}&body=${body}`;
+  });
 
   const id = (name: string) => `${baseId}-${name}`;
   const describedBy = (name: keyof InquiryFormValues) => (errors[name] ? `${id(name)}-error` : undefined);
@@ -171,7 +127,7 @@ export function InquiryForm() {
   return (
     <form
       noValidate
-      onSubmit={handleSubmit((values) => mutation.mutate(values))}
+      onSubmit={(event) => void sendViaWhatsApp(event)}
       className="space-y-4"
     >
       <div>
@@ -239,7 +195,7 @@ export function InquiryForm() {
         <Field label={t('inquiry.fields.course')} {...fieldProps('courseSlug')} icon={BookOpen}>
           <select className={cn(inputClass, 'ps-10')} {...bind('courseSlug', register('courseSlug'))}>
             <option value="">{t('inquiry.undecidedCourse')}</option>
-            {(courses ?? []).map((course) => (
+            {courses.map((course) => (
               <option key={course.id} value={course.slug}>
                 {text(course.title)}
               </option>
@@ -282,19 +238,17 @@ export function InquiryForm() {
         )}
       </div>
 
-      {mutation.isError && (
-        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">
-          {t('inquiry.errors.submitFailed')}
-        </p>
-      )}
-
       <div className="flex flex-col gap-3 sm:flex-row">
-        <Button type="submit" size="lg" disabled={mutation.isPending} className="sm:flex-1">
-          {mutation.isPending ? t('inquiry.submitting') : t('inquiry.submit')}
-        </Button>
-        <Button variant="outline" size="lg" onClick={() => void sendViaWhatsApp()} className="sm:flex-1">
-          <MessageCircle aria-hidden="true" className="size-5" />
-          {t('inquiry.whatsappInstead')}
+        <button
+          type="submit"
+          className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-6 text-base font-semibold text-[#06361A] shadow-md transition hover:brightness-95 active:translate-y-px sm:flex-1"
+        >
+          <WhatsAppIcon className="size-6" />
+          {t('inquiry.sendWhatsApp', 'Send on WhatsApp')}
+        </button>
+        <Button type="button" variant="outline" size="lg" onClick={() => void sendByEmail()} className="sm:flex-1">
+          <EmailIcon className="size-5" />
+          {t('inquiry.sendEmail', 'Send by email')}
         </Button>
       </div>
     </form>

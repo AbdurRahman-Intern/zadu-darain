@@ -25,7 +25,7 @@ interface FeatureHeroProps {
 /** Shared inner-page hero: mosque scene, cut-out photo, gold accent heading, curved edge. */
 export function FeatureHero({ id, eyebrow, lead, accent, subtitle, features, cta, image = 'images/pricing/family.webp', imageAlt = '' }: FeatureHeroProps) {
   return (
-    <section aria-labelledby={id} className="relative isolate overflow-hidden bg-gradient-to-b from-[#FAF8F1] via-[#F5F0E4] to-[#DCE8DB]">
+    <section aria-labelledby={id} className="relative isolate overflow-hidden bg-gradient-to-b from-[#FAF8F1] via-[#F5F0E4] to-[#F5F0E4]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 end-0 -z-10 hidden w-[64%] lg:block">
         <img
           src={asset('images/masque-imagery-bg.png')}

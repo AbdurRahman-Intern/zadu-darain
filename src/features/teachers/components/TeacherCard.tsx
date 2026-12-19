@@ -173,7 +173,7 @@ export function TeacherCard({
           />
 
           {/* Portrait stage: cream and light green, with the teacher inside a mosque arch */}
-          <div className="relative overflow-hidden rounded-[22px] bg-gradient-to-b from-[#F5F0E4] via-[#F5F0E4] to-[#DCE8DB] px-5 pt-6 sm:px-7 sm:pt-7">
+          <div className="relative overflow-hidden rounded-[22px] bg-gradient-to-b from-[#F5F0E4] via-[#F5F0E4] to-[#F5F0E4] px-5 pt-6 sm:px-7 sm:pt-7">
             <span
               aria-hidden="true"
               className="absolute inset-0"
@@ -192,7 +192,7 @@ export function TeacherCard({
                 className="absolute -inset-1.5 rounded-t-[999px] border border-dashed border-[#C59B38]/55 transition-colors duration-500 group-hover:border-[#C59B38]"
               />
               {/* the arch itself */}
-              <div className="absolute inset-0 overflow-hidden rounded-t-[999px] bg-gradient-to-b from-white to-[#DCE8DB] shadow-[inset_0_0_0_2px_rgba(255,255,255,0.8),0_12px_24px_-12px_rgba(42,68,56,0.4)] ring-1 ring-[#C59B38]/40">
+              <div className="absolute inset-0 overflow-hidden rounded-t-[999px] bg-gradient-to-b from-white to-[#F5F0E4] shadow-[inset_0_0_0_2px_rgba(255,255,255,0.8),0_12px_24px_-12px_rgba(42,68,56,0.4)] ring-1 ring-[#C59B38]/40">
                 <TeacherPhoto
                   teacher={teacher}
                   index={index}

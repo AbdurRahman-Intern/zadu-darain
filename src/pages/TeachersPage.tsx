@@ -37,7 +37,7 @@ export default function TeachersPage() {
       </section>
 
       <section aria-labelledby="standards-title" className="bg-ivory px-4 py-10 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-4xl rounded-3xl border border-[#C59B38]/40 bg-gradient-to-br from-[#F5F0E4] to-[#DCE8DB] p-6 shadow-card sm:p-10">
+        <div className="mx-auto max-w-4xl rounded-3xl border border-[#C59B38]/40 bg-gradient-to-br from-[#F5F0E4] to-[#F5F0E4] p-6 shadow-card sm:p-10">
           <h2 id="standards-title" className="text-center font-display text-2xl font-bold text-[#234C3A] sm:text-3xl">{t('about.standardsTitle')}</h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {STANDARDS.map((k) => (

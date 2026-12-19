@@ -4,9 +4,8 @@ import { Search } from 'lucide-react';
 import { PageHero } from '@/components/layout/PageHero';
 import { Seo } from '@/components/shared/Seo';
 import { Section } from '@/components/ui/Section';
-import { CardSkeletons, QueryState } from '@/components/ui/QueryState';
 import { CourseCard } from '@/features/courses/components/CourseCard';
-import { useCourses } from '@/features/courses/hooks/useCourses';
+import { courses } from '@/data';
 import { useLocalized } from '@/hooks/useLocalized';
 import { cn } from '@/lib/cn';
 import type { CourseCategory } from '@/types';
@@ -16,20 +15,18 @@ const categories: Array<CourseCategory | 'all'> = ['all', 'quran', 'arabic', 'is
 export default function CoursesPage() {
   const { t } = useTranslation();
   const { text } = useLocalized();
-  const query = useCourses();
   const [category, setCategory] = useState<CourseCategory | 'all'>('all');
   const [search, setSearch] = useState('');
 
-  // Filtering happens in memory today. With a Laravel API, pass these as query params instead.
   const filtered = useMemo(() => {
     const needle = search.trim().toLowerCase();
-    return (query.data ?? []).filter(
+    return courses.filter(
       (course) =>
         (category === 'all' || course.category === category) &&
         (!needle || text(course.title).toLowerCase().includes(needle) || text(course.summary).toLowerCase().includes(needle)),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query.data, category, search, text]);
+  }, [category, search, text]);
 
   return (
     <>
@@ -69,22 +66,17 @@ export default function CoursesPage() {
           </div>
         </div>
 
-        <QueryState
-          isLoading={query.isLoading}
-          isError={query.isError}
-          isEmpty={filtered.length === 0}
-          emptyMessage={t('coursesPage.noResults')}
-          onRetry={() => void query.refetch()}
-          loadingFallback={<CardSkeletons count={8} />}
-        >
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {filtered.length === 0 ? (
+          <p className="py-12 text-center text-ink-soft">{t('coursesPage.noResults')}</p>
+        ) : (
+          <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {filtered.map((course) => (
               <li key={course.id}>
                 <CourseCard course={course} />
               </li>
             ))}
           </ul>
-        </QueryState>
+        )}
       </Section>
     </>
   );

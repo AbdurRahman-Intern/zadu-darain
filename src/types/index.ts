@@ -11,10 +11,6 @@ export type LocalizedString = { en: string } & Partial<Record<Exclude<Language, 
 export type LocalizedList = { en: string[] } & Partial<Record<Exclude<Language, 'en'>, string[]>>;
 
 /** Standard response envelope, matching Laravel API Resources ({ data, meta }). */
-export interface ApiResponse<T> {
-  data: T;
-  meta?: { total?: number };
-}
 
 export type AgeGroup = 'children' | 'teens' | 'adults' | 'all';
 export type CourseLevel = 'beginner' | 'intermediate' | 'advanced' | 'all';
@@ -110,29 +106,9 @@ export interface SiblingDiscountTier {
   percentage: number;
 }
 
-export interface PricingConfiguration {
-  weeklyFrequencies: number[];
-  classDurations: number[];
-  billingPeriod: 'monthly';
-  trialAvailable: boolean;
-  features: LocalizedList;
-
-  currencies: PricingCurrency[];
-  defaultCurrency: string;
-  siblingDiscounts: SiblingDiscountTier[];
-}
 
 
 
-export type ProgramKind = 'weekly' | 'family' | 'revision' | 'special' | 'seasonal';
-
-export interface Program {
-  id: string;
-  kind: ProgramKind;
-  title: LocalizedString;
-  summary: LocalizedString;
-  schedule: LocalizedString;
-}
 
 export type FaqCategory = 'general' | 'classes' | 'teachers' | 'pricing' | 'technical';
 
@@ -146,21 +122,3 @@ export interface Faq {
 export type InquiryAgeGroup = Exclude<AgeGroup, 'all'>;
 export type PreferredSchedule = 'morning' | 'afternoon' | 'evening' | 'weekend' | 'flexible';
 
-/** Payload sent to POST /api/v1/inquiries. Guardian contact only for children. */
-export interface InquiryInput {
-  contactName: string;
-  phone: string;
-  country: string;
-  preferredLanguage: Language;
-  ageGroup: InquiryAgeGroup;
-  /** Course slug, or "" when the visitor is not sure yet. */
-  courseSlug: string;
-  preferredSchedule: PreferredSchedule;
-  message?: string;
-  consent: boolean;
-}
-
-export interface InquiryReceipt {
-  id: string;
-  receivedAt: string;
-}

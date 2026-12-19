@@ -1,17 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import {
-  ChevronDown,
-  Menu,
-  X,
-  MessageCircle,
-  Check,
-  Sparkles,
-  ArrowRight,
-} from "lucide-react";
+import { ChevronDown, Menu, X, Check, Sparkles, ArrowRight } from 'lucide-react';
 import { navItems } from "@/components/navigation/navItems";
 import { cn } from "@/lib/cn";
+import { WhatsAppIcon } from '@/components/ui/BrandIcons';
 
 /**
  * The `code` values must match the language keys in your i18n resources.
@@ -119,7 +112,7 @@ export function Header() {
       {/* Announcement bar (collapses on scroll, hidden on small phones) */}
       <div
         className={cn(
-          "hidden overflow-hidden bg-gradient-to-r from-[#DCE8DB] via-[#F5F0E4] to-[#DCE8DB] text-[#234C3A] border-b border-[#C59B38]/25 transition-all duration-300 sm:block",
+          "hidden overflow-hidden bg-gradient-to-r from-[#FAF8F1] via-[#F5F0E4] to-[#F5F0E4] text-[#234C3A] border-b border-[#C59B38]/25 transition-all duration-300 sm:block",
           scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100",
         )}
       >
@@ -331,7 +324,7 @@ export function Header() {
                   tabIndex={open ? 0 : -1}
                   className="flex items-center justify-center gap-2 rounded-full border border-[#234C3A]/20 bg-white px-5 py-3 text-sm font-semibold text-[#1B3A2E]"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#25D366]" />
+                  <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                   WhatsApp
                 </a>
               </div>

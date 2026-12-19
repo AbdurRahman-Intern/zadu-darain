@@ -7,7 +7,7 @@ import { PlanCards } from '@/features/pricing/components/page/PlanCards';
 import { PricingBottom } from '@/features/pricing/components/page/PricingBottom';
 import { PricingHero } from '@/features/pricing/components/page/PricingHero';
 import { PLAN_KINDS, type PlanKind } from '@/features/pricing/components/page/shared';
-import { usePricingPlans } from '@/features/pricing/hooks/usePricingPlans';
+import { pricingConfig } from '@/data';
 
 const pick = (value: string | null, allowed: number[], fallback: number) => {
   const n = Number(value);
@@ -17,7 +17,6 @@ const pick = (value: string | null, allowed: number[], fallback: number) => {
 export default function PricingPage() {
   const { t } = useTranslation();
   const [params] = useSearchParams();
-  const { data: configuration } = usePricingPlans();
 
   const queryPlan = params.get('plan') as PlanKind | null;
   const [state, setState] = useState<BuilderState>(() => {
@@ -41,7 +40,7 @@ export default function PricingPage() {
       <Seo title={t('seo.pricing.title')} description={t('seo.pricing.description')} />
       <PricingHero />
       <PlanCards selected={state.plan} onSelect={choosePlan} />
-      <PlanBuilder value={state} onChange={setState} currencies={configuration?.currencies} />
+      <PlanBuilder value={state} onChange={setState} currencies={pricingConfig.currencies} />
       <PricingBottom />
     </>
   );

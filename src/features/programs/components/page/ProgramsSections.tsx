@@ -76,7 +76,7 @@ export function WhyPrograms() {
   return (
     <section aria-labelledby="why-programs" className="bg-ivory px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto grid max-w-7xl overflow-hidden rounded-3xl border border-[#C59B38]/40 shadow-card lg:grid-cols-[0.9fr_1.4fr]">
-        <div className="bg-gradient-to-br from-[#F5F0E4] to-[#DCE8DB] p-6 sm:p-9">
+        <div className="bg-gradient-to-br from-[#F5F0E4] to-[#F5F0E4] p-6 sm:p-9">
           <h2 id="why-programs" className="font-display text-2xl font-bold text-[#234C3A] sm:text-3xl">
             {t('programsPage.why.title', 'Why Choose Our Programs?')}
           </h2>

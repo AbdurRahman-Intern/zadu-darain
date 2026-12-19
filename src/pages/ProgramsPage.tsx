@@ -2,8 +2,6 @@ import { useTranslation } from 'react-i18next';
 import { BookOpen, HeartHandshake, ShieldCheck } from 'lucide-react';
 import { Seo } from '@/components/shared/Seo';
 import { FeatureHero } from '@/components/page/FeatureHero';
-import { Section, SectionHeading } from '@/components/ui/Section';
-import { ProgramGrid } from '@/features/programs/components/ProgramGrid';
 import { LearningPath, ProgramCards, ProgramsCta, WhyPrograms } from '@/features/programs/components/page/ProgramsSections';
 
 export default function ProgramsPage() {
@@ -28,11 +26,6 @@ export default function ProgramsPage() {
       <WhyPrograms />
       <LearningPath />
       <ProgramsCta />
-      {/* Existing data-backed programs are kept below the new design. */}
-      <Section tone="cream" labelledBy="more-programs">
-        <SectionHeading id="more-programs" title={t('programs.title')} subtitle={t('programs.subtitle')} />
-        <ProgramGrid />
-      </Section>
     </>
   );
 }

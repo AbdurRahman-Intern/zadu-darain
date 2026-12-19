@@ -181,7 +181,7 @@ export const TrustCard: React.FC<{ className?: string }> = ({ className = "" }) 
             </div>
 
             {/* Verified seal */}
-            <div className="inline-flex items-center justify-center gap-2.5 rounded-2xl border border-[#C59B38]/30 bg-gradient-to-br from-[#F5F0E4] to-[#DCE8DB] px-3.5 py-2 shadow-sm">
+            <div className="inline-flex items-center justify-center gap-2.5 rounded-2xl border border-[#C59B38]/30 bg-gradient-to-br from-[#F5F0E4] to-[#F5F0E4] px-3.5 py-2 shadow-sm">
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#2B5442] to-[#234C3A] text-[#E8C766] ring-1 ring-[#E8C766]/50">
                 <BadgeCheck className="h-4 w-4" />
               </span>

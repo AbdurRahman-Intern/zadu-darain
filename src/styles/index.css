@@ -30,8 +30,8 @@
  * layer, so fonts switch automatically with the language.
  */
 :root {
-  --font-body: 'Inter Variable', system-ui, sans-serif;
-  --font-heading: 'Playfair Display Variable', Georgia, serif;
+  --font-body: 'Noto Sans Variable', system-ui, sans-serif;
+  --font-heading: 'Noto Serif Variable', Georgia, serif;
 }
 html[lang='ar'] {
   --font-body: 'Noto Naskh Arabic Variable', 'Noto Sans Arabic Variable', system-ui, sans-serif;

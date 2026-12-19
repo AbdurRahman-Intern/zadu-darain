@@ -8,7 +8,7 @@ const tones: Record<Tone, string> = {
   ivory: "bg-ivory",
   cream: "bg-cream",
   white: "bg-white",
-  dark: "bg-gradient-to-b from-[#DCE8DB] to-[#DCE8DB] text-ink",
+  dark: "bg-[#EEF4EC] text-ink",
 };
 
 /* Faint Islamic geometric texture, one version for light bands and one for the dark band */

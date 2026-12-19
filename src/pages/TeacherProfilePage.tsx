@@ -5,11 +5,9 @@ import { PageHero } from '@/components/layout/PageHero';
 import { Seo } from '@/components/shared/Seo';
 import { Badge } from '@/components/ui/Badge';
 import { ButtonLink } from '@/components/ui/Button';
-import { QueryState } from '@/components/ui/QueryState';
 import { Section } from '@/components/ui/Section';
-import { useCourses } from '@/features/courses/hooks/useCourses';
+import { courses, getTeacher } from '@/data';
 import { TeacherPhoto } from '@/features/teachers/components/TeacherCard';
-import { useTeacher } from '@/features/teachers/hooks/useTeachers';
 import { useLocalized } from '@/hooks/useLocalized';
 import { languageMeta } from '@/lib/i18n';
 import type { Teacher } from '@/types';
@@ -17,9 +15,8 @@ import type { Teacher } from '@/types';
 function ProfileContent({ teacher }: { teacher: Teacher }) {
   const { t } = useTranslation();
   const { text, list } = useLocalized();
-  const { data: courses } = useCourses();
   const name = text(teacher.name);
-  const taught = (courses ?? []).filter((course) => teacher.courseSlugs.includes(course.slug));
+  const taught = courses.filter((course) => teacher.courseSlugs.includes(course.slug));
 
   return (
     <>
@@ -102,11 +99,11 @@ function ProfileContent({ teacher }: { teacher: Teacher }) {
 export default function TeacherProfilePage() {
   const { t } = useTranslation();
   const { slug } = useParams();
-  const query = useTeacher(slug);
+  const teacher = getTeacher(slug);
   return (
-    <QueryState isLoading={query.isLoading} isError={query.isError} isEmpty={false} onRetry={() => void query.refetch()}>
-      {query.data ? (
-        <ProfileContent teacher={query.data} />
+    <>
+      {teacher ? (
+        <ProfileContent teacher={teacher} />
       ) : (
         <Section>
           <Seo title={t('teachers.notFoundTitle')} description={t('teachers.notFoundText')} />
@@ -119,6 +116,6 @@ export default function TeacherProfilePage() {
           </div>
         </Section>
       )}
-    </QueryState>
+    </>
   );
 }

@@ -61,7 +61,7 @@ export function CourseImage({ iconKey, src, className }: CourseImageProps) {
       {status === "loading" && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#F5F0E4] to-[#DCE8DB]"
+          className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#F5F0E4] to-[#F5F0E4]"
         />
       )}
       <img

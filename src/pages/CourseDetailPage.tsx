@@ -1,18 +1,18 @@
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BarChart3, Check, MessageCircle, Users } from 'lucide-react';
+import { BarChart3, Check, Users } from 'lucide-react';
 import { CourseIllustration } from '@/components/illustrations/CourseIllustration';
 import { PageHero } from '@/components/layout/PageHero';
 import { Seo } from '@/components/shared/Seo';
 import { ButtonAnchor, ButtonLink } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { QueryState } from '@/components/ui/QueryState';
 import { Section } from '@/components/ui/Section';
 import { CourseCard } from '@/features/courses/components/CourseCard';
-import { useCourse, useCourses } from '@/features/courses/hooks/useCourses';
+import { courses as allCourses, getCourse } from '@/data';
 import { useLocalized } from '@/hooks/useLocalized';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import type { Course } from '@/types';
+import { WhatsAppIcon } from '@/components/ui/BrandIcons';
 
 function CheckList({ items }: { items: string[] }) {
   return (
@@ -30,8 +30,7 @@ function CheckList({ items }: { items: string[] }) {
 function CourseContent({ course }: { course: Course }) {
   const { t } = useTranslation();
   const { text, list } = useLocalized();
-  const { data: allCourses } = useCourses();
-  const related = (allCourses ?? []).filter((item) => course.relatedSlugs.includes(item.slug));
+  const related = allCourses.filter((item) => course.relatedSlugs.includes(item.slug));
   const title = text(course.title);
 
   return (
@@ -53,7 +52,7 @@ function CourseContent({ course }: { course: Course }) {
             variant="outline"
             size="lg"
           >
-            <MessageCircle aria-hidden="true" className="size-5" />
+            <WhatsAppIcon aria-hidden="true" className="size-5" />
             {t('common.chatWhatsApp')}
           </ButtonAnchor>
         </div>
@@ -141,12 +140,12 @@ function CourseContent({ course }: { course: Course }) {
 export default function CourseDetailPage() {
   const { t } = useTranslation();
   const { slug } = useParams();
-  const query = useCourse(slug);
+  const course = getCourse(slug);
 
   return (
-    <QueryState isLoading={query.isLoading} isError={query.isError} isEmpty={false} onRetry={() => void query.refetch()}>
-      {query.data ? (
-        <CourseContent course={query.data} />
+    <>
+      {course ? (
+        <CourseContent course={course} />
       ) : (
         <Section>
           <Seo title={t('courseDetail.notFoundTitle')} description={t('courseDetail.notFoundText')} />
@@ -164,6 +163,6 @@ export default function CourseDetailPage() {
           </div>
         </Section>
       )}
-    </QueryState>
+    </>
   );
 }

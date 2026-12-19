@@ -1017,7 +1017,7 @@ export function WhyChooseUs() {
 //       <div className="group h-full rounded-3xl bg-gradient-to-br from-[#E8C766]/75 via-[#C59B38]/20 to-[#E8C766]/60 p-px shadow-[0_14px_30px_-18px_rgba(42,68,56,0.35)] transition duration-500 hover:-translate-y-1.5 hover:from-[#F6DD8E] hover:via-[#C59B38]/60 hover:to-[#F6DD8E] hover:shadow-[0_26px_50px_-20px_rgba(42,68,56,0.4)] motion-reduce:hover:translate-y-0">
 //         <article className="relative flex h-full flex-col overflow-hidden rounded-[23px] bg-gradient-to-b from-white to-[#FAF8F1] p-2 text-center sm:p-2.5">
 //           {/* Illustration panel: short and wide, light green */}
-//           <div className="relative h-[104px] overflow-hidden rounded-2xl bg-gradient-to-br from-[#F5F0E4] via-[#DCE8DB] to-[#C5E0D3] ring-1 ring-[#A9CDB8]/40 sm:h-[124px]">
+//           <div className="relative h-[104px] overflow-hidden rounded-2xl bg-gradient-to-br from-[#F5F0E4] via-[#F5F0E4] to-[#C5E0D3] ring-1 ring-[#A9CDB8]/40 sm:h-[124px]">
 //             <span
 //               aria-hidden="true"
 //               className="absolute inset-0"

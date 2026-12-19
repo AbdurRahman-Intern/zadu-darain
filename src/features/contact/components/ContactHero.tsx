@@ -27,7 +27,7 @@ export function ContactHero() {
         aria-hidden="true"
         className={
           isRtl
-            ? 'absolute inset-0 bg-gradient-to-l from-[#FAF8F1]/95 via-[#FAF8F1]/80 to-[#DCE8DB]/35'
+            ? 'absolute inset-0 bg-gradient-to-l from-[#FAF8F1]/95 via-[#FAF8F1]/80 to-[#F5F0E4]/35'
             : 'absolute inset-0 bg-gradient-to-r from-[#FAF8F1]/25 via-[#FAF8F1]/82 to-[#FAF8F1]/96'
         }
       />
